@@ -90,6 +90,7 @@ export const creditsLedger = pgTable("credits_ledger", {
   // pattern explanation in the schema design discussion.
   amount: integer("amount").notNull(),
   reason: varchar("reason", { length: 100 }).notNull(), // e.g. "job_charge", "signup_bonus", "topup"
+  referenceId: varchar("reference_id", { length: 100 }),
   // Nullable because top-ups/bonuses aren't tied to a specific job.
   jobId: uuid("job_id").references(() => jobs.id),
   createdAt: timestamp("created_at").notNull().defaultNow(),

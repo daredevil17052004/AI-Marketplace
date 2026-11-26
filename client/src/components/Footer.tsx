@@ -30,7 +30,7 @@ export default function Footer() {
             <div className="flex items-center">
               <span className="w-5 h-1.5 bg-[#ff4f00] rounded-[1px] mr-1.5 self-end mb-1" />
               <span className="font-display font-medium text-[#201515] text-2xl tracking-tight">
-                agent<span className="text-[#ff4f00]">flow</span>
+                Novy<span className="text-[#ff4f00]">ra</span>
               </span>
             </div>
             <p className="text-sm text-[#5C524C] leading-relaxed max-w-sm">
@@ -141,7 +141,7 @@ export default function Footer() {
 
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-[#EAE3D9] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#887E78]">
-          <p>© {new Date().getFullYear()} agentflow. Built with Zapier design principles.</p>
+          <p>© {new Date().getFullYear()} Novyra. Built with Zapier design principles.</p>
           <div className="flex items-center gap-6">
             <span className="hover:text-[#201515] cursor-pointer">Privacy Policy</span>
             <span className="hover:text-[#201515] cursor-pointer">Terms of Service</span>

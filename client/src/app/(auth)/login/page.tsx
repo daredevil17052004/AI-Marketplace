@@ -60,7 +60,7 @@ export default function LoginPage() {
               _
             </span>
             <span className="font-heading font-extrabold text-[#201515] text-2xl tracking-tight">
-              agent<span className="text-[#FF4F00]">flow</span>
+              Novy<span className="text-[#FF4F00]">ra</span>
             </span>
           </div>
           <h1 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#201515] tracking-tight">

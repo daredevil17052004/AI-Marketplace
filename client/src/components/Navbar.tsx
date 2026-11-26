@@ -34,7 +34,7 @@ export default function Navbar() {
             {/* The exact Zapier foundation block */}
             <span className="w-5 h-1.5 bg-[#ff4f00] rounded-[1px] mr-1.5 self-end mb-1.5 group-hover:scale-x-110 transition-transform origin-left" />
             <span className="font-display font-medium text-[#201515] text-2xl tracking-tight">
-              agent<span className="text-[#ff4f00]">flow</span>
+              Novy<span className="text-[#ff4f00]">ra</span>
             </span>
           </div>
           <span className="hidden sm:inline-block px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-[#fff2eb] text-[#ff4f00] border border-[#ffd6c2] rounded-full">

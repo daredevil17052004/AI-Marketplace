@@ -1,19 +1,20 @@
 import Razorpay from "razorpay";
-import crypto from "crypto";
+import crypto, { sign } from "crypto";
 import { db } from "../db/index.js";
 import { creditsLedger } from "../db/schema.js";
 import { ValidationError, AppError } from "../lib/errors.js";
 import { getUserBalance } from "./creditService.js";
+import { publisher, getUserChannel } from "../lib/pubsub.js";
 
 // --------------------------------------------------------------------------
 // Credit tiers — must stay in sync with the frontend TIERS array
 // --------------------------------------------------------------------------
 export const CREDIT_TIERS: Record<number, { priceInr: number; label: string }> =
-  {
-    50: { priceInr: 420, label: "Starter" },        // ~$5 at 84 INR/USD
-    200: { priceInr: 1260, label: "Builder Pro" },   // ~$15
-    1000: { priceInr: 5040, label: "Scale Studio" }, // ~$60
-  };
+{
+  50: { priceInr: 420, label: "Starter" },        // ~$5 at 84 INR/USD
+  200: { priceInr: 1260, label: "Builder Pro" },   // ~$15
+  1000: { priceInr: 5040, label: "Scale Studio" }, // ~$60
+};
 
 // --------------------------------------------------------------------------
 // Razorpay instance (lazy-initialised so the app can start without keys)
@@ -35,7 +36,7 @@ function getRazorpay(): Razorpay {
 // --------------------------------------------------------------------------
 // Create a Razorpay order for the selected credit tier
 // --------------------------------------------------------------------------
-export async function createCreditOrder(credits: number): Promise<{
+export async function createCreditOrder(userId: string,credits: number): Promise<{
   orderId: string;
   amount: number;
   currency: string;
@@ -55,7 +56,11 @@ export async function createCreditOrder(credits: number): Promise<{
     amount: tier.priceInr * 100, // Razorpay expects paise
     currency: "INR",
     receipt: `credits_${credits}_${Date.now()}`,
-    notes: { credits: String(credits), label: tier.label },
+    notes: {
+      userId,
+      credits: String(credits),
+      label: tier.label
+    },
   });
 
   return {
@@ -105,4 +110,90 @@ export async function verifyAndCreditPayment(
   });
 
   return getUserBalance(userId);
+}
+
+
+//RazorPay WebHook
+export async function handleRazorpayWebhook(
+  rawBody: Buffer | string,
+  signature: string,
+): Promise<{ received: boolean, status: string}> {
+  
+  const webHookSecret = process.env.RAZORPAY_WEBHOOK_SECRET;
+  if(!webHookSecret){
+    throw new AppError(503,"Payment Gateway secret key not configured")
+  }
+
+  // verification
+  const expectedSignature = crypto
+    .createHmac("sha256", webHookSecret)
+    .update(rawBody)
+    .digest("hex");
+
+  if(expectedSignature !== signature){
+    throw new AppError(400, "Invalid webhook signature")
+  };
+
+  const event = typeof rawBody === "string" ? JSON.parse(rawBody) : JSON.parse(rawBody.toString("utf8"));
+
+  // handle payment/order sucess 
+  if(event.event === "payment.captured" || event.event === "order.paid"){
+    const payment = event.payload.payment.entity;
+    const paymentId: string = payment.id;
+    const notes = payment.notes || {};
+    const userId: string = notes.userId;
+    const credits = Number(notes.credits);
+
+    if(!userId || !credits){
+      return{
+        received : true,
+        status: "skipped_missing_metadat"
+      }
+    }
+
+    //idempotency check
+    const existingPayment = await db
+      .select( { id: creditsLedger.id } )
+      .from(creditsLedger)
+      .where(eq(creditsLedger.referenceId, paymentId))
+      .limit(1);
+
+    if(existingPayment.length>0){
+      return{
+        received:true,
+        status:"already_credited"
+      }
+    }
+
+
+    //deposit credits
+    await db.insert(creditsLedger).values({
+      userId,
+      amount: credits,
+      reason: "topup",
+      referenceId: paymentId,
+    })
+
+    //Brodcast this on real-time over web-socket
+    const currentBalance = await getUserBalance(userId);
+    await publisher.publish(
+      getUserChannel(userId),
+      JSON.stringify({
+        type: "balance_updated",
+        balance: currentBalance.balance,
+        creditsAdded: credits,
+      })
+    );
+
+    return {
+      received: true,
+      status: "success",
+    }
+  }
+
+  return{
+    received:true,
+    status:"ignored_event"
+  }
+
 }

@@ -7,7 +7,7 @@
 
 import { Request, Response, NextFunction } from "express";
 import { AccessTokenPayload, verifyAccessToken } from "../lib/tokens.js";
-import { UnauthorizedError } from "../lib/errors.js";
+import { UnauthorizedError, ForbiddenError } from "../lib/errors.js";
 
 
 declare global{
@@ -51,7 +51,7 @@ export function requireAdmin(
         if(err) return next(err);
 
         if(req.user?.role !== "admin"){
-            return next(new UnauthorizedError("Admin access required"));
+            return next(new ForbiddenError("Admin access required"));
         }
 
         next();

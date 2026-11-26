@@ -14,7 +14,9 @@
     "db:seed": "tsx src/db/seed.ts",
     "db:studio": "drizzle-kit studio",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "test:e2e": "vitest run src/__tests__/e2e.test.ts",
+    "test:e2e:cli": "tsx scripts/run-e2e.ts"
   },
   "keywords": [],
   "author": "",

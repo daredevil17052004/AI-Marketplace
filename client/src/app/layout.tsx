@@ -5,7 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "_agentflow — Autonomous AI Agents Platform",
+  title: "Novyra — Autonomous AI Agents Platform",
   description: "Automate your workflows with specialized AI agents. Instant execution, pay-per-run credits, and seamless orchestration.",
 };
 

@@ -3,11 +3,10 @@ import { z } from "zod";
 import { getUserBalance, getUserLedger } from "../services/creditService.js";
 import { createCreditOrder, verifyAndCreditPayment } from "../services/paymentService.js";
 import { requireAuth } from "../middleware/auth.js";
+import { handleRazorpayWebhook } from "../services/paymentService.js";
+import { error } from "node:console";
 
 const router = Router();
-
-// All credit routes require authentication
-router.use(requireAuth);
 
 // GET /api/credits/balance
 router.get("/balance", async (req, res, next) => {
@@ -38,7 +37,7 @@ const orderSchema = z.object({
 router.post("/order", async (req, res, next) => {
     try {
         const { credits } = orderSchema.parse(req.body);
-        const order = await createCreditOrder(credits);
+        const order = await createCreditOrder(req.user!.userId, credits);
         res.json(order);
     } catch (err) {
         next(err);
@@ -70,5 +69,26 @@ router.post("/verify", async (req, res, next) => {
     }
 });
 
-export default router;
+router.post("/webhook", async(req, res, next) =>{
+    try{
+        const signature = req.headers["x-razorpay-signature"] as string;
+        if(!signature){
+            res.status(400).json({
+                error:"Missing x-razorpay-signature header"
+            });
+            return;
+        }
 
+        const rawBody = (req as any).rawBody || JSON.stringify(req.body);
+        const result = await handleRazorpayWebhook(rawBody,signature);
+        res.status(200).json(result);
+    }   catch(err){
+        next(err);
+    }
+
+})
+
+// All credit routes require authentication
+router.use(requireAuth);
+
+export default router;

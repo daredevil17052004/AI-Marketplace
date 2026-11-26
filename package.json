@@ -1,8 +1,8 @@
 {
-  "name": "ai-marketplace-workspace",
+  "name": "novyra",
   "version": "1.0.0",
   "private": true,
-  "description": "AI Marketplace root workspace",
+  "description": "Novyra - Autonomous AI Agents Platform",
   "scripts": {
     "dev": "node scripts/run-all.mjs",
     "start": "node scripts/run-all.mjs",
@@ -12,6 +12,9 @@
     "docker:down": "docker compose down",
     "db:migrate": "npm --prefix server run db:migrate",
     "db:seed": "npm --prefix server run db:seed",
-    "db:studio": "npm --prefix server run db:studio"
+    "db:studio": "npm --prefix server run db:studio",
+    "test": "npm --prefix server run test",
+    "test:e2e": "npm --prefix server run test:e2e",
+    "test:e2e:cli": "npm --prefix server run test:e2e:cli"
   }
 }
