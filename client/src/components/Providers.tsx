@@ -4,6 +4,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useState } from "react";
 import { AuthProvider } from "@/contexts/AuthContext";
 import SmoothScroll from "@/components/SmoothScroll";
+import GlobalJobToast from "./GlobalJobToast";
 
 export default function Providers({ children }: { children: React.ReactNode }) {
   const [queryClient] = useState(
@@ -24,6 +25,7 @@ export default function Providers({ children }: { children: React.ReactNode }) {
       <AuthProvider>
         <SmoothScroll>
           {children}
+          <GlobalJobToast/>
         </SmoothScroll>
       </AuthProvider>
     </QueryClientProvider>

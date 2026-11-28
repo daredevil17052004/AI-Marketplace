@@ -8,6 +8,28 @@ import { error } from "node:console";
 
 const router = Router();
 
+// --- PUBLIC ROUTE: Razorpay Webhook (No JWT required) ---
+router.post("/webhook", async (req, res, next) => {
+    try {
+        const signature = req.headers["x-razorpay-signature"] as string;
+        if (!signature) {
+            res.status(400).json({
+                error: "Missing x-razorpay-signature header",
+            });
+            return;
+        }
+
+        const rawBody = (req as any).rawBody || JSON.stringify(req.body);
+        const result = await handleRazorpayWebhook(rawBody, signature);
+        res.status(200).json(result);
+    } catch (err) {
+        next(err);
+    }
+});
+
+// All following credit routes require authentication
+router.use(requireAuth);
+
 // GET /api/credits/balance
 router.get("/balance", async (req, res, next) => {
     try {
@@ -68,27 +90,5 @@ router.post("/verify", async (req, res, next) => {
         next(err);
     }
 });
-
-router.post("/webhook", async(req, res, next) =>{
-    try{
-        const signature = req.headers["x-razorpay-signature"] as string;
-        if(!signature){
-            res.status(400).json({
-                error:"Missing x-razorpay-signature header"
-            });
-            return;
-        }
-
-        const rawBody = (req as any).rawBody || JSON.stringify(req.body);
-        const result = await handleRazorpayWebhook(rawBody,signature);
-        res.status(200).json(result);
-    }   catch(err){
-        next(err);
-    }
-
-})
-
-// All credit routes require authentication
-router.use(requireAuth);
 
 export default router;

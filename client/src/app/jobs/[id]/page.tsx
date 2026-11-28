@@ -18,6 +18,8 @@ import FormattedInput from "@/components/FormattedInput";
 import BackgroundBeams from "@/components/BackgroundBeams";
 import { fetchJob, Job } from "@/lib/api";
 import { formatDate } from "@/lib/utils";
+import { useJobStatus } from "@/hooks/useJobStatus";
+import { Zap } from "lucide-react";
 
 export default function JobDetailPage() {
   const params = useParams();
@@ -27,6 +29,20 @@ export default function JobDetailPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState(false);
+  const liveUpdate = useJobStatus(jobId);
+
+  useEffect(() => {
+    if (!liveUpdate.status || liveUpdate.status === "pending") return;
+    setJob((prev) => {
+      if (!prev) return prev;
+      return {
+        ...prev,
+        status: liveUpdate.status,
+        outputResult: liveUpdate.outputResult ?? prev.outputResult,
+        errorMessage: liveUpdate.errorMessage ?? prev.errorMessage,
+      };
+    });
+  }, [liveUpdate]);
 
   useEffect(() => {
     if (!jobId) return;
@@ -51,21 +67,7 @@ export default function JobDetailPage() {
     };
   }, [jobId]);
 
-  // Polling until terminal status
-  useEffect(() => {
-    if (!job || !jobId) return;
-    if (job.status === "completed" || job.status === "failed") return;
-
-    const interval = setInterval(() => {
-      fetchJob(jobId)
-        .then((data) => {
-          setJob(data);
-        })
-        .catch(() => {});
-    }, 2500);
-
-    return () => clearInterval(interval);
-  }, [job, jobId]);
+  // Polling until terminal status - removed 
 
   const copyJobId = async () => {
     if (!jobId) return;
@@ -125,7 +127,7 @@ export default function JobDetailPage() {
         {!isTerminal && (
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE]">
             <RefreshCw className="w-3 h-3 animate-spin text-[#2563EB]" />
-            <span>Live polling active…</span>
+            <span>Live polling connected</span>
           </div>
         )}
       </div>

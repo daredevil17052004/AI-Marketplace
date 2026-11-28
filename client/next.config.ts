@@ -27,6 +27,25 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async redirects() {
+    return [
+      {
+        source: "/marketplace",
+        destination: "/agents",
+        permanent: true,
+      },
+      {
+        source: "/marketplace/run/:agentId",
+        destination: "/agents/:agentId",
+        permanent: true,
+      },
+      {
+        source: "/marketplace/jobs/:jobId",
+        destination: "/jobs/:jobId",
+        permanent: true,
+      },
+    ];
+  },
   async rewrites() {
     return [
       {
