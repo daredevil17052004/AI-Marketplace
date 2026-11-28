@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -10,26 +10,61 @@ import {
   Copy,
   Check,
   AlertCircle,
+  Zap,
+  RotateCcw,
+  XCircle,
+  Loader2,
 } from "lucide-react";
 import StatusBadge from "@/components/StatusBadge";
 import JsonViewer from "@/components/JsonViewer";
 import FormattedOutput from "@/components/FormattedOutput";
 import FormattedInput from "@/components/FormattedInput";
 import BackgroundBeams from "@/components/BackgroundBeams";
-import { fetchJob, Job } from "@/lib/api";
+import { fetchJob, submitJob, cancelJob, Job } from "@/lib/api";
 import { formatDate } from "@/lib/utils";
 import { useJobStatus } from "@/hooks/useJobStatus";
-import { Zap } from "lucide-react";
 
 export default function JobDetailPage() {
   const params = useParams();
+  const router = useRouter();
   const jobId = params.id as string;
 
   const [job, setJob] = useState<Job | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState(false);
+  const [cancelling, setCancelling] = useState(false);
+  const [retrying, setRetrying] = useState(false);
   const liveUpdate = useJobStatus(jobId);
+
+  const handleCancel = async () => {
+    if (!confirm("Are you sure you want to cancel this execution? Your credits will be refunded.")) return;
+    setCancelling(true);
+    try {
+      await cancelJob(jobId);
+      setJob((prev) =>
+        prev
+          ? { ...prev, status: "failed", errorMessage: "Cancelled by user" }
+          : null
+      );
+    } catch (err) {
+      alert(err instanceof Error ? err.message : "Failed to cancel job.");
+    } finally {
+      setCancelling(false);
+    }
+  };
+
+  const handleRetry = async () => {
+    if (!job) return;
+    setRetrying(true);
+    try {
+      const newJob = await submitJob(job.agentId, job.inputPayload || {});
+      router.push(`/jobs/${newJob.id}`);
+    } catch (err) {
+      alert(err instanceof Error ? err.message : "Failed to retry job.");
+      setRetrying(false);
+    }
+  };
 
   useEffect(() => {
     if (!liveUpdate.status || liveUpdate.status === "pending") return;
@@ -126,8 +161,8 @@ export default function JobDetailPage() {
 
         {!isTerminal && (
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE]">
-            <RefreshCw className="w-3 h-3 animate-spin text-[#2563EB]" />
-            <span>Live polling connected</span>
+            <Zap className="w-3 h-3 text-[#2563EB] animate-pulse" />
+            <span>Live WebSocket connected</span>
           </div>
         )}
       </div>
@@ -153,14 +188,54 @@ export default function JobDetailPage() {
               </h1>
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               <StatusBadge status={job.status} className="px-3.5 py-1.5 text-sm" />
+
+              {/* In-Flight Cancel Button */}
+              {!isTerminal && (
+                <button
+                  type="button"
+                  onClick={handleCancel}
+                  disabled={cancelling}
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-full border border-[#FECDD3] text-[#BE123C] bg-[#FFF1F2] hover:bg-[#FFE4E6] transition-colors cursor-pointer disabled:opacity-50"
+                  title="Cancel execution and refund credits"
+                >
+                  {cancelling ? (
+                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                  ) : (
+                    <XCircle className="w-3.5 h-3.5 text-[#E11D48]" />
+                  )}
+                  <span>Cancel Execution</span>
+                </button>
+              )}
+
+              {/* 1-Click Retry for Failed Jobs */}
+              {job.status === "failed" && (
+                <button
+                  type="button"
+                  onClick={handleRetry}
+                  disabled={retrying}
+                  className="btn-zap-primary text-xs py-2 px-4 cursor-pointer disabled:opacity-50 inline-flex items-center gap-1.5"
+                >
+                  {retrying ? (
+                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                  ) : (
+                    <RotateCcw className="w-3.5 h-3.5" />
+                  )}
+                  <span>Retry Job</span>
+                </button>
+              )}
+
+              {/* Re-run with Same Inputs (Prefilled Form) */}
               <Link
-                href={`/agents/${job.agentId}`}
-                className="btn-zap-primary text-xs py-2 px-4"
+                href={`/agents/${job.agentId}?prefill=${encodeURIComponent(
+                  JSON.stringify(job.inputPayload || {})
+                )}&fromJob=${job.id}`}
+                className="btn-zap-secondary text-xs py-2 px-4 inline-flex items-center gap-1.5"
+                title="Opens agent page with inputs pre-populated"
               >
                 <Bot className="w-3.5 h-3.5" />
-                <span>Re-run Agent</span>
+                <span>Re-run with inputs</span>
               </Link>
             </div>
           </div>
@@ -208,7 +283,7 @@ export default function JobDetailPage() {
           </div>
 
           {job.status === "failed" ? (
-            <div className="bg-[#FFF1F2] border border-[#FECDD3] rounded-2xl p-5 text-xs text-[#BE123C] space-y-2">
+            <div className="bg-[#FFF1F2] border border-[#FECDD3] rounded-2xl p-5 text-xs text-[#BE123C] space-y-3">
               <p className="font-bold flex items-center gap-2">
                 <AlertCircle className="w-4 h-4 text-[#E11D48]" />
                 Error reported during execution:
@@ -216,6 +291,19 @@ export default function JobDetailPage() {
               <p className="leading-relaxed font-mono bg-white/70 p-3 rounded-xl border border-[#FECDD3]">
                 {job.errorMessage || "Unknown error occurred during agent execution."}
               </p>
+              <button
+                type="button"
+                onClick={handleRetry}
+                disabled={retrying}
+                className="btn-zap-primary text-xs py-2 px-4 cursor-pointer disabled:opacity-50 inline-flex items-center gap-1.5"
+              >
+                {retrying ? (
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                ) : (
+                  <RotateCcw className="w-3.5 h-3.5" />
+                )}
+                <span>Retry Execution Now</span>
+              </button>
             </div>
           ) : job.status === "completed" ? (
             <FormattedOutput outputResult={job.outputResult} agentName={job.agentName} />

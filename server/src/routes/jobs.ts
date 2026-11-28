@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { z } from "zod";
-import { createJob, getJobById, listUserJobs } from "../services/jobService.js";
+import { cancelJob, createJob, getJobById, listUserJobs } from "../services/jobService.js";
 import { requireAuth } from "../middleware/auth.js";
 
 const router = Router();
@@ -40,5 +40,15 @@ router.get("/:id", requireAuth, async (req, res, next) => {
         next(err);
     }
 });
+
+//post cancel job
+router.post("/:id/cancel", requireAuth, async (req, res, next) =>{
+    try{
+        const result = await cancelJob(req.params.id as string, req.user!.userId);
+        res.json(result);
+    }catch(err){
+        next(err);
+    }
+})
 
 export default router;

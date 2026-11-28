@@ -6,6 +6,12 @@ import { enqueueAgentJob } from "../lib/queue.js";
 import { InsufficientCreditsError, NotFoundError } from "../lib/errors.js";
 import { getAgentById } from "./agentService.js";
 import logger from "../lib/logger.js";
+import { agentQueue } from "../lib/queue.js";
+import { publishJobEvent } from "../lib/pubsub.js";
+import { ValidationError } from "../lib/errors.js";
+import { throwDeprecation } from "node:process";
+import { text } from "node:stream/consumers";
+import { success } from "zod";
 
 export async function createJob(userId: string, agentId: string, inputPayload: Record<string, unknown>) {
 
@@ -82,4 +88,65 @@ export async function listUserJobs(userId: string) {
     .from(jobs)
     .where(eq(jobs.userId, userId))
     .orderBy(desc(jobs.createdAt));
+}
+
+export async function  cancelJob(jobId:string, userId:string) {
+  const [job] = await db
+    .select()
+    .from(jobs)
+    .where(eq(jobs.id, jobId))
+    .limit(1);
+
+  if(!job) throw new NotFoundError("Job");
+  if(job.userId !== userId){
+    throw new NotFoundError("Job");
+  }
+
+  if(job.status !== "pending" && job.status !== "processing"){
+    throw new ValidationError("Only pending or processing jobs can be cancelled.")
+  }
+
+  //eviction from bull mq
+  try{
+    const bullJob = await agentQueue.getJob(jobId);
+    if(bullJob){
+      await bullJob.remove();
+    }
+  }catch(err){
+    logger.warn({ jobId, err }, "Failed to remove job from BullMQ queue");
+  }
+
+  const agent = await getAgentById(job.agentId);
+
+  return await db.transaction(async (tx) => {
+    await tx
+      .update(jobs)
+      .set({
+        status: "failed",
+        errorMessage: "Cancelled by user",
+        completedAt: new Date(),
+      })
+      .where(eq(jobs.id, jobId));
+
+    await tx
+      .insert(creditsLedger)
+      .values({
+        userId,
+        amount: agent.creditCost,
+        reason: "job_refund",
+        jobId,
+      });
+
+    await publishJobEvent(userId, {
+      jobId,
+      status: "failed",
+      errorMessage: "Cancelled by user",
+    });
+
+    return {
+      success: true,
+      message: "Job cancelled and credits refunded.",
+    };
+  });
+
 }

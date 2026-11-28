@@ -164,6 +164,13 @@ export async function fetchJob(jobId: string): Promise<Job> {
   return request<Job>(`/jobs/${jobId}`);
 }
 
+export async function cancelJob(jobId: string,): Promise<{success: boolean, message:string}> {
+    return request<{ success: boolean, message: string }>
+    (`/jobs/${jobId}/cancel`,{
+      method:"POST",
+    });
+}
+
 // ─── Credits Endpoints ────────────────────────────────────────────────────────
 
 export async function fetchCreditBalance(): Promise<{ balance: number }> {
