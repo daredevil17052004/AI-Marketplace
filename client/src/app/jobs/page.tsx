@@ -23,12 +23,27 @@ export default function JobsHistoryPage() {
   const [selectedStatus, setSelectedStatus] = useState<string>("All");
   const [search, setSearch] = useState("");
   const pollingRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const [page, setPage] = useState(1);
+  const [limit] = useState(10);
+  const [pagination, setPagination] = useState({
+    total: 0,
+    page: 1,
+    limit: 10,
+    totalPages: 1,
+  });
+
 
   const loadJobs = useCallback(async (silent = false) => {
     if (!silent) setIsRefreshing(true);
     try {
-      const data = await fetchJobs();
-      setJobs(data);
+      const res = await fetchJobs({
+        page,
+        limit,
+        status: selectedStatus,
+        search: search.trim(),
+      });
+      setJobs(res.data);
+      setPagination(res.pagination);
       setError(null);
     } catch (e) {
       if (!silent) {
@@ -38,30 +53,22 @@ export default function JobsHistoryPage() {
       setLoading(false);
       setIsRefreshing(false);
     }
-  }, []);
+  }, [page, limit, selectedStatus, search]);
 
-  // Initial load
+  // Initial and reactive load on filter/page change
   useEffect(() => {
-    let ignore = false;
-    fetchJobs()
-      .then((data) => {
-        if (!ignore) {
-          setJobs(data);
-          setError(null);
-          setLoading(false);
-        }
-      })
-      .catch((e) => {
-        if (!ignore) {
-          setError(e instanceof Error ? e.message : "Failed to load jobs.");
-          setLoading(false);
-        }
-      });
+    loadJobs();
+  }, [loadJobs]);
 
-    return () => {
-      ignore = true;
-    };
-  }, []);
+  const handleStatusChange = (status: string) => {
+    setSelectedStatus(status);
+    setPage(1);
+  };
+
+  const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setSearch(e.target.value);
+    setPage(1);
+  };
 
   // Auto-poll while any job is in a non-terminal state
   useEffect(() => {
@@ -85,21 +92,7 @@ export default function JobsHistoryPage() {
 
   const statuses = ["All", "Pending", "Processing", "Completed", "Failed"];
 
-  const filteredJobs = useMemo(() => {
-    return jobs.filter((j) => {
-      const matchesStatus =
-        selectedStatus === "All" ||
-        j.status.toLowerCase() === selectedStatus.toLowerCase();
-
-      const q = search.toLowerCase();
-      const matchesSearch =
-        j.id.toLowerCase().includes(q) ||
-        (j.agentName && j.agentName.toLowerCase().includes(q)) ||
-        j.agentId.toLowerCase().includes(q);
-
-      return matchesStatus && matchesSearch;
-    });
-  }, [jobs, selectedStatus, search]);
+  const filteredJobs = jobs;
 
   return (
     <div className="relative min-h-[calc(100vh-4.5rem)] p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full space-y-8 bg-[#FFFDF9]">
@@ -150,7 +143,7 @@ export default function JobsHistoryPage() {
           <input
             type="text"
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
+            onChange={handleSearchChange}
             placeholder="Search by job ID or agent name..."
             className="w-full pl-10 pr-4 py-2.5 bg-white border border-[#D5CBC0] rounded-full text-sm text-[#201515] placeholder-[#9C9087] outline-none focus:border-[#FF4F00] focus:ring-2 focus:ring-[#FF4F00]/20 transition-all shadow-xs"
           />
@@ -164,7 +157,7 @@ export default function JobsHistoryPage() {
               <button
                 key={s}
                 type="button"
-                onClick={() => setSelectedStatus(s)}
+                onClick={() => handleStatusChange(s)}
                 className={cn(
                   "relative px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors whitespace-nowrap cursor-pointer z-10",
                   isSelected
@@ -258,6 +251,42 @@ export default function JobsHistoryPage() {
                 </Link>
               </motion.div>
             ))}
+
+            {pagination.totalPages > 1 && (
+              <div className="flex items-center justify-between px-6 py-4 border-t border-[#EAE3D9] bg-[#FAF5EE]/50">
+                <span className="text-xs text-[#5C524C]">
+                  Showing <strong className="text-[#201515]">{(pagination.page - 1) * pagination.limit + 1}</strong> to{" "}
+                  <strong className="text-[#201515]">
+                    {Math.min(pagination.page * pagination.limit, pagination.total)}
+                  </strong>{" "}
+                  of <strong className="text-[#201515]">{pagination.total}</strong> executions
+                </span>
+
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setPage((p) => Math.max(1, p - 1))}
+                    disabled={pagination.page <= 1}
+                    className="px-3 py-1.5 text-xs font-semibold rounded-lg border border-[#EAE3D9] bg-white text-[#201515] disabled:opacity-40 disabled:cursor-not-allowed hover:bg-[#FAF5EE] transition-colors cursor-pointer"
+                  >
+                    Previous
+                  </button>
+
+                  <span className="text-xs font-semibold text-[#5C524C] px-2">
+                    Page {pagination.page} of {pagination.totalPages}
+                  </span>
+
+                  <button
+                    type="button"
+                    onClick={() => setPage((p) => Math.min(pagination.totalPages, p + 1))}
+                    disabled={pagination.page >= pagination.totalPages}
+                    className="px-3 py-1.5 text-xs font-semibold rounded-lg border border-[#EAE3D9] bg-white text-[#201515] disabled:opacity-40 disabled:cursor-not-allowed hover:bg-[#FAF5EE] transition-colors cursor-pointer"
+                  >
+                    Next
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
         )}
       </div>

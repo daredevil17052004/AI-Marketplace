@@ -94,7 +94,7 @@ export default function ProfilePage() {
           }
 
           if (jobsData.status === "fulfilled") {
-            setJobs(jobsData.value);
+            setJobs(jobsData.value?.data || []);
           }
           if (ledgerData.status === "fulfilled") {
             setLedger(ledgerData.value);

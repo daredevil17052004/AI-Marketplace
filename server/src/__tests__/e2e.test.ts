@@ -258,14 +258,17 @@ describe("Novyra Platform — Comprehensive End-to-End (E2E) Test Suite", () => 
       expect(job.userId).toBe(userId);
     });
 
-    it("GET /api/jobs lists user jobs in descending order", async () => {
+    it("GET /api/jobs lists user jobs in descending order with pagination", async () => {
       const res = await fetch(`${BASE_URL}/api/jobs`, {
         headers: { Authorization: `Bearer ${userToken}` },
       });
 
       expect(res.status).toBe(200);
-      const jobs = await res.json();
+      const json = await res.json();
+      const jobs = json.data ?? json;
       expect(Array.isArray(jobs)).toBe(true);
+      expect(json.pagination).toBeDefined();
+      expect(json.pagination.page).toBe(1);
       const found = jobs.find((j: any) => j.id === createdJobId);
       expect(found).toBeDefined();
     });

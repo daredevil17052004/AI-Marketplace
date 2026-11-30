@@ -1,5 +1,5 @@
 // src/services/jobService.ts
-import { eq, sql, desc } from "drizzle-orm";
+import { eq, sql, desc, or, ilike, and, SQL } from "drizzle-orm";
 import { db } from "../db/index.js";
 import { jobs, creditsLedger, agents } from "../db/schema.js";
 import { enqueueAgentJob } from "../lib/queue.js";
@@ -82,12 +82,82 @@ export async function getJobById(jobId: string, userId: string) {
   return job;
 }
 
-export async function listUserJobs(userId: string) {
-  return db
-    .select()
+
+export interface ListUserJobsOptions{
+  page?: number;
+  limit?: number;
+  status?: string;
+  agentId?: string;
+  search?: string;
+}
+export async function listUserJobs(userId: string, options: ListUserJobsOptions = {}) {
+  const page = Math.max(1,Number(options.page) || 1);
+  const limit = Math.min(50, Math.max(1, Number(options.limit) || 15));
+  const offset = (page - 1) * limit;
+
+  const filters: (SQL | undefined)[] = [eq(jobs.userId, userId)];
+
+  if(options.status && options.status !== "ALL"){
+    filters.push(eq(jobs.status,
+      options.status.toLowerCase() as any
+    ))
+  }
+
+  if (options.agentId) {
+    filters.push(eq(jobs.agentId, options.agentId));
+  }
+
+  // Optional search by Job ID or Agent Name
+  if (options.search && options.search.trim()) {
+    const s = `%${options.search.trim()}%`;
+    filters.push(
+      or(
+        sql`cast(${jobs.id} as text) ilike ${s}`,
+        ilike(agents.name, s)
+      )
+    );
+  }
+
+  const whereClause = and(...filters);
+  const [countResult] = await db
+    .select({ count: sql<number>`count(*)` })
     .from(jobs)
-    .where(eq(jobs.userId, userId))
-    .orderBy(desc(jobs.createdAt));
+    .leftJoin(agents, eq(jobs.agentId, agents.id))
+    .where(whereClause);
+
+  const total = Number(countResult?.count ?? 0);
+
+  // 2. Fetch paginated slice joined with agents table (so agentName is included)
+  const data = await db
+    .select({
+      id: jobs.id,
+      userId: jobs.userId,
+      agentId: jobs.agentId,
+      agentName: agents.name,
+      status: jobs.status,
+      inputPayload: jobs.inputPayload,
+      outputResult: jobs.outputResult,
+      errorMessage: jobs.errorMessage,
+      createdAt: jobs.createdAt,
+      completedAt: jobs.completedAt,
+      durationMs: jobs.durationMs,
+    })
+    .from(jobs)
+    .leftJoin(agents, eq(jobs.agentId, agents.id))
+    .where(whereClause)
+    .orderBy(desc(jobs.createdAt))
+    .limit(limit)
+    .offset(offset);
+
+  return {
+    data,
+    pagination: {
+      total,
+      page,
+      limit,
+      totalPages: Math.ceil(total / limit) || 1,
+    },
+  };
 }
 
 export async function  cancelJob(jobId:string, userId:string) {

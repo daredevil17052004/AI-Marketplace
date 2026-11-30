@@ -5,7 +5,12 @@ const router = Router();
 
 router.get("/", async(req, res, next)=>{
     try{
-        const agents = await listAgents();
+        const {search, category, isActive} = req.query;
+        const agents = await listAgents({
+            search : search ? String(search) : undefined,
+            category : category ? String(category) : undefined,
+            isActive: isActive !== undefined ? isActive === "true" : undefined
+        });
         res.json(agents);
     }catch(err){
         next(err);

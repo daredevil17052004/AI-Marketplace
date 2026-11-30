@@ -76,6 +76,26 @@ export interface UserSummary {
   createdAt: string;
 }
 
+export interface PaginationInfo {
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+}
+
+export interface PaginatedResponse<T> {
+  data: T[];
+  pagination: PaginationInfo;
+}
+
+export interface FetchJobsParams {
+  page?: number;
+  limit?: number;
+  status?: string;
+  search?: string;
+  agentId?: string;
+}
+
 // ─── Request Helper with Auto-Refresh ──────────────────────────────────────────
 
 async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
@@ -149,8 +169,29 @@ export async function fetchAgent(id: string): Promise<Agent> {
 
 // ─── Job Endpoints ────────────────────────────────────────────────────────────
 
-export async function fetchJobs(): Promise<Job[]> {
-  return request<Job[]>("/jobs");
+export async function fetchJobs(params?: FetchJobsParams): Promise<PaginatedResponse<Job>> {
+  const query = new URLSearchParams();
+  if (params?.page) query.set("page", String(params.page));
+  if (params?.limit) query.set("limit", String(params.limit));
+  if (params?.status && params.status !== "All") query.set("status", params.status.toLowerCase());
+  if (params?.search && params.search.trim()) query.set("search", params.search.trim());
+  if (params?.agentId) query.set("agentId", params.agentId);
+
+  const qs = query.toString();
+  const path = qs ? `/jobs?${qs}` : "/jobs";
+  const res = await request<any>(path);
+
+  // Backward compatibility fallback in case raw array is returned
+  if (Array.isArray(res)) {
+    return {
+      data: res,
+      pagination: { total: res.length, page: 1, limit: res.length || 15, totalPages: 1 },
+    };
+  }
+  return {
+    data: Array.isArray(res?.data) ? res.data : [],
+    pagination: res?.pagination || { total: 0, page: 1, limit: 15, totalPages: 1 },
+  };
 }
 
 export async function submitJob(agentId: string, inputPayload: Record<string, unknown>): Promise<{ id: string }> {

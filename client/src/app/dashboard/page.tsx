@@ -33,12 +33,12 @@ export default function DashboardPage() {
   useEffect(() => {
     async function loadData() {
       try {
-        const [jobsData, ledgerData] = await Promise.all([
+        const [jobsRes, ledgerData] = await Promise.all([
           fetchJobs(),
           fetchCreditLedger(),
         ]);
-        setJobs(jobsData);
-        setLedger(ledgerData);
+        setJobs(jobsRes?.data || []);
+        setLedger(ledgerData || []);
       } catch (err) {
         console.error("Dashboard data load error:", err);
       } finally {

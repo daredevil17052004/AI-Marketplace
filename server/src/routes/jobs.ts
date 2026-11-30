@@ -13,8 +13,15 @@ const createSchema = z.object({
 // GET /api/jobs — list all jobs for the current authenticated user
 router.get("/", requireAuth, async (req, res, next) => {
     try {
-        const jobs = await listUserJobs(req.user!.userId);
-        res.json(jobs);
+        const { page, limit, status, agentId, search } = req.query;
+        const result = await listUserJobs(req.user!.userId, {
+            page: page ? Number(page) : undefined,
+            limit: limit ? Number(limit) : undefined,
+            status: status ? String(status) : undefined,
+            agentId: agentId ? String(agentId) : undefined,
+            search: search ? String(search) : undefined,
+        });
+        res.json(result);
     } catch (err) {
         next(err);
     }
