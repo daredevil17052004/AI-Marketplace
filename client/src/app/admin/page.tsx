@@ -15,6 +15,11 @@ import {
   Zap,
   ArrowRight,
   AlertTriangle,
+  Coins,
+  UserCheck,
+  UserX,
+  ShieldCheck,
+  Loader2,
 } from "lucide-react";
 import StatusBadge from "@/components/StatusBadge";
 import BackgroundBeams from "@/components/BackgroundBeams";
@@ -25,6 +30,9 @@ import {
   deleteAdminAgent,
   fetchAdminJobs,
   fetchAdminUsers,
+  adjustAdminUserCredits,
+  toggleAdminUserStatus,
+  updateAdminUserRole,
   Agent,
   Job,
   UserSummary,
@@ -42,6 +50,64 @@ export default function AdminPage() {
 
   // Delete modal state
   const [agentToDelete, setAgentToDelete] = useState<Agent | null>(null);
+
+  // Credit Adjustment Modal state (ADM-01)
+  const [creditModalUser, setCreditModalUser] = useState<UserSummary | null>(null);
+  const [creditAmount, setCreditAmount] = useState<number>(50);
+  const [creditType, setCreditType] = useState<"grant" | "deduct">("grant");
+  const [creditReason, setCreditReason] = useState<string>("");
+  const [creditActionLoading, setCreditActionLoading] = useState(false);
+  const [userActionLoadingId, setUserActionLoadingId] = useState<string | null>(null);
+  const [actionError, setActionError] = useState<string | null>(null);
+
+  const handleAdjustCredits = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!creditModalUser || !creditAmount || !creditReason.trim()) return;
+    setCreditActionLoading(true);
+    setActionError(null);
+    try {
+      const finalAmount = creditType === "grant" ? Math.abs(creditAmount) : -Math.abs(creditAmount);
+      const res = await adjustAdminUserCredits(creditModalUser.id, finalAmount, creditReason.trim());
+      setUsers((prev) =>
+        prev.map((u) => (u.id === creditModalUser.id ? { ...u, creditsBalance: res.newBalance } : u))
+      );
+      setCreditModalUser(null);
+      setCreditReason("");
+      setCreditAmount(50);
+    } catch (err) {
+      setActionError(err instanceof Error ? err.message : "Failed to adjust credits");
+    } finally {
+      setCreditActionLoading(false);
+    }
+  };
+
+  const handleToggleUserStatus = async (targetUser: UserSummary) => {
+    setUserActionLoadingId(targetUser.id);
+    try {
+      const updated = await toggleAdminUserStatus(targetUser.id, !targetUser.isSuspended);
+      setUsers((prev) =>
+        prev.map((u) => (u.id === targetUser.id ? { ...u, isSuspended: updated.isSuspended } : u))
+      );
+    } catch (err) {
+      alert(err instanceof Error ? err.message : "Failed to update user status");
+    } finally {
+      setUserActionLoadingId(null);
+    }
+  };
+
+  const handleRoleChange = async (targetUser: UserSummary, newRole: "user" | "admin") => {
+    setUserActionLoadingId(targetUser.id);
+    try {
+      const updated = await updateAdminUserRole(targetUser.id, newRole);
+      setUsers((prev) =>
+        prev.map((u) => (u.id === targetUser.id ? { ...u, role: updated.role } : u))
+      );
+    } catch (err) {
+      alert(err instanceof Error ? err.message : "Failed to update user role");
+    } finally {
+      setUserActionLoadingId(null);
+    }
+  };
 
   const loadData = useCallback(async () => {
     if (!user || user.role !== "admin") return;
@@ -353,39 +419,101 @@ export default function AdminPage() {
                   <tr className="border-b border-[#EAE3D9] bg-[#FAF5EE] text-[#5C524C]">
                     <th className="px-6 py-3.5 font-bold">User Email</th>
                     <th className="px-6 py-3.5 font-bold">Role</th>
+                    <th className="px-6 py-3.5 font-bold">Status</th>
                     <th className="px-6 py-3.5 font-bold">Credits Balance</th>
                     <th className="px-6 py-3.5 font-bold">Joined Date</th>
+                    <th className="px-6 py-3.5 font-bold text-right">Actions</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#EAE3D9] text-[#201515]">
-                  {users.map((u) => (
-                    <tr key={u.id} className="hover:bg-[#FAF5EE] transition-colors">
-                      <td className="px-6 py-4 font-bold text-[#201515]">
-                        {u.email}
-                      </td>
-                      <td className="px-6 py-4">
-                        <span
-                          className={cn(
-                            "px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider",
-                            u.role === "admin"
-                              ? "bg-[#FFF2EB] text-[#D43F00] border border-[#FFD6C2]"
-                              : "bg-[#FAF5EE] text-[#5C524C] border border-[#EAE3D9]"
+                  {users.map((u) => {
+                    const isSelf = u.id === user?.id;
+                    const isLoading = userActionLoadingId === u.id;
+                    return (
+                      <tr key={u.id} className="hover:bg-[#FAF5EE] transition-colors">
+                        <td className="px-6 py-4 font-bold text-[#201515]">
+                          <div className="flex items-center gap-2">
+                            <span>{u.email}</span>
+                            {isSelf && (
+                              <span className="text-[10px] bg-[#FAF5EE] text-[#887E78] border border-[#EAE3D9] px-1.5 py-0.5 rounded font-mono">
+                                you
+                              </span>
+                            )}
+                          </div>
+                        </td>
+                        <td className="px-6 py-4">
+                          <select
+                            value={u.role}
+                            disabled={isSelf || isLoading}
+                            onChange={(e) => handleRoleChange(u, e.target.value as "user" | "admin")}
+                            className={cn(
+                              "px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider border outline-none cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed",
+                              u.role === "admin"
+                                ? "bg-[#FFF2EB] text-[#D43F00] border-[#FFD6C2]"
+                                : "bg-[#FAF5EE] text-[#5C524C] border-[#EAE3D9]"
+                            )}
+                          >
+                            <option value="user">USER</option>
+                            <option value="admin">ADMIN</option>
+                          </select>
+                        </td>
+                        <td className="px-6 py-4">
+                          {u.isSuspended ? (
+                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#FFF1F2] text-[#BE123C] border border-[#FECDD3]">
+                              <UserX className="w-3 h-3" />
+                              <span>Suspended</span>
+                            </span>
+                          ) : (
+                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#F0FDF4] text-[#15803D] border border-[#BBF7D0]">
+                              <UserCheck className="w-3 h-3" />
+                              <span>Active</span>
+                            </span>
                           )}
-                        >
-                          {u.role}
-                        </span>
-                      </td>
-                      <td className="px-6 py-4">
-                        <span className="inline-flex items-center gap-1 font-mono font-bold text-[#201515]">
-                          <Zap className="w-3 h-3 fill-[#FF4F00] text-[#FF4F00]" />
-                          {u.creditsBalance}
-                        </span>
-                      </td>
-                      <td className="px-6 py-4 text-[#5C524C]">
-                        {formatDate(u.createdAt)}
-                      </td>
-                    </tr>
-                  ))}
+                        </td>
+                        <td className="px-6 py-4">
+                          <span className="inline-flex items-center gap-1 font-mono font-bold text-[#201515]">
+                            <Zap className="w-3 h-3 fill-[#FF4F00] text-[#FF4F00]" />
+                            {u.creditsBalance}
+                          </span>
+                        </td>
+                        <td className="px-6 py-4 text-[#5C524C]">
+                          {formatDate(u.createdAt)}
+                        </td>
+                        <td className="px-6 py-4 text-right">
+                          <div className="inline-flex items-center gap-2">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setCreditModalUser(u);
+                                setCreditAmount(50);
+                                setCreditType("grant");
+                                setCreditReason("");
+                                setActionError(null);
+                              }}
+                              className="px-2.5 py-1 text-xs font-semibold rounded-lg border border-[#EAE3D9] bg-white text-[#201515] hover:bg-[#FAF5EE] hover:border-[#D5CBC0] transition-colors cursor-pointer inline-flex items-center gap-1"
+                            >
+                              <Coins className="w-3 h-3 text-[#FF4F00]" />
+                              <span>Adjust</span>
+                            </button>
+
+                            <button
+                              type="button"
+                              disabled={isSelf || isLoading}
+                              onClick={() => handleToggleUserStatus(u)}
+                              className={cn(
+                                "px-2.5 py-1 text-xs font-semibold rounded-lg border transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed",
+                                u.isSuspended
+                                  ? "border-[#BBF7D0] bg-[#F0FDF4] text-[#15803D] hover:bg-[#DCFCE7]"
+                                  : "border-[#FECDD3] bg-[#FFF1F2] text-[#BE123C] hover:bg-[#FFE4E6]"
+                              )}
+                            >
+                              {u.isSuspended ? "Reactivate" : "Suspend"}
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
             </div>
@@ -422,6 +550,123 @@ export default function AdminPage() {
                 Delete Agent
               </button>
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* Credit Adjustment Modal (ADM-01) */}
+      {creditModalUser && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs">
+          <div className="w-full max-w-md rounded-3xl border border-[#EAE3D9] bg-white p-6 space-y-5 shadow-2xl">
+            <div className="flex items-center justify-between pb-3 border-b border-[#EAE3D9]">
+              <div className="flex items-center gap-2.5">
+                <div className="p-2 rounded-xl bg-[#FFF2EB] border border-[#FFD6C2]">
+                  <Coins className="w-5 h-5 text-[#FF4F00]" />
+                </div>
+                <div>
+                  <h3 className="font-heading text-base font-bold text-[#201515]">Adjust User Credits</h3>
+                  <p className="text-xs text-[#5C524C]">{creditModalUser.email}</p>
+                </div>
+              </div>
+              <div className="text-right">
+                <span className="text-[10px] text-[#887E78] uppercase font-bold tracking-wider">Current Balance</span>
+                <div className="flex items-center gap-1 font-mono font-bold text-sm text-[#201515]">
+                  <Zap className="w-3.5 h-3.5 fill-[#FF4F00] text-[#FF4F00]" />
+                  {creditModalUser.creditsBalance}
+                </div>
+              </div>
+            </div>
+
+            {actionError && (
+              <div className="bg-[#FFF1F2] border border-[#FECDD3] rounded-2xl p-3 text-xs text-[#BE123C]">
+                {actionError}
+              </div>
+            )}
+
+            <form onSubmit={handleAdjustCredits} className="space-y-4">
+              {/* Grant or Deduct toggle */}
+              <div className="grid grid-cols-2 gap-2 p-1 bg-[#FAF5EE] rounded-2xl border border-[#EAE3D9]">
+                <button
+                  type="button"
+                  onClick={() => setCreditType("grant")}
+                  className={cn(
+                    "py-2 text-xs font-bold rounded-xl transition-all cursor-pointer",
+                    creditType === "grant"
+                      ? "bg-white text-[#15803D] shadow-xs border border-[#BBF7D0]"
+                      : "text-[#5C524C] hover:text-[#201515]"
+                  )}
+                >
+                  + Grant Credits
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setCreditType("deduct")}
+                  className={cn(
+                    "py-2 text-xs font-bold rounded-xl transition-all cursor-pointer",
+                    creditType === "deduct"
+                      ? "bg-white text-[#BE123C] shadow-xs border border-[#FECDD3]"
+                      : "text-[#5C524C] hover:text-[#201515]"
+                  )}
+                >
+                  - Deduct Credits
+                </button>
+              </div>
+
+              {/* Amount */}
+              <div>
+                <label className="block text-xs font-bold text-[#201515] mb-1">
+                  Amount
+                </label>
+                <input
+                  type="number"
+                  min="1"
+                  value={creditAmount}
+                  onChange={(e) => setCreditAmount(Math.max(1, parseInt(e.target.value) || 0))}
+                  className="w-full px-3.5 py-2.5 bg-white border border-[#D5CBC0] rounded-xl text-sm font-mono font-bold text-[#201515] outline-none focus:border-[#FF4F00]"
+                  required
+                />
+              </div>
+
+              {/* Reason / Memo */}
+              <div>
+                <label className="block text-xs font-bold text-[#201515] mb-1">
+                  Reason / Memo (Required for Audit Ledger)
+                </label>
+                <input
+                  type="text"
+                  value={creditReason}
+                  onChange={(e) => setCreditReason(e.target.value)}
+                  placeholder="e.g. Goodwill bonus, promotional tier, dispute refund"
+                  className="w-full px-3.5 py-2.5 bg-white border border-[#D5CBC0] rounded-xl text-xs text-[#201515] outline-none focus:border-[#FF4F00]"
+                  required
+                />
+              </div>
+
+              <div className="flex items-center justify-end gap-3 pt-3">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCreditModalUser(null);
+                    setActionError(null);
+                  }}
+                  disabled={creditActionLoading}
+                  className="btn-zap-secondary text-xs px-4 py-2"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={creditActionLoading}
+                  className={cn(
+                    "btn-zap-primary text-xs px-5 py-2 font-bold cursor-pointer inline-flex items-center gap-1.5",
+                    creditType === "deduct" && "bg-[#E11D48] hover:bg-[#BE123C] border-none"
+                  )}
+                >
+                  {creditActionLoading && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
+                  <span>{creditType === "grant" ? "Grant Credits" : "Deduct Credits"}</span>
+                </button>
+              </div>
+            </form>
           </div>
         </div>
       )}

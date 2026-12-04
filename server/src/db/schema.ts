@@ -37,6 +37,7 @@ export const users = pgTable("users",{
     // just clearing this column - the old token becomes useless even
     // though it hasn't technically expired yet.
     currentRefreshTokenId: uuid("current_refresh_token_id"),
+    isSuspended: boolean("is_suspended").notNull().default(false),
     createdAt: timestamp("created_at").notNull().defaultNow(),
 })
 

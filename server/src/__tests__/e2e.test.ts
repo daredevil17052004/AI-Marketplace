@@ -434,6 +434,114 @@ describe("Novyra Platform — Comprehensive End-to-End (E2E) Test Suite", () => 
       });
       expect(deleteRes.status).toBe(200);
     });
+
+    it("Admin can manually adjust user credits (grant & deduct) - ADM-01", async () => {
+      // 1. Grant 50 credits
+      const grantRes = await fetch(`${BASE_URL}/api/admin/users/${userId}/credits`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${adminToken}`,
+        },
+        body: JSON.stringify({
+          amount: 50,
+          reason: "E2E goodwill grant test",
+        }),
+      });
+      expect(grantRes.status).toBe(200);
+      const grantData = await grantRes.json();
+      expect(grantData.success).toBe(true);
+      expect(grantData.newBalance).toBeGreaterThanOrEqual(140); // 100 - job cost + 50
+
+      // 2. Deduct 20 credits
+      const deductRes = await fetch(`${BASE_URL}/api/admin/users/${userId}/credits`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${adminToken}`,
+        },
+        body: JSON.stringify({
+          amount: -20,
+          reason: "E2E deduction test",
+        }),
+      });
+      expect(deductRes.status).toBe(200);
+      const deductData = await deductRes.json();
+      expect(deductData.success).toBe(true);
+      expect(deductData.newBalance).toBe(grantData.newBalance - 20);
+    });
+
+    it("Admin can suspend and reactivate user, blocking suspended logins - ADM-02", async () => {
+      // 1. Suspend user
+      const suspendRes = await fetch(`${BASE_URL}/api/admin/users/${userId}/status`, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${adminToken}`,
+        },
+        body: JSON.stringify({ isSuspended: true }),
+      });
+      expect(suspendRes.status).toBe(200);
+      const suspendData = await suspendRes.json();
+      expect(suspendData.isSuspended).toBe(true);
+
+      // 2. Suspended user login should be rejected with 403 Forbidden
+      const loginRes = await fetch(`${BASE_URL}/api/auth/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: userEmail, password: userPassword }),
+      });
+      expect(loginRes.status).toBe(403);
+
+      // 3. Reactivate user
+      const reactivateRes = await fetch(`${BASE_URL}/api/admin/users/${userId}/status`, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${adminToken}`,
+        },
+        body: JSON.stringify({ isSuspended: false }),
+      });
+      expect(reactivateRes.status).toBe(200);
+      const reactivateData = await reactivateRes.json();
+      expect(reactivateData.isSuspended).toBe(false);
+
+      // 4. Login succeeds again
+      const reloginRes = await fetch(`${BASE_URL}/api/auth/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: userEmail, password: userPassword }),
+      });
+      expect(reloginRes.status).toBe(200);
+    });
+
+    it("Admin can update user role - ADM-02", async () => {
+      // 1. Promote to admin
+      const promoteRes = await fetch(`${BASE_URL}/api/admin/users/${userId}/role`, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${adminToken}`,
+        },
+        body: JSON.stringify({ role: "admin" }),
+      });
+      expect(promoteRes.status).toBe(200);
+      const promoteData = await promoteRes.json();
+      expect(promoteData.role).toBe("admin");
+
+      // 2. Demote back to user
+      const demoteRes = await fetch(`${BASE_URL}/api/admin/users/${userId}/role`, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${adminToken}`,
+        },
+        body: JSON.stringify({ role: "user" }),
+      });
+      expect(demoteRes.status).toBe(200);
+      const demoteData = await demoteRes.json();
+      expect(demoteData.role).toBe("user");
+    });
   });
 
   describe("7. Real-Time WebSocket Infrastructure", () => {

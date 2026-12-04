@@ -72,6 +72,7 @@ export interface UserSummary {
   id: string;
   email: string;
   role: "user" | "admin";
+  isSuspended?: boolean;
   creditsBalance: number;
   createdAt: string;
 }
@@ -288,6 +289,40 @@ export async function fetchAdminJobs(): Promise<Job[]> {
 
 export async function fetchAdminUsers(): Promise<UserSummary[]> {
   return request<UserSummary[]>("/admin/users");
+}
+
+export async function adjustAdminUserCredits(
+  userId: string,
+  amount: number,
+  reason: string
+): Promise<{ success: boolean; newBalance: number; transactionId: string }> {
+  return request<{ success: boolean; newBalance: number; transactionId: string }>(
+    `/admin/users/${userId}/credits`,
+    {
+      method: "POST",
+      body: JSON.stringify({ amount, reason }),
+    }
+  );
+}
+
+export async function toggleAdminUserStatus(
+  userId: string,
+  isSuspended: boolean
+): Promise<UserSummary> {
+  return request<UserSummary>(`/admin/users/${userId}/status`, {
+    method: "PATCH",
+    body: JSON.stringify({ isSuspended }),
+  });
+}
+
+export async function updateAdminUserRole(
+  userId: string,
+  role: "user" | "admin"
+): Promise<UserSummary> {
+  return request<UserSummary>(`/admin/users/${userId}/role`, {
+    method: "PATCH",
+    body: JSON.stringify({ role }),
+  });
 }
 
 // ─── Auth Endpoints ───────────────────────────────────────────────────────────

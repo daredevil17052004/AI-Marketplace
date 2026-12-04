@@ -32,8 +32,8 @@ The AI-Marketplace platform enables users to discover, run, and pay for autonomo
 | **JOB-01** | Job Re-Run, Retry & In-Flight Cancellation | **P1** | Sprint 2 | Medium | High user retention; eliminates manual retyping of prompts |
 | **SCL-01** | Backend Pagination, Filtering & Search | **P1** | Sprint 2 | Medium | Prevents server memory exhaustion as job history scales |
 | **EXP-01** | Job Result Export (Markdown, JSON, Copy) | **P1** | Sprint 2 | Low | High utility for developer and business users |
-| **ADM-01** | Admin Credit Grant/Deduct Ledger Action | **P2** | Sprint 3 | Low | Vital for support, disputes, promotional bonuses |
-| **ADM-02** | User Management (Status Toggle & Role Switch) | **P2** | Sprint 3 | Medium | Security control for abuse prevention |
+| **ADM-01** | Admin Credit Grant/Deduct Ledger Action | **P2** | Sprint 3 | Low | **COMPLETED** — Manual adjustment endpoint, PubSub balance broadcast, interactive admin modal |
+| **ADM-02** | User Management (Status Toggle & Role Switch) | **P2** | Sprint 3 | Medium | **COMPLETED** — `isSuspended` column, suspension login & job block, role switch endpoint & admin UI |
 | **AUTH-01**| Forgot Password / Password Reset via Email | **P2** | Sprint 3 | High | Eliminates locked-out user churn |
 | **AUTH-02**| User Profile Customization (Name, Avatar) | **P2** | Sprint 3 | Low | Personalizes dashboard experience |
 | **MKT-01** | Agent Reviews, Ratings (1â€“5 Stars) & Feedback | **P3** | Sprint 4 | Medium | Social proof and marketplace quality signaling |

@@ -4,7 +4,7 @@ import { randomUUID } from "node:crypto";
 import { OAuth2Client } from "google-auth-library";
 import { db } from "../db/index.js";
 import { users, creditsLedger } from "../db/schema.js";
-import { ConflictError, UnauthorizedError, NotFoundError, ValidationError } from "../lib/errors.js";
+import { ConflictError, UnauthorizedError, NotFoundError, ValidationError, ForbiddenError } from "../lib/errors.js";
 import { signAccessToken, signRefreshToken, verifyRefreshToken } from "../lib/tokens.js";
 
 const SALT_ROUNDS = 10;
@@ -106,6 +106,7 @@ export async function loginUser(
             email: users.email,
             passwordHash: users.passwordHash,
             role: users.role,
+            isSuspended: users.isSuspended,
             currentRefreshTokenId: users.currentRefreshTokenId,
         })
         .from(users)
@@ -114,6 +115,10 @@ export async function loginUser(
 
     if (!user) {
         throw new UnauthorizedError("Invalid email or password");
+    }
+
+    if (user.isSuspended) {
+        throw new ForbiddenError("Account is suspended. Please contact support.");
     }
 
     const comparePasswords = await bcrypt.compare(password, user.passwordHash);
@@ -197,6 +202,7 @@ export async function refreshAccessToken(
             id: users.id,
             email: users.email,
             role: users.role,
+            isSuspended: users.isSuspended,
             currentRefreshTokenId: users.currentRefreshTokenId,
         })
         .from(users)
@@ -205,6 +211,10 @@ export async function refreshAccessToken(
 
     if (!user) {
         throw new UnauthorizedError("Invalid refresh token");
+    }
+
+    if (user.isSuspended) {
+        throw new ForbiddenError("Account is suspended. Please contact support.");
     }
 
     if (user.currentRefreshTokenId !== payload.tokenId) {

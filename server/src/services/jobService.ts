@@ -1,9 +1,9 @@
 // src/services/jobService.ts
 import { eq, sql, desc, or, ilike, and, SQL } from "drizzle-orm";
 import { db } from "../db/index.js";
-import { jobs, creditsLedger, agents } from "../db/schema.js";
+import { jobs, creditsLedger, agents, users } from "../db/schema.js";
 import { enqueueAgentJob } from "../lib/queue.js";
-import { InsufficientCreditsError, NotFoundError } from "../lib/errors.js";
+import { InsufficientCreditsError, NotFoundError, ForbiddenError } from "../lib/errors.js";
 import { getAgentById } from "./agentService.js";
 import logger from "../lib/logger.js";
 import { agentQueue } from "../lib/queue.js";
@@ -17,6 +17,16 @@ export async function createJob(userId: string, agentId: string, inputPayload: R
 
   // Step 1: get agent (throws NotFoundError if missing)
   const agent = await getAgentById(agentId);
+
+  // Check if user is suspended
+  const [currentUser] = await db
+    .select({ isSuspended: users.isSuspended })
+    .from(users)
+    .where(eq(users.id, userId));
+
+  if (currentUser?.isSuspended) {
+    throw new ForbiddenError("Account is suspended. Please contact support.");
+  }
 
   // Step 2: check user's credit balance
   // SUM all ledger rows for this user

@@ -8,6 +8,9 @@ import {
     deleteAgent,
     listAllJobs,
     listAllUsers,
+    adjustUserCredits,
+    updateUserStatus,
+    updateUserRole,
 } from "../services/adminService.js";
 import { requireAdmin } from "../middleware/auth.js";
 
@@ -76,6 +79,37 @@ router.get("/jobs", async (_req, res, next) => {
 router.get("/users", async (_req, res, next) => {
     try {
         res.json(await listAllUsers());
+    } catch (err) { next(err); }
+});
+
+// ADM-01: Adjust user credits (Grant or Deduct)
+router.post("/users/:id/credits", async (req, res, next) => {
+    try {
+        const schema = z.object({
+            amount: z.number().int().refine((val) => val !== 0, "Amount cannot be 0"),
+            reason: z.string().min(1, "Reason is required"),
+        });
+        const { amount, reason } = schema.parse(req.body);
+        const result = await adjustUserCredits(req.user!.userId, req.params.id, amount, reason);
+        res.json(result);
+    } catch (err) { next(err); }
+});
+
+// ADM-02: Toggle user suspension status
+router.patch("/users/:id/status", async (req, res, next) => {
+    try {
+        const { isSuspended } = z.object({ isSuspended: z.boolean() }).parse(req.body);
+        const result = await updateUserStatus(req.user!.userId, req.params.id, isSuspended);
+        res.json(result);
+    } catch (err) { next(err); }
+});
+
+// ADM-02: Change user role (user <-> admin)
+router.patch("/users/:id/role", async (req, res, next) => {
+    try {
+        const { role } = z.object({ role: z.enum(["user", "admin"]) }).parse(req.body);
+        const result = await updateUserRole(req.user!.userId, req.params.id, role);
+        res.json(result);
     } catch (err) { next(err); }
 });
 
