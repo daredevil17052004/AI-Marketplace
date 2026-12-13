@@ -48,12 +48,17 @@ export default function GoogleAuthButton({ mode = "signin", onError }: GoogleAut
   );
   const buttonRef = useRef<HTMLDivElement>(null);
 
-  const clientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
+  const clientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID?.trim();
   const isConfigured = Boolean(clientId && clientId !== "your_google_client_id_here");
+
+  const onErrorRef = useRef(onError);
+  useEffect(() => {
+    onErrorRef.current = onError;
+  }, [onError]);
 
   const handleCredentialResponse = useCallback(async (response: { credential: string }) => {
     if (!response.credential) {
-      onError?.("No credentials received from Google.");
+      onErrorRef.current?.("No credentials received from Google.");
       return;
     }
 
@@ -63,35 +68,49 @@ export default function GoogleAuthButton({ mode = "signin", onError }: GoogleAut
       router.push("/dashboard");
     } catch (err) {
       const msg = err instanceof Error ? err.message : "Google authentication failed";
-      onError?.(msg);
+      onErrorRef.current?.(msg);
     } finally {
       setLoading(false);
     }
-  }, [googleLogin, onError, router]);
+  }, [googleLogin, router]);
 
   useEffect(() => {
     // If not configured, don't attempt to load GIS
     if (!isConfigured) return;
 
     if (window.google?.accounts?.id) {
+      queueMicrotask(() => setScriptLoaded(true));
       return;
+    }
+
+    const existingScript = document.querySelector<HTMLScriptElement>(
+      'script[src="https://accounts.google.com/gsi/client"]'
+    );
+    const handleLoad = () => setScriptLoaded(true);
+    const handleError = () => onErrorRef.current?.("Failed to load Google Identity Services.");
+
+    if (existingScript) {
+      existingScript.addEventListener("load", handleLoad);
+      existingScript.addEventListener("error", handleError);
+      return () => {
+        existingScript.removeEventListener("load", handleLoad);
+        existingScript.removeEventListener("error", handleError);
+      };
     }
 
     const script = document.createElement("script");
     script.src = "https://accounts.google.com/gsi/client";
     script.async = true;
     script.defer = true;
-    script.onload = () => setScriptLoaded(true);
-    script.onerror = () => onError?.("Failed to load Google Identity Services.");
+    script.addEventListener("load", handleLoad);
+    script.addEventListener("error", handleError);
     document.body.appendChild(script);
 
     return () => {
-      // cleanup script if unmounted before load
-      if (script.parentNode) {
-        script.parentNode.removeChild(script);
-      }
+      script.removeEventListener("load", handleLoad);
+      script.removeEventListener("error", handleError);
     };
-  }, [isConfigured, onError]);
+  }, [isConfigured]);
 
   const initializedRef = useRef<string | null>(null);
 
@@ -107,8 +126,8 @@ export default function GoogleAuthButton({ mode = "signin", onError }: GoogleAut
           error_callback: (err) => {
             console.error("Google Identity error:", err);
             if (err?.type === "origin_mismatch") {
-              onError?.(
-                "Google OAuth origin mismatch: http://localhost:3000 must be added to 'Authorized JavaScript origins' in Google Cloud Console."
+              onErrorRef.current?.(
+                `Google OAuth origin mismatch: ${window.location.origin} must be added to 'Authorized JavaScript origins' in Google Cloud Console.`
               );
             }
           },

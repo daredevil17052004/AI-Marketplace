@@ -96,3 +96,15 @@ export const creditsLedger = pgTable("credits_ledger", {
   jobId: uuid("job_id").references(() => jobs.id),
   createdAt: timestamp("created_at").notNull().defaultNow(),
 });
+
+// password_reset_tokens
+export const passwordResetTokens = pgTable("password_reset_tokens", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  userId: uuid("user_id")
+    .notNull()
+    .references(() => users.id, { onDelete: "cascade" }),
+  tokenHash: text("token_hash").notNull(),
+  expiresAt: timestamp("expires_at").notNull(),
+  usedAt: timestamp("used_at"),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+});

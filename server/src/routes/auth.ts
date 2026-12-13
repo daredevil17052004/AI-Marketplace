@@ -8,8 +8,11 @@ import {
     loginWithGoogle,
     getUserProfile,
     changeUserPassword,
+    requestPasswordReset,
+    resetPassword,
 } from "../services/authService.js";
 import { requireAuth } from "../middleware/auth.js";
+import { rateLimiter } from "../middleware/rateLimiter.js";
 
 const router = Router();
 
@@ -94,5 +97,48 @@ router.post("/change-password", requireAuth, async (req, res, next) => {
         next(err);
     }
 });
+
+const forgotPasswordSchema = z.object({
+    email: z.string().email("Please enter a valid email address"),
+});
+
+router.post(
+    "/forgot-password",
+    rateLimiter("forgot_password", 10, 900, { keyBy: "ip" }),
+    async (req, res, next) => {
+        try {
+            const body = forgotPasswordSchema.parse(req.body);
+            await requestPasswordReset(body.email);
+            res.json({
+                success: true,
+                message: "If an account with that email exists, a password reset link has been sent.",
+            });
+        } catch (err) {
+            next(err);
+        }
+    }
+);
+
+const resetPasswordSchema = z.object({
+    token: z.string().min(1, "Reset token is required"),
+    newPassword: z.string().min(8, "New password must be at least 8 characters"),
+});
+
+router.post(
+    "/reset-password",
+    rateLimiter("reset_password", 10, 900, { keyBy: "ip" }),
+    async (req, res, next) => {
+        try {
+            const body = resetPasswordSchema.parse(req.body);
+            await resetPassword(body.token, body.newPassword);
+            res.json({
+                success: true,
+                message: "Password has been reset successfully. You can now log in.",
+            });
+        } catch (err) {
+            next(err);
+        }
+    }
+);
 
 export default router;

@@ -102,9 +102,12 @@ export default function LoginPage() {
                 <label htmlFor="login-password" className="block text-xs font-bold text-[#201515]">
                   Password
                 </label>
-                <span className="text-[11px] text-[#887E78] hover:text-[#FF4F00] cursor-pointer">
+                <Link
+                  href="/forgot-password"
+                  className="text-[11px] font-semibold text-[#887E78] hover:text-[#FF4F00] transition-colors"
+                >
                   Forgot password?
-                </span>
+                </Link>
               </div>
               <input
                 id="login-password"

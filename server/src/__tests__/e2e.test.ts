@@ -122,6 +122,34 @@ describe("Novyra Platform — Comprehensive End-to-End (E2E) Test Suite", () => 
       const res = await fetch(`${BASE_URL}/api/auth/me`);
       expect(res.status).toBe(401);
     });
+
+    it("POST /api/auth/forgot-password returns 200 for both registered and unregistered emails", async () => {
+      const res1 = await fetch(`${BASE_URL}/api/auth/forgot-password`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: userEmail }),
+      });
+      expect(res1.status).toBe(200);
+
+      const res2 = await fetch(`${BASE_URL}/api/auth/forgot-password`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: "nonexistent-e2e@example.com" }),
+      });
+      expect(res2.status).toBe(200);
+    });
+
+    it("POST /api/auth/reset-password rejects invalid reset token with 400", async () => {
+      const res = await fetch(`${BASE_URL}/api/auth/reset-password`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          token: "invalid-token-12345",
+          newPassword: "NewPassword123!",
+        }),
+      });
+      expect(res.status).toBe(400);
+    });
   });
 
   describe("3. Credits & Ledger Verification", () => {

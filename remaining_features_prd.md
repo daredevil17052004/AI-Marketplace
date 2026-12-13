@@ -34,7 +34,7 @@ The AI-Marketplace platform enables users to discover, run, and pay for autonomo
 | **EXP-01** | Job Result Export (Markdown, JSON, Copy) | **P1** | Sprint 2 | Low | High utility for developer and business users |
 | **ADM-01** | Admin Credit Grant/Deduct Ledger Action | **P2** | Sprint 3 | Low | **COMPLETED** — Manual adjustment endpoint, PubSub balance broadcast, interactive admin modal |
 | **ADM-02** | User Management (Status Toggle & Role Switch) | **P2** | Sprint 3 | Medium | **COMPLETED** — `isSuspended` column, suspension login & job block, role switch endpoint & admin UI |
-| **AUTH-01**| Forgot Password / Password Reset via Email | **P2** | Sprint 3 | High | Eliminates locked-out user churn |
+| **AUTH-01**| Forgot Password / Password Reset via Email | **P2** | Sprint 3 | High | **COMPLETED** — `password_reset_tokens`, SHA-256 token flow, Nodemailer SMTP + console fallback, `/forgot-password` & `/reset-password` UI |
 | **AUTH-02**| User Profile Customization (Name, Avatar) | **P2** | Sprint 3 | Low | Personalizes dashboard experience |
 | **MKT-01** | Agent Reviews, Ratings (1â€“5 Stars) & Feedback | **P3** | Sprint 4 | Medium | Social proof and marketplace quality signaling |
 | **MKT-02** | Multimodal File Inputs in Schema (PDF / Image) | **P3** | Sprint 4 | High | Enables doc summarizer and visual inspection agents |

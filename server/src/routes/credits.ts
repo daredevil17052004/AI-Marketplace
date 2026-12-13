@@ -4,7 +4,6 @@ import { getUserBalance, getUserLedger } from "../services/creditService.js";
 import { createCreditOrder, verifyAndCreditPayment } from "../services/paymentService.js";
 import { requireAuth } from "../middleware/auth.js";
 import { handleRazorpayWebhook } from "../services/paymentService.js";
-import { error } from "node:console";
 
 const router = Router();
 

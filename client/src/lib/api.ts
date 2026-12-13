@@ -380,3 +380,22 @@ export async function changePassword(
   });
 }
 
+export async function requestPasswordReset(
+  email: string
+): Promise<{ success: boolean; message: string }> {
+  return request<{ success: boolean; message: string }>("/auth/forgot-password", {
+    method: "POST",
+    body: JSON.stringify({ email }),
+  });
+}
+
+export async function resetPassword(
+  token: string,
+  newPassword: string
+): Promise<{ success: boolean; message: string }> {
+  return request<{ success: boolean; message: string }>("/auth/reset-password", {
+    method: "POST",
+    body: JSON.stringify({ token, newPassword }),
+  });
+}
+
