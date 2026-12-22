@@ -1,17 +1,10 @@
-// import { Redis } from "ioredis";
-
-// export const redisConnection = process.env.REDIS_URL
-//   ? new Redis(process.env.REDIS_URL, { maxRetriesPerRequest: null })
-//   : new Redis({
-//       host: "localhost",
-//       port: 6379,
-//       maxRetriesPerRequest: null,
-//   });
-
-import {Redis} from "ioredis";
-
-console.log("REDIS_URL:", process.env.REDIS_URL);
+import { Redis } from "ioredis";
+import logger from "./logger.js";
 
 export const redisConnection = new Redis(process.env.REDIS_URL!, {
   maxRetriesPerRequest: null,
+});
+
+redisConnection.on("error", (err) => {
+  logger.error({ err }, "Redis connection error");
 });

@@ -1,7 +1,16 @@
 import { Redis } from "ioredis";
+import logger from "./logger.js";
 
 export const publisher = new Redis(process.env.REDIS_URL!);
 export const subscriber = new Redis(process.env.REDIS_URL!);
+
+publisher.on("error", (err) => {
+  logger.error({ err }, "Redis publisher error");
+});
+
+subscriber.on("error", (err) => {
+  logger.error({ err }, "Redis subscriber error");
+});
 
 // rest of the file stays the same
 

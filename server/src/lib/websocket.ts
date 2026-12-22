@@ -6,23 +6,47 @@ import { verifyAccessToken } from "./tokens.js";
 
 const userConnections = new Map<string, Set<WebSocket>>();
 
+function isAllowedWsOrigin(origin?: string): boolean {
+  if (!origin) return true;
+
+  const normalized = origin.replace(/\/+$/, "");
+  const configuredOrigins = (process.env.FRONTEND_URL || "")
+    .split(",")
+    .map((o) => o.trim().replace(/\/+$/, ""))
+    .filter(Boolean);
+
+  const allowedOrigins = new Set([
+    "http://localhost:3000",
+    "http://localhost:4000",
+    "https://ai-marketplace-frontend-ten.vercel.app",
+    ...configuredOrigins,
+  ]);
+
+  if (allowedOrigins.has(normalized)) {
+    return true;
+  }
+
+  return /^https:\/\/ai-marketplace-frontend[a-z0-9-]*\.vercel\.app$/.test(normalized);
+}
+
 export function initWebSocketServer(server: Server): void {
-  const wss = new WebSocketServer({ 
+  const wss = new WebSocketServer({
     server,
     verifyClient: (info: { origin: string; secure: boolean; req: IncomingMessage }) => {
-      const origin = info.origin;
-      const allowedOrigins = [
-        "http://localhost:3000",
-        "http://localhost:4000",
-      ];
-      return allowedOrigins.includes(origin) || !origin;
-    }
+      return isAllowedWsOrigin(info.origin);
+    },
   });
 
   wss.on("connection", async (ws: WebSocket, req: IncomingMessage) => {
-    // Client connects as: ws://localhost:4000?token=xxx
-    const url = new URL(req.url!, `http://localhost`);
-    const token = url.searchParams.get("token");
+    // Client connects as: ws://localhost:4000?token=xxx or wss://<backend>?token=xxx
+    let token: string | null = null;
+    try {
+      const url = new URL(req.url || "/", "http://localhost");
+      token = url.searchParams.get("token");
+    } catch {
+      ws.close(1008, "Invalid connection URL");
+      return;
+    }
 
     if (!token) {
       ws.close(1008, "No token provided");

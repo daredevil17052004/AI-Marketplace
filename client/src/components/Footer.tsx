@@ -126,14 +126,14 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <a href="http://localhost:4000/health" target="_blank" rel="noreferrer" className="hover:text-[#FF4F00] transition-colors">
+                <a href="/api/health" target="_blank" rel="noreferrer" className="hover:text-[#FF4F00] transition-colors">
                   API Status
                 </a>
               </li>
               <li>
-                <a href="http://localhost:8081" target="_blank" rel="noreferrer" className="hover:text-[#FF4F00] transition-colors">
-                  Database Adminer
-                </a>
+                <Link href="/agents" className="hover:text-[#FF4F00] transition-colors">
+                  Browse Agents
+                </Link>
               </li>
             </ul>
           </div>

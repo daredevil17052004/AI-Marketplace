@@ -3,25 +3,8 @@
 import { useEffect, useState, useRef } from "react";
 import { getAccessToken } from "@/lib/auth";
 import { fetchJob } from "@/lib/api";
-
-function getWsUrl(): string {
-  if (process.env.NEXT_PUBLIC_WS_URL) {
-    return process.env.NEXT_PUBLIC_WS_URL;
-  }
-  if (typeof window !== "undefined") {
-    const backend = process.env.NEXT_PUBLIC_BACKEND_URL || process.env.BACKEND_URL;
-    if (backend) {
-      return backend.replace(/^https:/, "wss:").replace(/^http:/, "ws:");
-    }
-    const isLocalHost = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
-    if(isLocalHost){
-      return `ws://${window.location.hostname}:4000`;
-    }
-    const proto = window.location.protocol === "https:" ? "wss:" : "ws:";
-    return `${proto}//${window.location.host}`;
-  }
-  return "ws://localhost:4000";
-}
+import { getWebSocketUrl } from "@/lib/ws";
+import { useRuntimeConfig } from "@/contexts/RuntimeConfigContext";
 
 export type JobStatus = "pending" | "processing" | "completed" | "failed";
 
@@ -43,6 +26,7 @@ interface JobUpdateMessage {
  * if WebSocket is unavailable or disconnects.
  */
 export function useJobStatus(jobId: string | null): JobStatusState {
+  const { wsUrl, backendUrl } = useRuntimeConfig();
   // Job is now imported but the import warning was already there — we use the type from fetchJob
   const [state, setState] = useState<JobStatusState>({
     status: "pending",
@@ -93,7 +77,7 @@ export function useJobStatus(jobId: string | null): JobStatusState {
 
     try {
       const token = getAccessToken();
-      const wsBase = getWsUrl();
+      const wsBase = getWebSocketUrl(wsUrl, backendUrl);
       const url = token ? `${wsBase}?token=${token}` : wsBase;
 
       ws = new WebSocket(url);
@@ -154,7 +138,7 @@ export function useJobStatus(jobId: string | null): JobStatusState {
         }
       }
     };
-  }, [jobId]);
+  }, [jobId, wsUrl, backendUrl]);
 
   return state;
 }

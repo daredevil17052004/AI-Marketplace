@@ -5,7 +5,9 @@ import { usePathname, useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { CheckCircle2, AlertCircle, ArrowRight, X } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
+import { useRuntimeConfig } from "@/contexts/RuntimeConfigContext";
 import { getAccessToken } from "@/lib/auth";
+import { getWebSocketUrl } from "@/lib/ws";
 
 interface JobToast {
   jobId: string;
@@ -15,6 +17,7 @@ interface JobToast {
 
 export default function GlobalJobToast() {
   const { user } = useAuth();
+  const { wsUrl, backendUrl } = useRuntimeConfig();
   const pathname = usePathname();
   const router = useRouter();
   const [activeToast, setActiveToast] = useState<JobToast | null>(null);
@@ -28,8 +31,9 @@ export default function GlobalJobToast() {
     let timeoutId: NodeJS.Timeout | null = null;
 
     try {
-      const wsUrl = `ws://localhost:4000?token=${token}`;
-      ws = new WebSocket(wsUrl);
+      const wsBase = getWebSocketUrl(wsUrl, backendUrl);
+      const wsEndpoint = `${wsBase}?token=${token}`;
+      ws = new WebSocket(wsEndpoint);
 
       ws.onmessage = (event: MessageEvent) => {
         try {
@@ -54,9 +58,15 @@ export default function GlobalJobToast() {
 
     return () => {
       if (timeoutId) clearTimeout(timeoutId);
-      if (ws && ws.readyState === WebSocket.OPEN) ws.close();
+      if (ws) {
+        if (ws.readyState === WebSocket.OPEN) {
+          ws.close();
+        } else if (ws.readyState === WebSocket.CONNECTING) {
+          ws.onopen = () => ws?.close();
+        }
+      }
     };
-  }, [user, pathname]);
+  }, [user, pathname, wsUrl, backendUrl]);
 
   if (!activeToast) return null;
 

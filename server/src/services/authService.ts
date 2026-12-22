@@ -163,23 +163,34 @@ export async function loginWithGoogle(idToken: string): Promise<AuthResult> {
 
     // Find or create the user
     const [existingUser] = await db
-        .select({ id: users.id, email: users.email, role: users.role })
+        .select({
+            id: users.id,
+            email: users.email,
+            role: users.role,
+            isSuspended: users.isSuspended,
+        })
         .from(users)
         .where(eq(users.email, email))
         .limit(1);
 
     if (existingUser) {
-        return issueTokens(existingUser);
+        if (existingUser.isSuspended) {
+            throw new ForbiddenError("Account is suspended. Please contact support.");
+        }
+        return issueTokens({
+            id: existingUser.id,
+            email: existingUser.email,
+            role: existingUser.role,
+        });
     }
 
-    // New user via Google — create with a placeholder password hash (they can never log in
-    // with email+password unless they set a password later) and give signup credits.
+    // New user via Google — mark passwordHash with google_oauth_ prefix so password login/reset
+    // stays disabled and profile reports isGoogleUser=true.
     const [newUser] = await db
         .insert(users)
         .values({
             email,
-            // Irreversible hash — effectively no password for OAuth users
-            passwordHash: await bcrypt.hash(randomUUID(), SALT_ROUNDS),
+            passwordHash: `google_oauth_${randomUUID()}`,
         })
         .returning({ id: users.id, email: users.email, role: users.role });
 

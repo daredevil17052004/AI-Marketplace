@@ -56,6 +56,10 @@ export function createApp() {
       res.status(200).json({ ok: true });
   });
 
+  app.get("/api/health", (_req, res) => {
+      res.status(200).json({ ok: true });
+  });
+
   Sentry.setupExpressErrorHandler(app);
 
   app.use((err: unknown, req: Request, res: Response, _next: NextFunction) => {

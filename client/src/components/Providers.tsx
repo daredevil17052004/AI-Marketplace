@@ -3,10 +3,17 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useState } from "react";
 import { AuthProvider } from "@/contexts/AuthContext";
+import { RuntimeConfigProvider, type RuntimeConfig } from "@/contexts/RuntimeConfigContext";
 import SmoothScroll from "@/components/SmoothScroll";
 import GlobalJobToast from "./GlobalJobToast";
 
-export default function Providers({ children }: { children: React.ReactNode }) {
+export default function Providers({
+  children,
+  runtimeConfig,
+}: {
+  children: React.ReactNode;
+  runtimeConfig: RuntimeConfig;
+}) {
   const [queryClient] = useState(
     () =>
       new QueryClient({
@@ -21,13 +28,15 @@ export default function Providers({ children }: { children: React.ReactNode }) {
   );
 
   return (
-    <QueryClientProvider client={queryClient}>
-      <AuthProvider>
-        <SmoothScroll>
-          {children}
-          <GlobalJobToast/>
-        </SmoothScroll>
-      </AuthProvider>
-    </QueryClientProvider>
+    <RuntimeConfigProvider value={runtimeConfig}>
+      <QueryClientProvider client={queryClient}>
+        <AuthProvider>
+          <SmoothScroll>
+            {children}
+            <GlobalJobToast/>
+          </SmoothScroll>
+        </AuthProvider>
+      </QueryClientProvider>
+    </RuntimeConfigProvider>
   );
 }

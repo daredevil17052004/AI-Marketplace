@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/contexts/AuthContext";
+import { useRuntimeConfig } from "@/contexts/RuntimeConfigContext";
 import { Loader2 } from "lucide-react";
 
 interface GoogleAuthButtonProps {
@@ -42,13 +43,14 @@ declare global {
 export default function GoogleAuthButton({ mode = "signin", onError }: GoogleAuthButtonProps) {
   const router = useRouter();
   const { googleLogin } = useAuth();
+  const { googleClientId } = useRuntimeConfig();
   const [loading, setLoading] = useState(false);
   const [scriptLoaded, setScriptLoaded] = useState(() =>
     typeof window !== "undefined" && !!window.google?.accounts?.id
   );
   const buttonRef = useRef<HTMLDivElement>(null);
 
-  const clientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID?.trim();
+  const clientId = (googleClientId || process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID || "").trim();
   const isConfigured = Boolean(clientId && clientId !== "your_google_client_id_here");
 
   const onErrorRef = useRef(onError);
