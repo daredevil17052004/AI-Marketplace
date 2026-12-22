@@ -10,6 +10,7 @@ import {
   clearTokens,
 } from "@/lib/auth";
 import {
+  getApiBaseUrl,
   login as apiLogin,
   register as apiRegister,
   logout as apiLogout,
@@ -67,12 +68,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           await refreshBalance();
         } else if (refresh) {
           // Attempt refresh
-          const res = await fetch("/api/auth/refresh", {
+          const res = await fetch(`${getApiBaseUrl()}/auth/refresh`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ refreshToken: refresh }),
           });
-          if (res.ok) {
+          const ct = res.headers.get("content-type") || "";
+          if (res.ok && ct.includes("application/json")) {
             const data = await res.json();
             if (data.accessToken) {
               saveTokens(data.accessToken, refresh, storedUser || undefined);

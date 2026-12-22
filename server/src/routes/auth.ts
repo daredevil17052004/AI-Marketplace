@@ -74,6 +74,15 @@ router.post("/refresh", async (req, res, next) => {
     }
 });
 
+router.post("/logout", requireAuth, async (req, res, next) => {
+    try {
+        await logoutUser(req.user!.userId);
+        res.status(204).end();
+    } catch (err) {
+        next(err);
+    }
+});
+
 router.get("/me", requireAuth, async (req, res, next) => {
     try {
         const profile = await getUserProfile(req.user!.userId);

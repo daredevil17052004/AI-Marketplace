@@ -18,8 +18,43 @@ import { initWebSocketServer } from "./lib/websocket.js";
 import logger from "./lib/logger.js";
 import { rateLimiter } from "./middleware/rateLimiter.js";
 
+function isAllowedOrigin(origin?: string): boolean {
+  if (!origin) return false;
+  const normalized = origin.replace(/\/+$/, "");
+  const configured = (process.env.FRONTEND_URL || "")
+    .split(",")
+    .map((o) => o.trim().replace(/\/+$/, ""))
+    .filter(Boolean);
+
+  const allowed = new Set([
+    "http://localhost:3000",
+    "http://localhost:4000",
+    "https://ai-marketplace-frontend-ten.vercel.app",
+    ...configured,
+  ]);
+
+  if (allowed.has(normalized)) return true;
+  return /^https:\/\/ai-marketplace-frontend[a-z0-9-]*\.vercel\.app$/.test(normalized);
+}
+
 export function createApp() {
   const app = express();
+
+  app.use((req, res, next) => {
+    const origin = req.headers.origin;
+    if (origin && isAllowedOrigin(origin)) {
+      res.setHeader("Access-Control-Allow-Origin", origin);
+      res.setHeader("Vary", "Origin");
+      res.setHeader("Access-Control-Allow-Methods", "GET,POST,PUT,PATCH,DELETE,OPTIONS");
+      res.setHeader("Access-Control-Allow-Headers", "Content-Type,Authorization");
+      res.setHeader("Access-Control-Max-Age", "86400");
+    }
+    if (req.method === "OPTIONS") {
+      res.status(204).end();
+      return;
+    }
+    next();
+  });
 
   app.use(express.json({
     verify: (req : any, _res, buf) =>{
@@ -58,6 +93,10 @@ export function createApp() {
 
   app.get("/api/health", (_req, res) => {
       res.status(200).json({ ok: true });
+  });
+
+  app.use("/api", (_req, res) => {
+      res.status(404).json({ error: "API route not found" });
   });
 
   Sentry.setupExpressErrorHandler(app);

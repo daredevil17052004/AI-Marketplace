@@ -3,11 +3,42 @@ import { getAccessToken, getRefreshToken, saveTokens, clearTokens, StoredUser } 
 const BACKEND_URL =
   process.env.BACKEND_URL ||
   process.env.NEXT_PUBLIC_BACKEND_URL ||
-  "http://localhost:4000";
+  "https://ai-marketplace-backend-1.onrender.com";
 
-const BASE_URL = typeof window === "undefined"
-  ? `${BACKEND_URL}/api`
-  : (process.env.NEXT_PUBLIC_API_URL || "/api");
+export function getApiBaseUrl(): string {
+  if (typeof window === "undefined") {
+    return `${BACKEND_URL.replace(/\/+$/, "")}/api`;
+  }
+  const configuredApi = process.env.NEXT_PUBLIC_API_URL?.trim();
+  if (configuredApi && configuredApi !== "/api") {
+    return configuredApi.replace(/\/+$/, "");
+  }
+  const runtimeBackend =
+    document.documentElement.dataset.backendUrl?.trim() ||
+    process.env.NEXT_PUBLIC_BACKEND_URL?.trim();
+  if (runtimeBackend && runtimeBackend.startsWith("https://")) {
+    return `${runtimeBackend.replace(/\/+$/, "")}/api`;
+  }
+  return configuredApi || "/api";
+}
+
+async function parseJsonSafely<T>(res: Response, url: string): Promise<T> {
+  const text = await res.text();
+  if (!text) {
+    return undefined as T;
+  }
+  const contentType = res.headers.get("content-type") || "";
+  if (!contentType.includes("application/json") && text.trimStart().startsWith("<")) {
+    throw new Error(
+      `API returned HTML instead of JSON (HTTP ${res.status} from ${url}). The backend may be restarting or blocked by deployment protection.`
+    );
+  }
+  try {
+    return JSON.parse(text) as T;
+  } catch {
+    throw new Error(`Invalid JSON response from ${url} (HTTP ${res.status}).`);
+  }
+}
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -100,7 +131,8 @@ export interface FetchJobsParams {
 // ─── Request Helper with Auto-Refresh ──────────────────────────────────────────
 
 async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
-  const url = `${BASE_URL}${path}`;
+  const baseUrl = getApiBaseUrl();
+  const url = `${baseUrl}${path}`;
   const token = getAccessToken();
 
   const headers: Record<string, string> = {
@@ -119,14 +151,15 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
     const refreshTokenVal = getRefreshToken();
     if (refreshTokenVal) {
       try {
-        const refreshRes = await fetch(`${BASE_URL}/auth/refresh`, {
+        const refreshUrl = `${baseUrl}/auth/refresh`;
+        const refreshRes = await fetch(refreshUrl, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ refreshToken: refreshTokenVal }),
         });
         if (refreshRes.ok) {
-          const data = await refreshRes.json();
-          if (data.accessToken) {
+          const data = await parseJsonSafely<{ accessToken?: string }>(refreshRes, refreshUrl);
+          if (data?.accessToken) {
             saveTokens(data.accessToken, refreshTokenVal);
             headers["Authorization"] = `Bearer ${data.accessToken}`;
             res = await fetch(url, { ...options, headers });
@@ -143,11 +176,13 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   if (!res.ok) {
     let message = `HTTP ${res.status}: ${res.statusText}`;
     try {
-      const body = await res.json();
+      const body = await parseJsonSafely<{ error?: string; message?: string }>(res, url);
       if (body?.error) message = body.error;
       else if (body?.message) message = body.message;
-    } catch {
-      // keep fallback message
+    } catch (err) {
+      if (err instanceof Error && err.message.startsWith("API returned HTML")) {
+        message = err.message;
+      }
     }
     throw new Error(message);
   }
@@ -155,7 +190,7 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   // 204 No Content — return undefined cast to T
   if (res.status === 204) return undefined as T;
 
-  return res.json() as Promise<T>;
+  return parseJsonSafely<T>(res, url);
 }
 
 // ─── Agent Endpoints ──────────────────────────────────────────────────────────
@@ -180,7 +215,7 @@ export async function fetchJobs(params?: FetchJobsParams): Promise<PaginatedResp
 
   const qs = query.toString();
   const path = qs ? `/jobs?${qs}` : "/jobs";
-  const res = await request<any>(path);
+  const res = await request<PaginatedResponse<Job> | Job[]>(path);
 
   // Backward compatibility fallback in case raw array is returned
   if (Array.isArray(res)) {
