@@ -2,12 +2,8 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import BackgroundBeams from "@/components/BackgroundBeams";
-import CardSpotlight from "@/components/CardSpotlight";
-import { SparklesCore } from "@/components/ui";
 import { requestPasswordReset } from "@/lib/api";
-import { Loader2, AlertCircle, ArrowLeft, ArrowRight, CheckCircle2, Mail } from "lucide-react";
+import { Loader2, AlertCircle, ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState("");
@@ -31,57 +27,34 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <div className="relative min-h-[calc(100vh-4.5rem)] flex items-center justify-center px-4 py-12 bg-[#FFFDF9]">
-      <BackgroundBeams />
-
-      <div className="absolute inset-0 max-w-3xl mx-auto h-[400px] pointer-events-none opacity-40">
-        <SparklesCore minSize={0.6} maxSize={1.8} particleDensity={20} particleColor="#FF4F00" />
-      </div>
-
-      <motion.div
-        initial={{ opacity: 0, y: 15 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4 }}
-        className="relative z-10 w-full max-w-md"
-      >
-        <div className="text-center mb-8 space-y-2">
-          <div className="inline-flex items-center justify-center mb-1">
-            <span className="text-4xl font-extrabold text-[#FF4F00] leading-none select-none tracking-tighter mr-1">
-              _
-            </span>
-            <span className="font-heading font-extrabold text-[#201515] text-2xl tracking-tight">
-              Novy<span className="text-[#FF4F00]">ra</span>
-            </span>
-          </div>
-          <h1 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#201515] tracking-tight">
-            Reset Password
+    <div className="min-h-[calc(100vh-84px)] flex items-center justify-center px-6 py-14 bg-[#ffffff]">
+      <div className="w-full max-w-[440px] space-y-8">
+        <div className="space-y-2 text-center">
+          <h1 className="text-[28px] sm:text-[32px] font-bold leading-tight text-[#0d0c22]">
+            Reset password
           </h1>
-          <p className="text-xs sm:text-sm text-[#5C524C]">
-            Enter your account email and we&apos;ll send you a reset link
+          <p className="text-[14px] text-[#6e6d7a]">
+            Enter your account email and we&apos;ll send a time-limited reset link.
           </p>
         </div>
 
-        <CardSpotlight className="p-8 shadow-sm rounded-3xl">
+        <div className="story-card border border-[#e7e7e9] p-7 sm:p-8">
           {submitted ? (
-            <div className="text-center space-y-5 py-2">
-              <div className="w-12 h-12 rounded-2xl bg-[#F0FDF4] border border-[#BBF7D0] flex items-center justify-center mx-auto">
-                <CheckCircle2 className="w-6 h-6 text-[#15803D]" />
+            <div className="space-y-5">
+              <div className="flex items-center gap-2.5 text-[#0d0c22]">
+                <div className="w-8 h-8 rounded-full bg-[#fdedf3] text-[#ea4c89] flex items-center justify-center">
+                  <CheckCircle2 className="w-4 h-4" />
+                </div>
+                <h2 className="text-[18px] font-bold">Check your inbox</h2>
               </div>
-              <div className="space-y-2">
-                <h2 className="font-heading text-lg font-bold text-[#201515]">
-                  Check Your Inbox
-                </h2>
-                <p className="text-xs text-[#5C524C] leading-relaxed">
-                  If an account exists for <strong className="text-[#201515]">{email}</strong>, we&apos;ve sent a password reset link that expires in 1 hour.
-                </p>
-              </div>
+              <p className="text-[14px] leading-relaxed text-[#524b63]">
+                If an account exists for <strong className="text-[#0d0c22]">{email}</strong>, a password
+                reset link expiring in 1 hour has been sent.
+              </p>
               <div className="pt-2 space-y-2.5">
-                <Link
-                  href="/login"
-                  className="btn-zap-primary w-full py-3 text-xs font-bold inline-flex items-center justify-center gap-2"
-                >
-                  <ArrowLeft className="w-3.5 h-3.5" />
-                  <span>Back to Sign In</span>
+                <Link href="/login" className="btn-primary w-full">
+                  <ArrowLeft className="w-4 h-4" />
+                  <span>Back to sign in</span>
                 </Link>
                 <button
                   type="button"
@@ -89,7 +62,7 @@ export default function ForgotPasswordPage() {
                     setSubmitted(false);
                     setEmail("");
                   }}
-                  className="w-full py-2 text-xs font-semibold text-[#5C524C] hover:text-[#201515] cursor-pointer"
+                  className="btn-secondary w-full"
                 >
                   Try another email address
                 </button>
@@ -98,59 +71,52 @@ export default function ForgotPasswordPage() {
           ) : (
             <form onSubmit={handleSubmit} className="space-y-5">
               {error && (
-                <div className="flex items-center gap-2.5 bg-[#FFF1F2] border border-[#FECDD3] rounded-xl px-4 py-3 text-xs text-[#BE123C]">
-                  <AlertCircle className="w-4 h-4 text-[#E11D48] shrink-0" />
+                <div className="flex items-start gap-2.5 bg-[#fdedf3] border border-[#f9ccdd] rounded-[12px] px-4 py-3 text-[13px] text-[#0d0c22]">
+                  <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#ea4c89]" />
                   <span>{error}</span>
                 </div>
               )}
 
               <div>
-                <label htmlFor="forgot-email" className="block text-xs font-bold text-[#201515] mb-1.5">
-                  Email Address
+                <label htmlFor="forgot-email" className="block text-[13px] font-semibold text-[#0d0c22] mb-1.5">
+                  Email address
                 </label>
-                <div className="relative">
-                  <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#887E78]" />
-                  <input
-                    id="forgot-email"
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="name@company.com"
-                    required
-                    autoComplete="email"
-                    className="w-full bg-white border border-[#D5CBC0] text-[#201515] placeholder-[#9C9087] rounded-xl pl-10 pr-4 py-3 text-sm outline-none focus:border-[#FF4F00] focus:ring-2 focus:ring-[#FF4F00]/20 transition-all"
-                  />
-                </div>
+                <input
+                  id="forgot-email"
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="name@company.com"
+                  required
+                  autoComplete="email"
+                  className="dribbble-input"
+                />
               </div>
 
-              <button
-                type="submit"
-                disabled={loading}
-                className="btn-zap-primary w-full py-3.5 text-sm font-bold cursor-pointer"
-              >
+              <button type="submit" disabled={loading} className="btn-primary w-full">
                 {loading ? (
                   <>
-                    <Loader2 className="w-4 h-4 animate-spin text-white" />
-                    <span>Sending Reset Link…</span>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <span>Sending reset link…</span>
                   </>
                 ) : (
                   <>
-                    <span>Send Reset Link</span>
+                    <span>Send reset link</span>
                     <ArrowRight className="w-4 h-4" />
                   </>
                 )}
               </button>
             </form>
           )}
-        </CardSpotlight>
+        </div>
 
-        <p className="text-center text-xs text-[#5C524C] mt-6">
+        <p className="text-center text-[13px] text-[#6e6d7a]">
           Remembered your password?{" "}
-          <Link href="/login" className="text-[#FF4F00] hover:underline font-bold transition-colors">
+          <Link href="/login" className="text-[#0d0c22] font-semibold hover:text-[#ea4c89] transition-colors">
             Sign in instead
           </Link>
         </p>
-      </motion.div>
+      </div>
     </div>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useId, useMemo } from "react";
+import React, { useId } from "react";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
@@ -30,7 +30,7 @@ export const SparklesCore = ({
   minSize = 0.6,
   maxSize = 2.4,
   particleDensity = 60,
-  particleColor = "#FF4F00",
+  particleColor = "#ea4c89",
 }: {
   id?: string;
   className?: string;
@@ -45,7 +45,13 @@ export const SparklesCore = ({
   const [particles, setParticles] = React.useState<Particle[]>([]);
 
   React.useEffect(() => {
-    setParticles(generateParticles(particleDensity, minSize, maxSize));
+    let active = true;
+    Promise.resolve().then(() => {
+      if (active) setParticles(generateParticles(particleDensity, minSize, maxSize));
+    });
+    return () => {
+      active = false;
+    };
   }, [particleDensity, minSize, maxSize]);
 
   return (

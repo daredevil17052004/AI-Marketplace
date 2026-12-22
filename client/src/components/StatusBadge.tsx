@@ -12,34 +12,30 @@ interface StatusBadgeProps {
 export default function StatusBadge({ status, className, showIcon = true }: StatusBadgeProps) {
   const norm = (status || "pending").toLowerCase();
 
-  const configs: Record<string, { label: string; bg: string; text: string; dot: string; border: string }> = {
+  const configs: Record<string, { label: string; bg: string; text: string; dot: string }> = {
     pending: {
-      label: "Pending",
-      bg: "bg-[#FFF8E6]",
-      text: "text-[#B45309]",
-      dot: "bg-[#D97706] animate-pulse",
-      border: "border-[#FDE68A]",
+      label: "PENDING",
+      bg: "bg-[#ecebf0]",
+      text: "text-[#524b63]",
+      dot: "bg-[#9e9ea7]",
     },
     processing: {
-      label: "Processing",
-      bg: "bg-[#EFF6FF]",
-      text: "text-[#1D4ED8]",
-      dot: "bg-[#2563EB] animate-ping",
-      border: "border-[#BFDBFE]",
+      label: "RUNNING",
+      bg: "bg-[#fdedf3]",
+      text: "text-[#ea4c89]",
+      dot: "bg-[#ea4c89] animate-pulse",
     },
     completed: {
-      label: "Completed",
-      bg: "bg-[#ECFDF5]",
-      text: "text-[#047857]",
-      dot: "bg-[#059669]",
-      border: "border-[#A7F3D0]",
+      label: "DONE",
+      bg: "bg-[#3a3546]",
+      text: "text-[#ffffff]",
+      dot: "bg-[#ffffff]",
     },
     failed: {
-      label: "Failed",
-      bg: "bg-[#FFF1F2]",
-      text: "text-[#BE123C]",
-      dot: "bg-[#E11D48]",
-      border: "border-[#FECDD3]",
+      label: "FAILED",
+      bg: "bg-[#fdedf3]",
+      text: "text-[#0d0c22]",
+      dot: "bg-[#ea4c89]",
     },
   };
 
@@ -48,22 +44,16 @@ export default function StatusBadge({ status, className, showIcon = true }: Stat
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold border transition-all shadow-xs",
+        "h-[22px] inline-flex items-center gap-1.5 px-2 rounded-[4px] text-[10px] font-extrabold uppercase tracking-[0.04em]",
         current.bg,
         current.text,
-        current.border,
         className
       )}
     >
       {showIcon && (
-        <span className="relative flex h-2 w-2">
-          {norm === "processing" && (
-            <span className={cn("animate-ping absolute inline-flex h-full w-full rounded-full opacity-75", current.dot)} />
-          )}
-          <span className={cn("relative inline-flex rounded-full h-2 w-2", current.dot)} />
-        </span>
+        <span className={cn("inline-block rounded-full h-1.5 w-1.5", current.dot)} />
       )}
-      <span className="capitalize">{current.label}</span>
+      <span>{current.label}</span>
     </span>
   );
 }

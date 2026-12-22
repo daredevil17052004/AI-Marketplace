@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { SchemaField } from "@/lib/api";
 import { cn } from "@/lib/utils";
-import { Zap, Loader2, AlertCircle, ArrowRight } from "lucide-react";
+import { Loader2, AlertCircle, ArrowRight, Zap } from "lucide-react";
 import Link from "next/link";
 
 interface DynamicFormProps {
@@ -27,7 +27,6 @@ export default function DynamicForm({
   onSavePreset,
   prefillBanner,
 }: DynamicFormProps) {
-  // Initialize form state — prefer initialValues (re-run prefill), then schema defaults
   const [formData, setFormData] = useState<Record<string, unknown>>(() => {
     const initial: Record<string, unknown> = {};
     fields.forEach((f) => {
@@ -47,7 +46,6 @@ export default function DynamicForm({
   });
 
   const [formErrors, setFormErrors] = useState<Record<string, string>>({});
-
   const hasEnoughCredits = userBalance >= creditCost;
 
   const handleChange = (name: string, value: unknown) => {
@@ -88,29 +86,24 @@ export default function DynamicForm({
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
-      {/* Prefill banner (Re-run notice / preset loaded notice) */}
       {prefillBanner}
 
-      {/* Credit warning banner if balance too low */}
       {!hasEnoughCredits && (
-        <div className="bg-[#FFF1F2] border border-[#FECDD3] rounded-2xl p-4 flex items-start gap-3">
-          <AlertCircle className="w-5 h-5 text-[#E11D48] shrink-0 mt-0.5" />
-          <div className="text-xs">
-            <p className="font-bold text-[#BE123C]">Insufficient credits</p>
-            <p className="text-[#9F1239] mt-0.5">
-              This agent requires {creditCost} credit{creditCost !== 1 ? "s" : ""}, but you only have {userBalance}.
+        <div className="bg-[#fdedf3] border border-[#f9ccdd] rounded-[16px] p-4 flex items-start gap-3">
+          <AlertCircle className="w-5 h-5 text-[#ea4c89] shrink-0 mt-0.5" />
+          <div className="text-[13px]">
+            <p className="font-bold text-[#0d0c22]">Insufficient credits</p>
+            <p className="text-[#524b63] mt-0.5">
+              This agent requires {creditCost} credit{creditCost !== 1 ? "s" : ""}, and your current balance is {userBalance}.
             </p>
-            <Link
-              href="/credits"
-              className="inline-flex items-center gap-1 font-bold text-[#FF4F00] hover:underline mt-2"
-            >
-              Top up credits now <ArrowRight className="w-3 h-3" />
+            <Link href="/credits" className="btn-outline-sm mt-3">
+              <span>Top up credits</span>
+              <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
         </div>
       )}
 
-      {/* Dynamic Fields */}
       <div className="space-y-5">
         {fields.map((field) => {
           const value = formData[field.name];
@@ -119,14 +112,13 @@ export default function DynamicForm({
           return (
             <div key={field.name} className="space-y-2">
               <div className="flex items-center justify-between">
-                <label className="block text-sm font-bold text-[#201515]">
+                <label className="block text-[14px] font-semibold text-[#0d0c22]">
                   {field.label || field.name}
-                  {field.required && <span className="text-[#FF4F00] ml-1">*</span>}
+                  {field.required && <span className="text-[#ea4c89] ml-1">*</span>}
                 </label>
-                <span className="text-[11px] font-mono text-[#887E78] uppercase">{field.type}</span>
+                <span className="badge-pro">{field.type}</span>
               </div>
 
-              {/* Text / Input */}
               {field.type === "text" && (
                 <input
                   type="text"
@@ -134,13 +126,12 @@ export default function DynamicForm({
                   onChange={(e) => handleChange(field.name, e.target.value)}
                   placeholder={field.placeholder || `Enter ${field.label || field.name}...`}
                   className={cn(
-                    "w-full bg-white border border-[#D5CBC0] text-[#201515] rounded-xl px-4 py-3 text-sm focus:border-[#FF4F00] focus:ring-2 focus:ring-[#FF4F00]/20 focus:outline-none transition-all placeholder:text-[#9C9087]",
-                    error && "border-[#E11D48] focus:border-[#E11D48] focus:ring-[#E11D48]/20"
+                    "dribbble-input",
+                    error && "border-[#ea4c89]"
                   )}
                 />
               )}
 
-              {/* Textarea */}
               {field.type === "textarea" && (
                 <textarea
                   rows={5}
@@ -148,103 +139,95 @@ export default function DynamicForm({
                   onChange={(e) => handleChange(field.name, e.target.value)}
                   placeholder={field.placeholder || `Enter ${field.label || field.name}...`}
                   className={cn(
-                    "w-full bg-white border border-[#D5CBC0] text-[#201515] rounded-xl p-4 text-sm focus:border-[#FF4F00] focus:ring-2 focus:ring-[#FF4F00]/20 focus:outline-none transition-all placeholder:text-[#9C9087] font-sans resize-y",
-                    error && "border-[#E11D48] focus:border-[#E11D48] focus:ring-[#E11D48]/20"
+                    "dribbble-textarea resize-y",
+                    error && "border-[#ea4c89]"
                   )}
                 />
               )}
 
-              {/* Select */}
               {field.type === "select" && (
                 <select
                   value={(value as string) || ""}
                   onChange={(e) => handleChange(field.name, e.target.value)}
                   className={cn(
-                    "w-full bg-white border border-[#D5CBC0] text-[#201515] rounded-xl px-4 py-3 text-sm focus:border-[#FF4F00] focus:ring-2 focus:ring-[#FF4F00]/20 focus:outline-none transition-all cursor-pointer",
-                    error && "border-[#E11D48]"
+                    "dribbble-input cursor-pointer",
+                    error && "border-[#ea4c89]"
                   )}
                 >
-                  <option value="" disabled>Select an option...</option>
+                  <option value="" disabled>
+                    Select an option...
+                  </option>
                   {(field.options || []).map((opt) => (
-                    <option key={opt} value={opt} className="bg-white text-[#201515]">
+                    <option key={opt} value={opt} className="bg-[#ffffff] text-[#0d0c22]">
                       {opt}
                     </option>
                   ))}
                 </select>
               )}
 
-              {/* Number */}
               {field.type === "number" && (
                 <input
                   type="number"
                   value={value !== undefined ? Number(value) : 0}
                   onChange={(e) => handleChange(field.name, Number(e.target.value))}
                   placeholder={field.placeholder}
-                  className={cn(
-                    "w-full bg-white border border-[#D5CBC0] text-[#201515] rounded-xl px-4 py-3 text-sm focus:border-[#FF4F00] focus:ring-2 focus:ring-[#FF4F00]/20 focus:outline-none transition-all placeholder:text-[#9C9087]",
-                    error && "border-[#E11D48]"
-                  )}
+                  className={cn("dribbble-input", error && "border-[#ea4c89]")}
                 />
               )}
 
-              {/* Boolean */}
               {field.type === "boolean" && (
-                <label className="flex items-center gap-3 p-3 bg-[#FAF5EE] border border-[#EAE3D9] rounded-xl cursor-pointer hover:bg-[#F2ECE2] transition-colors">
+                <label className="flex items-center gap-3 p-3.5 bg-[#f3f3f6] rounded-[12px] cursor-pointer hover:bg-[#ecebf0] transition-colors">
                   <input
                     type="checkbox"
                     checked={Boolean(value)}
                     onChange={(e) => handleChange(field.name, e.target.checked)}
-                    className="w-4 h-4 text-[#FF4F00] rounded border-[#D5CBC0] focus:ring-[#FF4F00]"
+                    className="w-4 h-4 accent-[#ea4c89] rounded"
                   />
-                  <span className="text-sm font-medium text-[#201515]">
+                  <span className="text-[14px] text-[#0d0c22]">
                     {field.placeholder || "Enable this setting"}
                   </span>
                 </label>
               )}
 
-              {error && <p className="text-xs text-[#E11D48] font-medium mt-1">{error}</p>}
+              {error && <p className="text-[12px] font-medium text-[#ea4c89] mt-1">{error}</p>}
             </div>
           );
         })}
       </div>
 
-      {/* Execution Action Footer */}
-      <div className="pt-4 border-t border-[#EAE3D9] flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div className="flex items-center gap-2 text-xs text-[#5C524C]">
-          <span>Cost per run:</span>
-          <span className="inline-flex items-center gap-1 font-bold text-[#D43F00] bg-[#FFF2EB] border border-[#FFD6C2] px-2.5 py-0.5 rounded-full">
-            <Zap className="w-3 h-3 text-[#FF4F00] fill-[#FF4F00]" />
+      <div className="pt-5 border-t border-[#e7e7e9] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div className="flex items-center gap-2 text-[13px] text-[#6e6d7a]">
+          <span>Run cost:</span>
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#fdedf3] text-[#0d0c22] font-semibold text-[12px]">
+            <Zap className="w-3 h-3 text-[#ea4c89] fill-[#ea4c89]" />
             {creditCost} credit{creditCost !== 1 ? "s" : ""}
           </span>
-          <span className="text-[#887E78]">(Balance: {userBalance})</span>
+          <span>(Balance: {userBalance})</span>
         </div>
 
-        <div className="flex items-center gap-2 w-full sm:w-auto">
+        <div className="flex items-center gap-2.5 w-full sm:w-auto">
           {onSavePreset && (
             <button
               type="button"
               onClick={() => onSavePreset(formData)}
-              className="btn-zap-secondary text-xs py-2.5 px-4 flex-shrink-0"
+              className="btn-secondary flex-shrink-0"
             >
-              Save as Preset
+              Save preset
             </button>
           )}
           <button
             type="submit"
             disabled={!hasEnoughCredits || isLoading}
-            className={cn(
-              "btn-zap-primary w-full sm:w-auto flex-1 sm:flex-none",
-              (!hasEnoughCredits || isLoading) && "opacity-50 cursor-not-allowed hover:transform-none hover:shadow-none"
-            )}
+            className="btn-primary w-full sm:w-auto flex-1 sm:flex-none"
           >
             {isLoading ? (
               <>
                 <Loader2 className="w-4 h-4 animate-spin" />
-                <span>Queuing Job…</span>
+                <span>Queuing run…</span>
               </>
             ) : (
               <>
-                <span>Execute Agent</span>
+                <span>Execute agent</span>
                 <ArrowRight className="w-4 h-4" />
               </>
             )}

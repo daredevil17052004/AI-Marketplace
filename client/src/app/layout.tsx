@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Mona_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Providers from "@/components/Providers";
 import Navbar from "@/components/Navbar";
@@ -6,9 +7,24 @@ import Footer from "@/components/Footer";
 
 export const dynamic = "force-dynamic";
 
+const monaSans = Mona_Sans({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
+  axes: ["wdth"],
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-mono",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "Novyra — Autonomous AI Agents Platform",
-  description: "Automate your workflows with specialized AI agents. Instant execution, pay-per-run credits, and seamless orchestration.",
+  title: "Novyra — AI Agent Marketplace & Workflow Gallery",
+  description:
+    "Discover and run specialized autonomous AI agents. Built for builders, teams, and automated pipelines.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -33,18 +49,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className="h-full antialiased"
+      className={`h-full antialiased ${monaSans.variable} ${jetbrainsMono.variable}`}
       data-backend-url={runtimeConfig.backendUrl}
     >
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
-          rel="stylesheet"
-        />
-      </head>
-      <body className="min-h-full flex flex-col bg-[#FFFDF9] text-[#201515] font-sans selection:bg-[#FF4F00]/20 selection:text-[#FF4F00]">
+      <body className="min-h-full flex flex-col bg-[#ffffff] text-[#0d0c22] font-sans selection:bg-[#fdedf3] selection:text-[#0d0c22]">
         <Providers runtimeConfig={runtimeConfig}>
           <Navbar />
           <div className="flex-1 flex flex-col">{children}</div>

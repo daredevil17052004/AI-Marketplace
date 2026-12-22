@@ -13,7 +13,6 @@ import {
   Loader2,
   AlertTriangle,
 } from "lucide-react";
-import BackgroundBeams from "@/components/BackgroundBeams";
 import { fetchAgent, updateAdminAgent, SchemaField } from "@/lib/api";
 
 export default function EditAgentPage() {
@@ -25,7 +24,6 @@ export default function EditAgentPage() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // Agent fields
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
   const [systemPrompt, setSystemPrompt] = useState("");
@@ -34,7 +32,6 @@ export default function EditAgentPage() {
   const [isActive, setIsActive] = useState(true);
   const [fields, setFields] = useState<SchemaField[]>([]);
 
-  // Add field subform
   const [showAddField, setShowAddField] = useState(false);
   const [newFieldName, setNewFieldName] = useState("");
   const [newFieldLabel, setNewFieldLabel] = useState("");
@@ -120,11 +117,10 @@ export default function EditAgentPage() {
 
   if (loading) {
     return (
-      <div className="relative min-h-[calc(100vh-4.5rem)] flex items-center justify-center p-8 bg-[#FFFDF9]">
-        <BackgroundBeams />
-        <div className="text-center space-y-3 z-10">
-          <div className="w-10 h-10 border-4 border-[#EAE3D9] border-t-[#FF4F00] rounded-full animate-spin mx-auto" />
-          <p className="text-sm font-semibold text-[#5C524C]">Loading Agent Data…</p>
+      <div className="min-h-[calc(100vh-84px)] flex items-center justify-center p-8 bg-[#ffffff]">
+        <div className="text-center space-y-3">
+          <div className="w-8 h-8 border-2 border-[#e7e7e9] border-t-[#ea4c89] rounded-full animate-spin mx-auto" />
+          <p className="text-[13px] font-medium text-[#6e6d7a]">Loading Agent Data…</p>
         </div>
       </div>
     );
@@ -132,13 +128,14 @@ export default function EditAgentPage() {
 
   if (error) {
     return (
-      <div className="relative min-h-[calc(100vh-4.5rem)] flex items-center justify-center p-8 bg-[#FFFDF9]">
-        <BackgroundBeams />
-        <div className="text-center space-y-4 max-w-md z-10 bg-white border border-[#EAE3D9] p-8 rounded-3xl shadow-sm">
-          <AlertTriangle className="w-10 h-10 text-[#E11D48] mx-auto" />
-          <h2 className="font-heading text-xl font-bold text-[#201515]">Agent Not Found</h2>
-          <p className="text-xs text-[#5C524C]">{error}</p>
-          <Link href="/admin" className="btn-zap-secondary inline-flex text-xs px-4 py-2">
+      <div className="min-h-[calc(100vh-84px)] flex items-center justify-center p-8 bg-[#ffffff]">
+        <div className="text-center space-y-4 max-w-md story-card border border-[#e7e7e9] p-8">
+          <div className="w-12 h-12 rounded-full bg-[#fdedf3] text-[#ea4c89] mx-auto flex items-center justify-center">
+            <AlertTriangle className="w-5 h-5" />
+          </div>
+          <h2 className="text-[20px] font-bold text-[#0d0c22]">Agent Not Found</h2>
+          <p className="text-[13px] text-[#6e6d7a]">{error}</p>
+          <Link href="/admin" className="btn-secondary inline-flex">
             <ArrowLeft className="w-4 h-4" />
             <span>Return to Admin Console</span>
           </Link>
@@ -148,301 +145,288 @@ export default function EditAgentPage() {
   }
 
   return (
-    <div className="relative min-h-[calc(100vh-4.5rem)] p-4 sm:p-6 lg:p-8 max-w-5xl mx-auto w-full space-y-8 bg-[#FFFDF9]">
-      <BackgroundBeams />
-
-      <div className="relative z-10">
-        <Link
-          href="/admin"
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-[#5C524C] hover:text-[#201515] transition-colors bg-white border border-[#EAE3D9] px-3.5 py-1.5 rounded-full shadow-xs"
-        >
-          <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Back to Governance</span>
-        </Link>
-      </div>
-
-      <div className="relative z-10 space-y-2">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#FFF2EB] text-[#D43F00] border border-[#FFD6C2]">
-          <span className="text-[#FF4F00] font-black">_</span>
-          <span>Agent Publishing Studio</span>
+    <div className="bg-[#ffffff] text-[#0d0c22] flex-1">
+      <div className="max-w-5xl mx-auto px-6 sm:px-10 py-10 space-y-8">
+        <div>
+          <Link href="/admin" className="btn-outline-sm">
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>Back to Governance</span>
+          </Link>
         </div>
-        <h1 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#201515] tracking-tight">
-          Edit Agent: {name}
-        </h1>
-        <p className="text-sm text-[#5C524C]">
-          Update parameters, system prompt, or schema fields.
-        </p>
-      </div>
 
-      <form onSubmit={handleSubmit} className="relative z-10 space-y-8">
-        {/* Core Metadata */}
-        <div className="bg-white border border-[#EAE3D9] rounded-3xl p-8 space-y-6 shadow-sm">
-          <h2 className="font-heading text-base font-bold text-[#201515] tracking-tight flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-[#FF4F00]" />
-            <span>Agent Specification</span>
-          </h2>
+        <div className="space-y-1.5">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-[#ea4c89]">
+            Agent Publishing Studio
+          </span>
+          <h1 className="text-[28px] sm:text-[32px] font-bold leading-tight text-[#0d0c22]">
+            Edit Agent: {name}
+          </h1>
+          <p className="text-[14px] text-[#6e6d7a]">
+            Update parameters, system prompt, or schema fields.
+          </p>
+        </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <div className="space-y-1.5">
-              <label className="text-xs font-bold text-[#201515]">Agent Name *</label>
-              <input
-                type="text"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                required
-                className="w-full px-4 py-2.5 bg-white border border-[#D5CBC0] rounded-xl text-sm text-[#201515] outline-none focus:border-[#FF4F00] focus:ring-2 focus:ring-[#FF4F00]/20"
-              />
+        <form onSubmit={handleSubmit} className="space-y-8">
+          <div className="story-card border border-[#e7e7e9] p-6 sm:p-8 space-y-6">
+            <h2 className="text-[16px] font-bold text-[#0d0c22] flex items-center gap-2">
+              <Sparkles className="w-4 h-4 text-[#ea4c89]" />
+              <span>Agent Specification</span>
+            </h2>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div className="space-y-1.5">
+                <label className="text-[13px] font-semibold text-[#0d0c22] block">
+                  Agent Name *
+                </label>
+                <input
+                  type="text"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  required
+                  className="dribbble-input"
+                />
+              </div>
+
+              <div className="space-y-1.5">
+                <label className="text-[13px] font-semibold text-[#0d0c22] block">Category</label>
+                <select
+                  value={category}
+                  onChange={(e) => setCategory(e.target.value)}
+                  className="dribbble-input cursor-pointer"
+                >
+                  <option value="Developer">Developer</option>
+                  <option value="Data">Data &amp; Database</option>
+                  <option value="Security">Security &amp; Audit</option>
+                  <option value="Marketing">Marketing &amp; Copy</option>
+                  <option value="General">General Automation</option>
+                </select>
+              </div>
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-[#201515]">Category</label>
-              <select
-                value={category}
-                onChange={(e) => setCategory(e.target.value)}
-                className="w-full px-4 py-2.5 bg-white border border-[#D5CBC0] rounded-xl text-sm text-[#201515] outline-none focus:border-[#FF4F00] cursor-pointer"
-              >
-                <option value="Developer">Developer</option>
-                <option value="Data">Data & Database</option>
-                <option value="Security">Security & Audit</option>
-                <option value="Marketing">Marketing & Copy</option>
-                <option value="General">General Automation</option>
-              </select>
-            </div>
-          </div>
-
-          <div className="space-y-1.5">
-            <label className="text-xs font-bold text-[#201515]">Description *</label>
-            <input
-              type="text"
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
-              required
-              className="w-full px-4 py-2.5 bg-white border border-[#D5CBC0] rounded-xl text-sm text-[#201515] outline-none focus:border-[#FF4F00] focus:ring-2 focus:ring-[#FF4F00]/20"
-            />
-          </div>
-
-          <div className="space-y-1.5">
-            <label className="text-xs font-bold text-[#201515]">System Instruction Prompt</label>
-            <textarea
-              rows={4}
-              value={systemPrompt}
-              onChange={(e) => setSystemPrompt(e.target.value)}
-              className="w-full px-4 py-2.5 bg-white border border-[#D5CBC0] rounded-xl text-sm text-[#201515] outline-none focus:border-[#FF4F00] focus:ring-2 focus:ring-[#FF4F00]/20 resize-y font-sans"
-            />
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-2">
-            <div className="space-y-1.5">
-              <label className="text-xs font-bold text-[#201515] flex items-center gap-1.5">
-                <Zap className="w-3.5 h-3.5 text-[#FF4F00] fill-[#FF4F00]" />
-                <span>Credit Cost Per Execution</span>
+              <label className="text-[13px] font-semibold text-[#0d0c22] block">
+                Description *
               </label>
               <input
-                type="number"
-                min={1}
-                max={50}
-                value={creditCost}
-                onChange={(e) => setCreditCost(Number(e.target.value))}
-                className="w-full px-4 py-2.5 bg-white border border-[#D5CBC0] rounded-xl text-sm text-[#201515] outline-none focus:border-[#FF4F00]"
+                type="text"
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                required
+                className="dribbble-input"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-[#201515]">Visibility</label>
-              <div className="flex items-center gap-3 pt-2">
-                <label className="flex items-center gap-2 cursor-pointer text-xs font-medium text-[#201515]">
-                  <input
-                    type="checkbox"
-                    checked={isActive}
-                    onChange={(e) => setIsActive(e.target.checked)}
-                    className="w-4 h-4 text-[#FF4F00] rounded"
-                  />
-                  <span>Active in Public Catalog</span>
+              <label className="text-[13px] font-semibold text-[#0d0c22] block">
+                System Instruction Prompt
+              </label>
+              <textarea
+                rows={4}
+                value={systemPrompt}
+                onChange={(e) => setSystemPrompt(e.target.value)}
+                className="dribbble-textarea resize-y"
+              />
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-2">
+              <div className="space-y-1.5">
+                <label className="text-[13px] font-semibold text-[#0d0c22] flex items-center gap-1.5">
+                  <Zap className="w-3.5 h-3.5 text-[#ea4c89]" />
+                  <span>Credit Cost Per Execution</span>
                 </label>
+                <input
+                  type="number"
+                  min={1}
+                  max={50}
+                  value={creditCost}
+                  onChange={(e) => setCreditCost(Number(e.target.value))}
+                  className="dribbble-input"
+                />
+              </div>
+
+              <div className="space-y-1.5">
+                <label className="text-[13px] font-semibold text-[#0d0c22] block">Visibility</label>
+                <div className="flex items-center gap-3 pt-3">
+                  <label className="flex items-center gap-2 cursor-pointer text-[13px] font-medium text-[#0d0c22]">
+                    <input
+                      type="checkbox"
+                      checked={isActive}
+                      onChange={(e) => setIsActive(e.target.checked)}
+                      className="w-4 h-4 accent-[#0d0c22] rounded"
+                    />
+                    <span>Active in Public Catalog</span>
+                  </label>
+                </div>
               </div>
             </div>
           </div>
-        </div>
 
-        {/* Dynamic Schema Fields */}
-        <div className="bg-white border border-[#EAE3D9] rounded-3xl p-8 space-y-6 shadow-sm">
-          <div className="flex items-center justify-between pb-4 border-b border-[#EAE3D9]">
-            <div>
-              <h2 className="font-heading text-base font-bold text-[#201515] flex items-center gap-2">
-                <Sliders className="w-4 h-4 text-[#FF4F00]" />
-                <span>Input Schema Fields ({fields.length})</span>
-              </h2>
-              <p className="text-xs text-[#5C524C] mt-0.5">
-                Defines the inputs the user supplies before executing this agent.
-              </p>
+          <div className="story-card border border-[#e7e7e9] p-6 sm:p-8 space-y-6">
+            <div className="flex items-center justify-between pb-4 border-b border-[#e7e7e9]">
+              <div>
+                <h2 className="text-[16px] font-bold text-[#0d0c22] flex items-center gap-2">
+                  <Sliders className="w-4 h-4 text-[#ea4c89]" />
+                  <span>Input Schema Fields ({fields.length})</span>
+                </h2>
+                <p className="text-[13px] text-[#6e6d7a] mt-0.5">
+                  Defines the inputs the user supplies before executing this agent.
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setShowAddField(true)}
+                className="btn-outline-sm"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                <span>Add Field</span>
+              </button>
             </div>
 
-            <button
-              type="button"
-              onClick={() => setShowAddField(true)}
-              className="btn-zap-secondary text-xs px-3.5 py-1.5 inline-flex"
-            >
-              <Plus className="w-3.5 h-3.5" />
-              <span>Add Field</span>
+            <div className="space-y-3">
+              {fields.map((field, idx) => (
+                <div
+                  key={idx}
+                  className="flex items-center justify-between p-4 bg-[#faf9fb] border border-[#e7e7e9] rounded-[12px] text-[13px]"
+                >
+                  <div className="space-y-1">
+                    <div className="flex items-center gap-2 font-bold text-[#0d0c22]">
+                      <span>{field.label}</span>
+                      <span className="font-mono text-[11px] font-normal text-[#6e6d7a]">
+                        ({field.name})
+                      </span>
+                      {field.required && <span className="badge-pro-plus">Required</span>}
+                    </div>
+                    <p className="text-[12px] text-[#6e6d7a]">Type: {field.type}</p>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => handleRemoveField(idx)}
+                    className="w-8 h-8 rounded-full border border-[#f9ccdd] bg-[#fdedf3] text-[#ea4c89] inline-flex items-center justify-center hover:opacity-85 cursor-pointer"
+                    title="Remove field"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              ))}
+            </div>
+
+            {showAddField && (
+              <div className="p-5 border border-[#f9ccdd] bg-[#fcf3fb] rounded-[16px] space-y-4">
+                <h3 className="text-[12px] font-bold text-[#0d0c22] uppercase tracking-wider">
+                  Configure New Schema Field
+                </h3>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[13px]">
+                  <div>
+                    <label className="block font-semibold text-[#0d0c22] mb-1">
+                      Variable Name *
+                    </label>
+                    <input
+                      type="text"
+                      value={newFieldName}
+                      onChange={(e) => setNewFieldName(e.target.value)}
+                      placeholder="e.g. source_code"
+                      className="dribbble-input h-[40px]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block font-semibold text-[#0d0c22] mb-1">Display Label</label>
+                    <input
+                      type="text"
+                      value={newFieldLabel}
+                      onChange={(e) => setNewFieldLabel(e.target.value)}
+                      placeholder="e.g. Source Code"
+                      className="dribbble-input h-[40px]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block font-semibold text-[#0d0c22] mb-1">Type</label>
+                    <select
+                      value={newFieldType}
+                      onChange={(e) => setNewFieldType(e.target.value as SchemaField["type"])}
+                      className="dribbble-input h-[40px] cursor-pointer"
+                    >
+                      <option value="text">Text (Short input)</option>
+                      <option value="textarea">Textarea (Long multiline)</option>
+                      <option value="select">Select (Dropdown options)</option>
+                      <option value="number">Number</option>
+                      <option value="boolean">Boolean (Checkbox toggle)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block font-semibold text-[#0d0c22] mb-1">Placeholder</label>
+                    <input
+                      type="text"
+                      value={newFieldPlaceholder}
+                      onChange={(e) => setNewFieldPlaceholder(e.target.value)}
+                      placeholder="e.g. Paste here..."
+                      className="dribbble-input h-[40px]"
+                    />
+                  </div>
+                </div>
+
+                {newFieldType === "select" && (
+                  <div>
+                    <label className="block text-[13px] font-semibold text-[#0d0c22] mb-1">
+                      Select Options (comma-separated)
+                    </label>
+                    <input
+                      type="text"
+                      value={newFieldOptions}
+                      onChange={(e) => setNewFieldOptions(e.target.value)}
+                      placeholder="Option 1, Option 2, Option 3"
+                      className="dribbble-input h-[40px]"
+                    />
+                  </div>
+                )}
+
+                <div className="flex items-center justify-between pt-2">
+                  <label className="flex items-center gap-2 cursor-pointer text-[13px] font-semibold text-[#0d0c22]">
+                    <input
+                      type="checkbox"
+                      checked={newFieldRequired}
+                      onChange={(e) => setNewFieldRequired(e.target.checked)}
+                      className="w-4 h-4 accent-[#0d0c22] rounded"
+                    />
+                    <span>Mark as Required</span>
+                  </label>
+
+                  <div className="flex gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setShowAddField(false)}
+                      className="btn-outline-sm"
+                    >
+                      Cancel
+                    </button>
+                    <button type="button" onClick={handleAddField} className="btn-continue">
+                      Save Field
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+
+          <div className="flex justify-end gap-3 pt-2">
+            <Link href="/admin" className="btn-secondary">
+              Cancel
+            </Link>
+            <button type="submit" disabled={saving} className="btn-primary">
+              {saving ? (
+                <>
+                  <Loader2 className="w-4 h-4 animate-spin text-white" />
+                  <span>Saving Changes…</span>
+                </>
+              ) : (
+                <span>Save Changes</span>
+              )}
             </button>
           </div>
-
-          <div className="space-y-3">
-            {fields.map((field, idx) => (
-              <div
-                key={idx}
-                className="flex items-center justify-between p-4 bg-[#FAF5EE] border border-[#EAE3D9] rounded-2xl text-xs"
-              >
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2 font-bold text-[#201515]">
-                    <span>{field.label}</span>
-                    <span className="font-mono text-[10px] text-[#887E78]">({field.name})</span>
-                    {field.required && (
-                      <span className="text-[10px] bg-[#FFF2EB] text-[#D43F00] px-2 py-0.5 rounded-full font-bold">
-                        Required
-                      </span>
-                    )}
-                  </div>
-                  <p className="text-[11px] text-[#5C524C]">Type: {field.type}</p>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => handleRemoveField(idx)}
-                  className="p-1.5 text-[#E11D48] hover:bg-[#FFF1F2] rounded-lg transition-colors cursor-pointer"
-                  title="Remove field"
-                >
-                  <Trash2 className="w-4 h-4" />
-                </button>
-              </div>
-            ))}
-          </div>
-
-          {/* New field drawer / mini modal */}
-          {showAddField && (
-            <div className="p-5 border border-[#FFD6C2] bg-[#FFF2EB]/50 rounded-2xl space-y-4">
-              <h3 className="font-heading text-xs font-bold text-[#201515] uppercase tracking-wider">
-                Configure New Schema Field
-              </h3>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                <div>
-                  <label className="block font-bold text-[#201515] mb-1">Variable Name *</label>
-                  <input
-                    type="text"
-                    value={newFieldName}
-                    onChange={(e) => setNewFieldName(e.target.value)}
-                    placeholder="e.g. source_code"
-                    className="w-full px-3 py-2 bg-white border border-[#D5CBC0] rounded-xl text-xs outline-none"
-                  />
-                </div>
-                <div>
-                  <label className="block font-bold text-[#201515] mb-1">Display Label</label>
-                  <input
-                    type="text"
-                    value={newFieldLabel}
-                    onChange={(e) => setNewFieldLabel(e.target.value)}
-                    placeholder="e.g. Source Code"
-                    className="w-full px-3 py-2 bg-white border border-[#D5CBC0] rounded-xl text-xs outline-none"
-                  />
-                </div>
-                <div>
-                  <label className="block font-bold text-[#201515] mb-1">Type</label>
-                  <select
-                    value={newFieldType}
-                    onChange={(e) => setNewFieldType(e.target.value as SchemaField["type"])}
-                    className="w-full px-3 py-2 bg-white border border-[#D5CBC0] rounded-xl text-xs outline-none cursor-pointer"
-                  >
-                    <option value="text">Text (Short input)</option>
-                    <option value="textarea">Textarea (Long multiline)</option>
-                    <option value="select">Select (Dropdown options)</option>
-                    <option value="number">Number</option>
-                    <option value="boolean">Boolean (Checkbox toggle)</option>
-                  </select>
-                </div>
-                <div>
-                  <label className="block font-bold text-[#201515] mb-1">Placeholder</label>
-                  <input
-                    type="text"
-                    value={newFieldPlaceholder}
-                    onChange={(e) => setNewFieldPlaceholder(e.target.value)}
-                    placeholder="e.g. Paste here..."
-                    className="w-full px-3 py-2 bg-white border border-[#D5CBC0] rounded-xl text-xs outline-none"
-                  />
-                </div>
-              </div>
-
-              {newFieldType === "select" && (
-                <div>
-                  <label className="block text-xs font-bold text-[#201515] mb-1">
-                    Select Options (comma-separated)
-                  </label>
-                  <input
-                    type="text"
-                    value={newFieldOptions}
-                    onChange={(e) => setNewFieldOptions(e.target.value)}
-                    placeholder="Option 1, Option 2, Option 3"
-                    className="w-full px-3 py-2 bg-white border border-[#D5CBC0] rounded-xl text-xs outline-none"
-                  />
-                </div>
-              )}
-
-              <div className="flex items-center justify-between pt-2">
-                <label className="flex items-center gap-2 cursor-pointer text-xs font-bold text-[#201515]">
-                  <input
-                    type="checkbox"
-                    checked={newFieldRequired}
-                    onChange={(e) => setNewFieldRequired(e.target.checked)}
-                    className="w-4 h-4 text-[#FF4F00] rounded"
-                  />
-                  <span>Mark as Required</span>
-                </label>
-
-                <div className="flex gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setShowAddField(false)}
-                    className="btn-zap-secondary text-xs px-3 py-1.5"
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleAddField}
-                    className="btn-zap-primary text-xs px-4 py-1.5"
-                  >
-                    Save Field
-                  </button>
-                </div>
-              </div>
-            </div>
-          )}
-        </div>
-
-        {/* Submit */}
-        <div className="flex justify-end gap-3 pt-4">
-          <Link
-            href="/admin"
-            className="btn-zap-secondary text-xs px-5 py-2.5"
-          >
-            Cancel
-          </Link>
-          <button
-            type="submit"
-            disabled={saving}
-            className="btn-zap-primary text-xs px-6 py-2.5 font-bold"
-          >
-            {saving ? (
-              <>
-                <Loader2 className="w-4 h-4 animate-spin text-white" />
-                <span>Saving Changes…</span>
-              </>
-            ) : (
-              <span>Save Changes</span>
-            )}
-          </button>
-        </div>
-      </form>
+        </form>
+      </div>
     </div>
   );
 }

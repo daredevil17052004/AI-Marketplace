@@ -42,32 +42,32 @@ export default function JsonViewer({
   };
 
   return (
-    <div className={cn("rounded-2xl border border-[#EAE3D9] bg-[#FAF5EE] overflow-hidden font-mono text-xs", className)}>
-      <div className="flex items-center justify-between px-4 py-2.5 bg-white border-b border-[#EAE3D9]">
+    <div className={cn("rounded-[12px] border border-[#e7e7e9] bg-[#f3f3f6] overflow-hidden font-mono text-[12px]", className)}>
+      <div className="flex items-center justify-between px-4 py-2.5 bg-[#ffffff] border-b border-[#e7e7e9]">
         <button
           type="button"
           onClick={() => setCollapsed(!collapsed)}
-          className="flex items-center gap-2 text-[#5C524C] hover:text-[#201515] font-semibold transition-colors cursor-pointer"
+          className="flex items-center gap-2 text-[#0d0c22] font-semibold cursor-pointer"
         >
-          {collapsed ? <ChevronRight className="w-3.5 h-3.5 text-[#887E78]" /> : <ChevronDown className="w-3.5 h-3.5 text-[#887E78]" />}
+          {collapsed ? <ChevronRight className="w-3.5 h-3.5 text-[#6e6d7a]" /> : <ChevronDown className="w-3.5 h-3.5 text-[#6e6d7a]" />}
           <span>{title}</span>
         </button>
 
         <button
           type="button"
           onClick={handleCopy}
-          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] bg-[#FAF5EE] hover:bg-[#F2ECE2] text-[#5C524C] hover:text-[#201515] transition-all cursor-pointer border border-[#EAE3D9]"
+          className="btn-outline-sm h-[28px] px-3"
           title="Copy JSON"
         >
           {copied ? (
             <>
-              <Check className="w-3 h-3 text-[#059669]" />
-              <span className="text-[#059669] font-bold">Copied</span>
+              <Check className="w-3 h-3 text-[#ea4c89]" />
+              <span>Copied</span>
             </>
           ) : (
             <>
-              <Copy className="w-3 h-3 text-[#887E78]" />
-              <span className="font-medium">Copy</span>
+              <Copy className="w-3 h-3 text-[#6e6d7a]" />
+              <span>Copy</span>
             </>
           )}
         </button>
@@ -76,7 +76,7 @@ export default function JsonViewer({
       {!collapsed && (
         <pre
           data-lenis-prevent
-          className="p-4 overflow-auto custom-scrollbar overscroll-contain text-[#201515] leading-relaxed max-h-96"
+          className="p-4 overflow-auto custom-scrollbar overscroll-contain text-[#0d0c22] leading-[20px] max-h-96"
         >
           <code>{jsonString}</code>
         </pre>

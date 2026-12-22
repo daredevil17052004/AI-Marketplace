@@ -3,13 +3,9 @@
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { useAuth } from "@/contexts/AuthContext";
-import BackgroundBeams from "@/components/BackgroundBeams";
-import CardSpotlight from "@/components/CardSpotlight";
 import GoogleAuthButton from "@/components/GoogleAuthButton";
-import { SparklesCore } from "@/components/ui";
-import { Loader2, AlertCircle, ArrowRight, ShieldCheck } from "lucide-react";
+import { Loader2, AlertCircle, ArrowRight } from "lucide-react";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -40,50 +36,31 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="relative min-h-[calc(100vh-4.5rem)] flex items-center justify-center px-4 py-12 bg-[#FFFDF9]">
-      <BackgroundBeams />
-
-      <div className="absolute inset-0 max-w-3xl mx-auto h-[400px] pointer-events-none opacity-40">
-        <SparklesCore minSize={0.6} maxSize={1.8} particleDensity={20} particleColor="#FF4F00" />
-      </div>
-
-      <motion.div
-        initial={{ opacity: 0, y: 15 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4 }}
-        className="relative z-10 w-full max-w-md"
-      >
+    <div className="min-h-[calc(100vh-84px)] flex items-center justify-center px-6 py-14 bg-[#ffffff]">
+      <div className="w-full max-w-[440px] space-y-8">
         {/* Header */}
-        <div className="text-center mb-8 space-y-2">
-          <div className="inline-flex items-center justify-center mb-1">
-            <span className="text-4xl font-extrabold text-[#FF4F00] leading-none select-none tracking-tighter mr-1">
-              _
-            </span>
-            <span className="font-heading font-extrabold text-[#201515] text-2xl tracking-tight">
-              Novy<span className="text-[#FF4F00]">ra</span>
-            </span>
-          </div>
-          <h1 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#201515] tracking-tight">
-            Welcome Back
+        <div className="space-y-2 text-center">
+          <h1 className="text-[28px] sm:text-[32px] font-bold leading-tight text-[#0d0c22]">
+            Sign in to <span className="text-[#ea4c89]">Novyra</span>
           </h1>
-          <p className="text-xs sm:text-sm text-[#5C524C]">
-            Sign in to access your agents, active jobs, and credit balance
+          <p className="text-[14px] text-[#6e6d7a]">
+            Access your specialized AI agents, run telemetry, and credit balance.
           </p>
         </div>
 
-        {/* Card with Spotlight */}
-        <CardSpotlight className="p-8 shadow-sm rounded-3xl">
+        {/* Soft-Shadow White Story Card */}
+        <div className="story-card border border-[#e7e7e9] p-7 sm:p-8">
           <form onSubmit={handleSubmit} className="space-y-5" noValidate>
             {error && (
-              <div className="flex items-center gap-2.5 bg-[#FFF1F2] border border-[#FECDD3] rounded-xl px-4 py-3 text-xs text-[#BE123C]">
-                <AlertCircle className="w-4 h-4 text-[#E11D48] shrink-0" />
+              <div className="flex items-start gap-2.5 bg-[#fdedf3] border border-[#f9ccdd] rounded-[12px] px-4 py-3 text-[13px] text-[#0d0c22]">
+                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#ea4c89]" />
                 <span>{error}</span>
               </div>
             )}
 
             <div>
-              <label htmlFor="login-email" className="block text-xs font-bold text-[#201515] mb-1.5">
-                Email Address
+              <label htmlFor="login-email" className="block text-[13px] font-semibold text-[#0d0c22] mb-1.5">
+                Email address
               </label>
               <input
                 id="login-email"
@@ -93,18 +70,18 @@ export default function LoginPage() {
                 placeholder="name@company.com"
                 required
                 autoComplete="email"
-                className="w-full bg-white border border-[#D5CBC0] text-[#201515] placeholder-[#9C9087] rounded-xl px-4 py-3 text-sm outline-none focus:border-[#FF4F00] focus:ring-2 focus:ring-[#FF4F00]/20 transition-all"
+                className="dribbble-input"
               />
             </div>
 
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label htmlFor="login-password" className="block text-xs font-bold text-[#201515]">
+                <label htmlFor="login-password" className="block text-[13px] font-semibold text-[#0d0c22]">
                   Password
                 </label>
                 <Link
                   href="/forgot-password"
-                  className="text-[11px] font-semibold text-[#887E78] hover:text-[#FF4F00] transition-colors"
+                  className="text-[12px] font-semibold text-[#6e6d7a] hover:text-[#ea4c89] transition-colors"
                 >
                   Forgot password?
                 </Link>
@@ -117,7 +94,7 @@ export default function LoginPage() {
                 placeholder="••••••••••••"
                 required
                 autoComplete="current-password"
-                className="w-full bg-white border border-[#D5CBC0] text-[#201515] placeholder-[#9C9087] rounded-xl px-4 py-3 text-sm outline-none focus:border-[#FF4F00] focus:ring-2 focus:ring-[#FF4F00]/20 transition-all"
+                className="dribbble-input"
               />
             </div>
 
@@ -125,57 +102,53 @@ export default function LoginPage() {
               id="login-submit"
               type="submit"
               disabled={loading}
-              className="btn-zap-primary w-full py-3.5 text-sm font-bold"
+              className="btn-primary w-full"
             >
               {loading ? (
                 <>
-                  <Loader2 className="w-4 h-4 animate-spin text-white" />
-                  <span>Authenticating…</span>
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                  <span>Signing in…</span>
                 </>
               ) : (
                 <>
-                  <span>Sign In</span>
+                  <span>Sign in</span>
                   <ArrowRight className="w-4 h-4" />
                 </>
               )}
             </button>
 
-            {/* Divider */}
             <div className="relative flex py-1 items-center">
-              <div className="flex-grow border-t border-[#EAE3D9]"></div>
-              <span className="flex-shrink mx-3 text-[11px] font-bold text-[#887E78] uppercase tracking-wider">
+              <div className="flex-grow border-t border-[#e7e7e9]" />
+              <span className="flex-shrink mx-3 text-[11px] font-bold uppercase tracking-wider text-[#98959f]">
                 Or
               </span>
-              <div className="flex-grow border-t border-[#EAE3D9]"></div>
+              <div className="flex-grow border-t border-[#e7e7e9]" />
             </div>
 
-            {/* Google OAuth Login */}
             <GoogleAuthButton mode="signin" onError={(err) => setError(err)} />
 
-            {/* Quick Demo Credentials */}
-            <div className="pt-4 border-t border-[#EAE3D9] space-y-2">
-              <span className="text-[11px] font-bold text-[#887E78] uppercase tracking-wider block text-center">
-                One-Click Seeded Account
+            <div className="pt-4 border-t border-[#e7e7e9] space-y-2.5 text-center">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#98959f] block">
+                Seeded Demo Account
               </span>
               <button
                 type="button"
                 onClick={handleDemoLogin}
-                className="w-full py-2.5 px-3 rounded-full bg-[#FAF5EE] hover:bg-[#F2ECE2] text-[#201515] text-xs font-bold transition-all cursor-pointer border border-[#EAE3D9] flex items-center justify-center gap-2"
+                className="btn-outline-sm w-full justify-center"
               >
-                <ShieldCheck className="w-3.5 h-3.5 text-[#FF4F00]" />
-                <span>Fill Demo Credentials (demo@example.com)</span>
+                Fill demo credentials (demo@example.com)
               </button>
             </div>
           </form>
-        </CardSpotlight>
+        </div>
 
-        <p className="text-center text-xs text-[#5C524C] mt-6">
+        <p className="text-center text-[13px] text-[#6e6d7a]">
           Don&apos;t have an account?{" "}
-          <Link href="/register" className="text-[#FF4F00] hover:underline font-bold transition-colors">
-            Create account (100 free credits)
+          <Link href="/register" className="text-[#0d0c22] font-semibold hover:text-[#ea4c89] transition-colors">
+            Sign up (100 free credits)
           </Link>
         </p>
-      </motion.div>
+      </div>
     </div>
   );
 }

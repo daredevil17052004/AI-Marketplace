@@ -1,346 +1,485 @@
 @import "tailwindcss";
 
-/* ─── Zapier Official Font Faces ───────────────────────────────────────────── */
-@font-face {
-  font-family: "DegularDisplay";
-  src: url("https://marketing-site.vercel.zapier.com/_next/static/media/b9a37491f5c9eb6c-s.p.woff2") format("woff2");
-  font-display: swap;
-  font-weight: 500;
-  font-style: normal;
-}
+@theme inline {
+  --font-sans: var(--font-sans), "Mona Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
-@font-face {
-  font-family: "DegularDisplay";
-  src: url("https://marketing-site.vercel.zapier.com/_next/static/media/15d6d500777bacc6-s.p.woff2") format("woff2");
-  font-display: swap;
-  font-weight: 600;
-  font-style: normal;
-}
+  --color-primary: #0d0c22;
+  --color-on-primary: #ffffff;
+  --color-accent: #ea4c89;
+  --color-canvas: #ffffff;
+  --color-surface-soft: #f3f3f6;
+  --color-surface-tab: #faf9fb;
+  --color-surface-muted: #ecebf0;
+  --color-surface-plum: #3a3546;
+  --color-promo-tint: #fcf3fb;
+  --color-pink-tint: #fdedf3;
+  --color-pink-soft: #f9ccdd;
+  --color-hairline: #e7e7e9;
+  --color-hairline-strong: #d8d6d5;
+  --color-field-border: #dbdade;
+  --color-toggle-track: #9e9ea7;
 
-@font-face {
-  font-family: "DegularDisplay";
-  src: url("https://marketing-site.vercel.zapier.com/_next/static/media/c82ad8494f7a57ee-s.p.woff2") format("woff2");
-  font-display: swap;
-  font-weight: 700;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: "Serrif";
-  src: url("https://marketing-site.vercel.zapier.com/_next/static/media/ec71a0abebc51e3c-s.p.woff2") format("woff2");
-  font-display: swap;
-  font-weight: 300;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: "Serrif";
-  src: url("https://marketing-site.vercel.zapier.com/_next/static/media/097bec17c4bcefb5-s.p.woff2") format("woff2");
-  font-display: swap;
-  font-weight: 300;
-  font-style: italic;
+  --color-ink: #0d0c22;
+  --color-ink-deep: #060318;
+  --color-ink-black: #000000;
+  --color-ink-soft: #524b63;
+  --color-ink-muted: #6e6d7a;
+  --color-ink-tab: #7b7194;
+  --color-ink-toggle: #766d8f;
+  --color-ink-caption: #98959f;
+  --color-ink-faint: #beb9ca;
 }
 
 @layer base {
   :root {
-    --zapier-marketing-font-base: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    --zapier-marketing-font-display: "DegularDisplay", "Degular Display", "Plus Jakarta Sans", var(--zapier-marketing-font-base);
-    --zapier-marketing-font-display-serif: "Serrif", "Newsreader", Georgia, serif;
-    --zapier-marketing-font-mono: "JetBrains Mono", ui-monospace, monospace;
-
-    /* Zapier Exact Palette Tokens */
-    --background: #fffefb;
-    --foreground: #201515;
-
-    --zap-neutral-100: #fffefb;
-    --zap-neutral-200: #f8f4f0;
-    --zap-neutral-300: #eceae3;
-    --zap-neutral-400: #dfdcd2;
-    --zap-neutral-500: #c5c0b1;
-    --zap-neutral-600: #939084;
-    --zap-neutral-700: #605d52;
-    --zap-neutral-800: #36342e;
-    --zap-neutral-900: #201515;
-
-    --zap-brand: #ff4f00;
-    --zap-brand-hover: #d24304;
-    --zap-brand-light: #fff2eb;
-
-    --zap-border: #eceae3;
-    --zap-border-strong: #c5c0b1;
+    --font-sans-family: var(--font-sans), "Mona Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --font-mono-family: var(--font-mono), ui-monospace, monospace;
   }
 
   * {
-    border-color: #eceae3;
+    border-color: #e7e7e9;
     box-sizing: border-box;
   }
 
   html {
     scroll-behavior: auto !important;
-    background-color: #fffefb;
-    color: #201515;
+    background-color: #ffffff;
+    color: #0d0c22;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   body {
-    background-color: #fffefb;
-    color: #201515;
-    font-family: var(--zapier-marketing-font-base);
+    background-color: #ffffff;
+    color: #0d0c22;
+    font-family: var(--font-sans-family);
     overflow-x: hidden;
     min-height: 100vh;
-    line-height: 1.5;
+    line-height: 1.4;
   }
 
-  /* Zapier Headings Hierarchy */
-  h1 {
-    font-family: var(--zapier-marketing-font-display);
-    font-weight: 500;
-    line-height: 1.0;
-    letter-spacing: -0.035em;
-    color: #201515;
-  }
-
-  h2 {
-    font-family: var(--zapier-marketing-font-base);
-    font-weight: 600;
-    line-height: 1.25;
-    letter-spacing: -0.025em;
-    color: #201515;
-  }
-
-  h3, h4, h5, h6 {
-    font-family: var(--zapier-marketing-font-base);
-    font-weight: 600;
-    line-height: 1.25;
-    letter-spacing: -0.02em;
-    color: #201515;
-  }
-
-  p {
-    font-family: var(--zapier-marketing-font-base);
-    line-height: 1.5;
-    color: #36342e;
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-sans-family);
+    color: #0d0c22;
   }
 }
 
-/* Typography Utility Classes */
+/* ─── Typography Utilities ─────────────────────────────────────────────────── */
 .font-display {
-  font-family: var(--zapier-marketing-font-display);
+  font-family: var(--font-sans-family);
 }
 
 .font-heading {
-  font-family: var(--zapier-marketing-font-display);
+  font-family: var(--font-sans-family);
 }
 
-.font-base {
-  font-family: var(--zapier-marketing-font-base);
-}
-
-.font-serif-editorial {
-  font-family: var(--zapier-marketing-font-display-serif);
+.font-expanded {
+  font-family: var(--font-sans-family);
+  font-stretch: 125%;
 }
 
 .font-mono-code {
-  font-family: var(--zapier-marketing-font-mono);
+  font-family: var(--font-mono-family);
 }
 
-/* Zapier Signature Eyebrow with Orange Bar */
-.zapier-eyebrow {
+/* ─── Dribbble Pill Buttons ────────────────────────────────────────────────── */
+.btn-primary,
+.btn-zap-primary {
+  height: 49px;
   display: inline-flex;
   align-items: center;
-  font-family: var(--zapier-marketing-font-base);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: #605d52;
-}
-
-.zapier-eyebrow::before {
-  content: "";
-  display: inline-block;
-  width: 18px;
-  height: 8px;
-  background-color: #ff4f00;
-  margin-right: 8px;
-  border-radius: 1px;
-}
-
-/* Zapier Pill Eyebrow */
-.zapier-eyebrow-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  padding: 0.25rem 0.75rem;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 24px;
+  font-family: var(--font-sans-family);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 14px;
+  text-decoration: none;
+  color: #ffffff;
+  background-color: #0d0c22;
+  border: 1px solid #0d0c22;
   border-radius: 9999px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  background-color: #fff2eb;
-  color: #ff4f00;
-  border: 1px solid #ffd6c2;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+  cursor: pointer;
+}
+.btn-primary:hover,
+.btn-zap-primary:hover {
+  background-color: #3a3546;
+  border-color: #3a3546;
+}
+.btn-primary:disabled,
+.btn-zap-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
-/* Custom Scrollbar */
+.btn-nav-login {
+  height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 24px;
+  font-family: var(--font-sans-family);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 14px;
+  text-decoration: none;
+  color: #ffffff;
+  background-color: #0d0c22;
+  border-radius: 9999px;
+  transition: background-color 0.15s ease;
+  cursor: pointer;
+}
+.btn-nav-login:hover {
+  background-color: #3a3546;
+}
+
+.btn-continue {
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 20px;
+  font-family: var(--font-sans-family);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 13px;
+  text-decoration: none;
+  color: #ffffff;
+  background-color: #0d0c22;
+  border: 1px solid #0d0c22;
+  border-radius: 9999px;
+  transition: background-color 0.15s ease;
+  cursor: pointer;
+}
+.btn-continue:hover {
+  background-color: #3a3546;
+  border-color: #3a3546;
+}
+.btn-continue:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-secondary,
+.btn-zap-secondary {
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 20px;
+  font-family: var(--font-sans-family);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 13px;
+  text-decoration: none;
+  color: #0d0c22;
+  background-color: #ffffff;
+  border: 1px solid #e7e7e9;
+  border-radius: 9999px;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+  cursor: pointer;
+}
+.btn-secondary:hover,
+.btn-zap-secondary:hover {
+  border-color: #dbdade;
+  background-color: #faf9fb;
+}
+.btn-secondary:disabled,
+.btn-zap-secondary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-outline-sm {
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 16px;
+  font-family: var(--font-sans-family);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 12px;
+  text-decoration: none;
+  color: #0d0c22;
+  background-color: #ffffff;
+  border: 1px solid #e7e7e9;
+  border-radius: 9999px;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+  cursor: pointer;
+}
+.btn-outline-sm:hover {
+  border-color: #d8d6d5;
+  background-color: #faf9fb;
+}
+
+.btn-pink {
+  height: 56px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 50px;
+  font-family: var(--font-sans-family);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 17px;
+  text-decoration: none;
+  color: #ffffff;
+  background-color: #ea4c89;
+  border-radius: 9999px;
+  transition: opacity 0.15s ease;
+  cursor: pointer;
+}
+.btn-pink:hover {
+  opacity: 0.92;
+}
+
+.btn-search {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  background-color: #ea4c89;
+  border-radius: 9999px;
+  transition: opacity 0.15s ease;
+  cursor: pointer;
+}
+.btn-search:hover {
+  opacity: 0.92;
+}
+
+.btn-filter-icon {
+  width: 35px;
+  height: 35px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #0d0c22;
+  background-color: #ffffff;
+  border: 1px solid #dbdade;
+  border-radius: 9999px;
+  box-shadow: 0px 4px 4px rgba(6, 3, 24, 0.01);
+  transition: border-color 0.15s ease;
+  cursor: pointer;
+}
+.btn-filter-icon:hover {
+  border-color: #9e9ea7;
+}
+
+/* ─── Chips, Tabs, Badges & Inputs ─────────────────────────────────────────── */
+.chip-keyword {
+  height: 31px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 12px;
+  color: #0d0c22;
+  background-color: #ffffff;
+  border: 1px solid #e7e7e9;
+  border-radius: 9999px;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+  cursor: pointer;
+}
+.chip-keyword:hover {
+  border-color: #dbdade;
+  background-color: #faf9fb;
+}
+
+.chip-keyword-outline {
+  height: 33px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 15px;
+  color: #060318;
+  background-color: transparent;
+  border: 1px solid #d8d6d5;
+  border-radius: 9999px;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+  cursor: pointer;
+}
+.chip-keyword-outline:hover {
+  border-color: #0d0c22;
+}
+
+.chip-keyword-active {
+  height: 33px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 14px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 15px;
+  color: #3a3546;
+  background-color: #faf9fb;
+  border: 1px solid #d8d6d5;
+  border-radius: 9999px;
+  cursor: pointer;
+}
+
+.search-tab-active {
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 19px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 13px;
+  color: #3a3546;
+  background-color: #faf9fb;
+  border-radius: 9999px;
+  cursor: pointer;
+}
+
+.search-tab-inactive {
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 16px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 13px;
+  color: #7b7194;
+  background-color: transparent;
+  border-radius: 9999px;
+  transition: color 0.15s ease;
+  cursor: pointer;
+}
+.search-tab-inactive:hover {
+  color: #0d0c22;
+}
+
+.badge-pro {
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 5px;
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 20px;
+  text-transform: uppercase;
+  color: #524b63;
+  background-color: #ecebf0;
+  border-radius: 4px;
+}
+
+.badge-pro-plus {
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 5px;
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 20px;
+  text-transform: uppercase;
+  color: #ffffff;
+  background-color: #3a3546;
+  border-radius: 4px;
+}
+
+.select-dropdown {
+  height: 35px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 34px 0 14px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 12px;
+  color: #0d0c22;
+  background-color: #ffffff;
+  border: 1px solid #dbdade;
+  border-radius: 8px;
+  box-shadow: 0px 4px 4px rgba(6, 3, 24, 0.01);
+  outline: none;
+  cursor: pointer;
+}
+
+.story-card {
+  background-color: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0px 4px 32px rgba(0, 0, 0, 0.04);
+}
+
+.dribbble-input {
+  width: 100%;
+  height: 48px;
+  padding: 0 16px;
+  font-size: 14px;
+  color: #060318;
+  background-color: #ffffff;
+  border: 1.5px solid #e7e7e9;
+  border-radius: 12px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.dribbble-input:hover {
+  border-color: #dbdade;
+}
+.dribbble-input:focus {
+  border-color: #ea4c89;
+  box-shadow: 0 0 0 4px rgba(234, 76, 137, 0.1);
+}
+.dribbble-input::placeholder {
+  color: #9e9ea7;
+}
+
+.dribbble-textarea {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 14px;
+  color: #060318;
+  background-color: #ffffff;
+  border: 1.5px solid #e7e7e9;
+  border-radius: 12px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.dribbble-textarea:hover {
+  border-color: #dbdade;
+}
+.dribbble-textarea:focus {
+  border-color: #ea4c89;
+  box-shadow: 0 0 0 4px rgba(234, 76, 137, 0.1);
+}
+.dribbble-textarea::placeholder {
+  color: #9e9ea7;
+}
+
+/* Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #f8f4f0;
+  background: #faf9fb;
 }
 ::-webkit-scrollbar-thumb {
-  background-color: #c5c0b1;
-  border-radius: 4px;
+  background-color: #dbdade;
+  border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background-color: #ff4f00;
+  background-color: #9e9ea7;
 }
 
-/* Zapier Official Button Styles */
-.btn-zap-primary {
-  height: 48px;
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 24px;
-  font-family: var(--zapier-marketing-font-base);
-  font-size: 15px;
-  font-weight: 600;
-  text-decoration: none;
-  text-align: center;
-  color: #fffefb;
-  background-color: #ff4f00;
-  border: 1px solid #ff4f00;
-  border-radius: 4px;
-  transition: all 0.2s ease;
-  cursor: pointer;
-}
-.btn-zap-primary:hover {
-  background-color: #d24304;
-  border-color: #d24304;
-}
-.btn-zap-primary:hover .zap-arrow {
-  transform: translateX(4px);
-}
-.btn-zap-primary:active {
-  transform: scale(0.99);
-}
-
-.btn-zap-dark {
-  height: 48px;
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 24px;
-  font-family: var(--zapier-marketing-font-base);
-  font-size: 15px;
-  font-weight: 600;
-  text-decoration: none;
-  text-align: center;
-  color: #fffefb;
-  background-color: #201515;
-  border: 1px solid #201515;
-  border-radius: 4px;
-  transition: all 0.2s ease;
-  cursor: pointer;
-}
-.btn-zap-dark:hover {
-  background-color: #36342e;
-  border-color: #36342e;
-}
-.btn-zap-dark:hover .zap-arrow {
-  transform: translateX(4px);
-}
-
-.btn-zap-secondary {
-  height: 48px;
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 24px;
-  font-family: var(--zapier-marketing-font-base);
-  font-size: 15px;
-  font-weight: 600;
-  text-decoration: none;
-  text-align: center;
-  color: #201515;
-  background-color: transparent;
-  border: 1px solid #201515;
-  border-radius: 4px;
-  transition: all 0.2s ease;
-  cursor: pointer;
-}
-.btn-zap-secondary:hover {
-  color: #36342e;
-  border-color: #c5c0b1;
-  background-color: #f8f4f0;
-}
-.btn-zap-secondary:hover .zap-arrow {
-  transform: translateX(4px);
-}
-
-.zap-arrow {
-  display: inline-flex;
-  transition: transform 0.25s ease;
-}
-
-/* Zapier Cards */
-.zap-card {
-  background-color: #fffefb;
-  border: 1px solid #eceae3;
-  border-radius: 8px;
-  padding: 24px;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
-}
-.zap-card:hover {
-  border-color: #c5c0b1;
-  box-shadow: 0 4px 16px rgba(32, 21, 21, 0.05);
-}
-
-/* Zapier Inputs */
-.zap-input {
-  height: 48px;
-  padding: 10px 14px;
-  width: 100%;
-  color: #201515;
-  background-color: #fffefb;
-  border: 1px solid #c5c0b1;
-  border-radius: 4px;
-  font-family: var(--zapier-marketing-font-base);
-  font-size: 15px;
-  outline: none;
-  transition: all 0.2s ease;
-}
-.zap-input:hover {
-  border-color: #939084;
-}
-.zap-input:focus {
-  border-color: #ff4f00;
-  box-shadow: 0 0 0 2px rgba(255, 79, 0, 0.15);
-}
-.zap-input::placeholder {
-  color: #939084;
-}
-
-/* Background Grids & Dots in Zapier Warm aesthetic */
-.bg-warm-dots {
-  background-image: radial-gradient(rgba(32, 21, 21, 0.08) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
-
-.bg-warm-grid {
-  background-size: 40px 40px;
-  background-image: 
-    linear-gradient(to right, rgba(32, 21, 21, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(32, 21, 21, 0.04) 1px, transparent 1px);
-}
-
-/* Custom sleek scrollbar for internal text panels */
 .custom-scrollbar::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -349,18 +488,17 @@
   background: transparent;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: #D5CBC0;
+  background: #dbdade;
   border-radius: 9999px;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: #FF4F00;
+  background: #9e9ea7;
 }
 .custom-scrollbar {
   scrollbar-width: thin;
-  scrollbar-color: #D5CBC0 transparent;
+  scrollbar-color: #dbdade transparent;
 }
 
 [data-lenis-prevent] {
   overscroll-behavior: contain;
 }
-

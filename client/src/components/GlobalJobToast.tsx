@@ -2,7 +2,6 @@
 
 import React, { useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
 import { CheckCircle2, AlertCircle, ArrowRight, X } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { useRuntimeConfig } from "@/contexts/RuntimeConfigContext";
@@ -39,7 +38,6 @@ export default function GlobalJobToast() {
         try {
           const data = JSON.parse(event.data);
           if (data.status === "completed" || data.status === "failed") {
-            // Don't toast if the user is already looking at this exact job's page
             if (pathname === `/jobs/${data.jobId}`) return;
 
             setActiveToast({
@@ -48,7 +46,6 @@ export default function GlobalJobToast() {
               errorMessage: data.errorMessage,
             });
 
-            // Auto-dismiss after 7 seconds
             if (timeoutId) clearTimeout(timeoutId);
             timeoutId = setTimeout(() => setActiveToast(null), 7000);
           }
@@ -73,46 +70,44 @@ export default function GlobalJobToast() {
   const isSuccess = activeToast.status === "completed";
 
   return (
-    <AnimatePresence>
-      <motion.div
-        initial={{ opacity: 0, y: 50, scale: 0.95 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        exit={{ opacity: 0, y: 20, scale: 0.95 }}
-        className="fixed bottom-6 right-6 z-50 max-w-sm w-full bg-white border border-[#EAE3D9] rounded-2xl shadow-xl p-4 flex items-start gap-3"
-      >
-        <div className={`p-2 rounded-xl shrink-0 ${isSuccess ? "bg-[#ECFDF5] text-[#059669]" : "bg-[#FFF1F2] text-[#E11D48]"}`}>
-          {isSuccess ? <CheckCircle2 className="w-5 h-5" /> : <AlertCircle className="w-5 h-5" />}
-        </div>
+    <div className="fixed bottom-6 right-6 z-50 max-w-sm w-full bg-[#ffffff] text-[#0d0c22] border border-[#e7e7e9] rounded-[16px] shadow-[0px_4px_32px_rgba(0,0,0,0.08)] p-4 flex items-start gap-3">
+      <div className="w-8 h-8 rounded-full bg-[#fdedf3] flex items-center justify-center shrink-0">
+        {isSuccess ? (
+          <CheckCircle2 className="w-4 h-4 text-[#ea4c89]" />
+        ) : (
+          <AlertCircle className="w-4 h-4 text-[#ea4c89]" />
+        )}
+      </div>
 
-        <div className="flex-1 min-w-0">
-          <h4 className="text-xs font-bold text-[#201515]">
-            {isSuccess ? "Agent Execution Completed!" : "Agent Execution Failed"}
-          </h4>
-          <p className="text-[11px] text-[#5C524C] truncate mt-0.5">
-            {isSuccess ? "Your agent has finished generating output." : activeToast.errorMessage || "An error occurred."}
-          </p>
-
-          <button
-            type="button"
-            onClick={() => {
-              router.push(`/jobs/${activeToast.jobId}`);
-              setActiveToast(null);
-            }}
-            className="mt-2.5 inline-flex items-center gap-1.5 text-xs font-bold text-[#FF4F00] hover:text-[#D43F00] transition-colors cursor-pointer"
-          >
-            <span>View Result</span>
-            <ArrowRight className="w-3 h-3" />
-          </button>
-        </div>
+      <div className="flex-1 min-w-0">
+        <h4 className="text-[14px] font-bold text-[#0d0c22]">
+          {isSuccess ? "Agent run completed" : "Agent run failed"}
+        </h4>
+        <p className="text-[13px] text-[#6e6d7a] truncate mt-0.5">
+          {isSuccess ? "Output is ready for review." : activeToast.errorMessage || "An error occurred."}
+        </p>
 
         <button
           type="button"
-          onClick={() => setActiveToast(null)}
-          className="text-[#887E78] hover:text-[#201515] p-1 rounded-lg"
+          onClick={() => {
+            router.push(`/jobs/${activeToast.jobId}`);
+            setActiveToast(null);
+          }}
+          className="btn-continue h-[32px] px-4 text-[12px] mt-3"
         >
-          <X className="w-3.5 h-3.5" />
+          <span>View output</span>
+          <ArrowRight className="w-3.5 h-3.5" />
         </button>
-      </motion.div>
-    </AnimatePresence>
+      </div>
+
+      <button
+        type="button"
+        onClick={() => setActiveToast(null)}
+        className="text-[#9e9ea7] hover:text-[#0d0c22] p-1 cursor-pointer"
+        aria-label="Dismiss notification"
+      >
+        <X className="w-4 h-4" />
+      </button>
+    </div>
   );
 }

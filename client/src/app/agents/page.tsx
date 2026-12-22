@@ -1,24 +1,28 @@
 "use client";
 
-import React, { useEffect, useState, useMemo } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import {
-  Bot,
-  Search,
-  SlidersHorizontal,
-  Sparkles,
-} from "lucide-react";
-import BackgroundBeams from "@/components/BackgroundBeams";
+import React, { Suspense, useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { Search, SlidersHorizontal, Zap, X } from "lucide-react";
 import AgentCard from "@/components/AgentCard";
 import { fetchAgents, Agent } from "@/lib/api";
-import { HoverBorderGradient } from "@/components/ui";
-import { cn } from "@/lib/utils";
 
-export default function AgentsPage() {
+function AgentsDirectoryContent() {
+  const searchParams = useSearchParams();
+  const initialQuery = searchParams.get("q") || "";
+
   const [agents, setAgents] = useState<Agent[]>([]);
   const [loading, setLoading] = useState(true);
-  const [search, setSearch] = useState("");
+  const [search, setSearch] = useState(initialQuery);
+  const [prevInitialQuery, setPrevInitialQuery] = useState(initialQuery);
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
+  const [sortBy, setSortBy] = useState<"popular" | "lowest" | "highest">("popular");
+  const [quickRunOnly, setQuickRunOnly] = useState(false);
+  const [showFilters, setShowFilters] = useState(true);
+
+  if (initialQuery !== prevInitialQuery) {
+    setPrevInitialQuery(initialQuery);
+    setSearch(initialQuery);
+  }
 
   useEffect(() => {
     fetchAgents()
@@ -27,7 +31,6 @@ export default function AgentsPage() {
       .finally(() => setLoading(false));
   }, []);
 
-  // Extract categories
   const categories = useMemo(() => {
     const set = new Set<string>(["All"]);
     agents.forEach((a) => {
@@ -36,176 +39,202 @@ export default function AgentsPage() {
     return Array.from(set);
   }, [agents]);
 
-  // Filter agents
   const filteredAgents = useMemo(() => {
-    return agents.filter((agent) => {
+    const q = search.trim().toLowerCase();
+    const list = agents.filter((agent) => {
       const matchesSearch =
-        agent.name.toLowerCase().includes(search.toLowerCase()) ||
-        agent.description.toLowerCase().includes(search.toLowerCase()) ||
-        (agent.tags && agent.tags.some((t) => t.toLowerCase().includes(search.toLowerCase())));
+        !q ||
+        agent.name.toLowerCase().includes(q) ||
+        agent.description.toLowerCase().includes(q) ||
+        (agent.category && agent.category.toLowerCase().includes(q)) ||
+        (agent.tags && agent.tags.some((t) => t.toLowerCase().includes(q)));
 
-      const matchesCat =
-        selectedCategory === "All" || agent.category === selectedCategory;
-
-      return matchesSearch && matchesCat;
+      const matchesCat = selectedCategory === "All" || agent.category === selectedCategory;
+      const matchesQuick = !quickRunOnly || agent.creditCost <= 5;
+      return matchesSearch && matchesCat && matchesQuick;
     });
-  }, [agents, search, selectedCategory]);
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.08,
-      },
-    },
-  };
-
-  const cardVariants = {
-    hidden: { opacity: 0, y: 15 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.3 } },
-  };
+    if (sortBy === "lowest") {
+      return [...list].sort((a, b) => a.creditCost - b.creditCost);
+    }
+    if (sortBy === "highest") {
+      return [...list].sort((a, b) => b.creditCost - a.creditCost);
+    }
+    return list;
+  }, [agents, search, selectedCategory, sortBy, quickRunOnly]);
 
   return (
-    <div className="relative min-h-[calc(100vh-4.5rem)] p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full space-y-10">
-      <BackgroundBeams />
+    <div className="bg-[#ffffff] text-[#0d0c22] flex-1">
+      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-[40px] py-10 space-y-7">
+        {/* Page Heading (24px 700 Dribbble Services heading) */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div className="space-y-1.5">
+            <h1 className="text-[24px] font-bold leading-[29px] text-[#0d0c22]">
+              Explore AI Agents
+            </h1>
+            <p className="text-[14px] text-[#6e6d7a]">
+              Browse production-ready agents with dynamic input schemas and deterministic credit pricing.
+            </p>
+          </div>
 
-      {/* Header */}
-      <div className="relative z-10 text-center max-w-2xl mx-auto space-y-3 pt-6">
-        <div className="flex justify-center">
-          <HoverBorderGradient
-            as="div"
-            className="text-xs font-bold uppercase tracking-wider text-[#D43F00] py-1 px-3.5 flex items-center gap-1.5"
-          >
-            <span className="text-[#FF4F00] font-black">_</span>
-            <span>Curated Agent Directory</span>
-          </HoverBorderGradient>
-        </div>
-        <motion.h1
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="font-heading text-3xl sm:text-5xl font-extrabold text-[#201515] tracking-tight"
-        >
-          Explore AI Agents
-        </motion.h1>
-        <p className="text-sm text-[#5C524C]">
-          Select specialized agents for code refactoring, query optimization, copywriting, and schema validation. Pay per run.
-        </p>
-      </div>
-
-      {/* Search and Filters Bar */}
-      <div className="relative z-10 space-y-4 max-w-4xl mx-auto w-full">
-        <div className="flex flex-col sm:flex-row items-center gap-3">
-          {/* Search bar */}
-          <div className="relative w-full sm:flex-1">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#887E78]" />
+          {/* Inline Search Well */}
+          <div className="relative w-full md:w-[340px]">
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search agents by name, task, or keyword..."
-              className="w-full pl-11 pr-16 py-3.5 bg-white border border-[#D5CBC0] rounded-full text-sm text-[#201515] placeholder-[#9C9087] outline-none focus:border-[#FF4F00] focus:ring-2 focus:ring-[#FF4F00]/20 transition-all shadow-xs"
+              placeholder="Search agents, capabilities, tags..."
+              className="w-full h-[44px] bg-[#f3f3f6] rounded-full pl-5 pr-12 text-[14px] text-[#060318] placeholder-[#6e6d7a] outline-none focus:bg-[#ffffff] focus:ring-2 focus:ring-[#ea4c89]/20 transition-all"
             />
-            {search && (
+            {search ? (
               <button
                 type="button"
                 onClick={() => setSearch("")}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold text-[#887E78] hover:text-[#201515] cursor-pointer"
+                aria-label="Clear search"
+                className="absolute right-2.5 top-2 w-7 h-7 rounded-full bg-[#ffffff] text-[#6e6d7a] hover:text-[#0d0c22] inline-flex items-center justify-center cursor-pointer"
               >
-                Clear
+                <X className="w-3.5 h-3.5" />
               </button>
+            ) : (
+              <span className="w-7 h-7 rounded-full bg-[#ea4c89] text-white inline-flex items-center justify-center absolute right-2 top-2">
+                <Search className="w-3.5 h-3.5" />
+              </span>
             )}
           </div>
         </div>
 
-        {/* Category Pills with animated spring layoutId */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none justify-center">
-          <SlidersHorizontal className="w-4 h-4 text-[#887E78] shrink-0 mr-1" />
-          {categories.map((cat) => {
-            const isSelected = selectedCategory === cat;
-            return (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setSelectedCategory(cat)}
-                className={cn(
-                  "relative px-4 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-colors duration-200 cursor-pointer z-10",
-                  isSelected
-                    ? "text-[#FFFDF9]"
-                    : "text-[#5C524C] hover:text-[#201515]"
-                )}
-              >
-                {isSelected && (
-                  <motion.div
-                    layoutId="categoryPill"
-                    className="absolute inset-0 bg-[#201515] rounded-full z-[-1] shadow-xs"
-                    transition={{ type: "spring", stiffness: 350, damping: 30 }}
-                  />
-                )}
-                {!isSelected && (
-                  <div className="absolute inset-0 bg-white border border-[#EAE3D9] rounded-full z-[-2]" />
-                )}
-                {cat}
-              </button>
-            );
-          })}
-        </div>
-      </div>
+        {/* Dribbble Services Filter Bar */}
+        <div className="flex flex-wrap items-center justify-between gap-4 pb-2">
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={() => setShowFilters((v) => !v)}
+              aria-label="Toggle filter chips"
+              title="Toggle filter chips"
+              className="btn-filter-icon"
+            >
+              <SlidersHorizontal className="w-3.5 h-3.5" />
+            </button>
 
-      {/* Agents Grid */}
-      <div className="relative z-10">
+            <select
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value as "popular" | "lowest" | "highest")}
+              aria-label="Sort agents"
+              className="select-dropdown"
+            >
+              <option value="popular">Popular</option>
+              <option value="lowest">Lowest Credits</option>
+              <option value="highest">Highest Credits</option>
+            </select>
+
+            {showFilters && (
+              <div className="flex flex-wrap items-center gap-2">
+                {categories.map((cat) => (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setSelectedCategory(cat)}
+                    className={
+                      selectedCategory === cat ? "chip-keyword-active" : "chip-keyword-outline"
+                    }
+                  >
+                    {cat}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* Dribbble Quick Hire / Quick Run Toggle Switch (32x18px) */}
+          <div className="flex items-center gap-3">
+            <span className="text-[12px] text-[#6e6d7a]">
+              {filteredAgents.length} {filteredAgents.length === 1 ? "agent" : "agents"}
+            </span>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={quickRunOnly}
+              onClick={() => setQuickRunOnly((v) => !v)}
+              className="inline-flex items-center gap-2 text-[12px] font-medium text-[#060318] cursor-pointer"
+            >
+              <span
+                className={`w-[32px] h-[18px] rounded-full p-[2px] transition-colors inline-flex items-center ${
+                  quickRunOnly ? "bg-[#ea4c89] justify-end" : "bg-[#9e9ea7] justify-start"
+                }`}
+              >
+                <span className="w-[14px] h-[14px] rounded-full bg-[#ffffff] block" />
+              </span>
+              <Zap className={`w-3.5 h-3.5 ${quickRunOnly ? "text-[#ea4c89]" : "text-[#6e6d7a]"}`} />
+              <span>Quick Run (≤ 5 cr)</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Dense 4-Across Gallery Shot Grid */}
         {loading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[1, 2, 3, 4, 5, 6].map((i) => (
-              <div
-                key={i}
-                className="h-64 rounded-2xl border border-[#EAE3D9] bg-white animate-pulse"
-              />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+            {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
+              <div key={n} className="space-y-3">
+                <div className="aspect-[4/3] w-full rounded-[12px] bg-[#ecebf0] animate-pulse" />
+                <div className="flex items-center justify-between">
+                  <div className="h-4 w-36 rounded bg-[#f3f3f6] animate-pulse" />
+                  <div className="h-4 w-12 rounded bg-[#f3f3f6] animate-pulse" />
+                </div>
+              </div>
             ))}
           </div>
         ) : filteredAgents.length === 0 ? (
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className="p-16 text-center space-y-4 rounded-3xl border border-[#EAE3D9] bg-white shadow-xs max-w-lg mx-auto"
-          >
-            <Bot className="w-10 h-10 text-[#887E78] mx-auto" />
-            <h3 className="font-heading text-lg font-bold text-[#201515]">No matching agents found</h3>
-            <p className="text-xs text-[#5C524C] max-w-sm mx-auto">
-              Try adjusting your search query or choosing another category.
+          <div className="story-card border border-[#e7e7e9] p-12 text-center space-y-4 max-w-lg mx-auto my-8">
+            <h3 className="text-[20px] font-bold text-[#0d0c22]">No matching agents found</h3>
+            <p className="text-[14px] text-[#6e6d7a]">
+              No agents matched your current search or category filters.
             </p>
             <button
               type="button"
               onClick={() => {
                 setSearch("");
                 setSelectedCategory("All");
+                setQuickRunOnly(false);
               }}
-              className="btn-zap-secondary text-xs px-4 py-2"
+              className="btn-continue"
             >
-              Reset Filters
+              Reset filters
             </button>
-          </motion.div>
+          </div>
         ) : (
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            animate="show"
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
-          >
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
             {filteredAgents.map((agent) => (
-              <motion.div key={agent.id} variants={cardVariants}>
-                <AgentCard
-                  id={agent.id}
-                  name={agent.name}
-                  description={agent.description}
-                  creditCost={agent.creditCost}
-                  category={agent.category}
-                />
-              </motion.div>
+              <AgentCard
+                key={agent.id}
+                id={agent.id}
+                name={agent.name}
+                description={agent.description}
+                creditCost={agent.creditCost}
+                category={agent.category}
+              />
             ))}
-          </motion.div>
+          </div>
         )}
       </div>
     </div>
+  );
+}
+
+export default function AgentsPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="bg-[#ffffff] flex-1 max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-[40px] py-10">
+          <div className="h-7 w-48 rounded bg-[#f3f3f6] animate-pulse mb-8" />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            {[1, 2, 3, 4].map((n) => (
+              <div key={n} className="aspect-[4/3] rounded-[12px] bg-[#ecebf0] animate-pulse" />
+            ))}
+          </div>
+        </div>
+      }
+    >
+      <AgentsDirectoryContent />
+    </Suspense>
   );
 }

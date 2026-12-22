@@ -5,21 +5,17 @@ import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import {
   ArrowLeft,
-  RefreshCw,
   Bot,
   Copy,
   Check,
   AlertCircle,
-  Zap,
   RotateCcw,
   XCircle,
   Loader2,
 } from "lucide-react";
 import StatusBadge from "@/components/StatusBadge";
-import JsonViewer from "@/components/JsonViewer";
 import FormattedOutput from "@/components/FormattedOutput";
 import FormattedInput from "@/components/FormattedInput";
-import BackgroundBeams from "@/components/BackgroundBeams";
 import { fetchJob, submitJob, cancelJob, Job } from "@/lib/api";
 import { formatDate } from "@/lib/utils";
 import { useJobStatus } from "@/hooks/useJobStatus";
@@ -38,14 +34,12 @@ export default function JobDetailPage() {
   const liveUpdate = useJobStatus(jobId);
 
   const handleCancel = async () => {
-    if (!confirm("Are you sure you want to cancel this execution? Your credits will be refunded.")) return;
+    if (!confirm("Cancel this execution? Credits will be refunded.")) return;
     setCancelling(true);
     try {
       await cancelJob(jobId);
       setJob((prev) =>
-        prev
-          ? { ...prev, status: "failed", errorMessage: "Cancelled by user" }
-          : null
+        prev ? { ...prev, status: "failed", errorMessage: "Cancelled by user" } : null
       );
     } catch (err) {
       alert(err instanceof Error ? err.message : "Failed to cancel job.");
@@ -55,29 +49,16 @@ export default function JobDetailPage() {
   };
 
   const handleRetry = async () => {
-    if (!job) return;
+    if (!displayedJob) return;
     setRetrying(true);
     try {
-      const newJob = await submitJob(job.agentId, job.inputPayload || {});
+      const newJob = await submitJob(displayedJob.agentId, displayedJob.inputPayload || {});
       router.push(`/jobs/${newJob.id}`);
     } catch (err) {
       alert(err instanceof Error ? err.message : "Failed to retry job.");
       setRetrying(false);
     }
   };
-
-  useEffect(() => {
-    if (!liveUpdate.status || liveUpdate.status === "pending") return;
-    setJob((prev) => {
-      if (!prev) return prev;
-      return {
-        ...prev,
-        status: liveUpdate.status,
-        outputResult: liveUpdate.outputResult ?? prev.outputResult,
-        errorMessage: liveUpdate.errorMessage ?? prev.errorMessage,
-      };
-    });
-  }, [liveUpdate]);
 
   useEffect(() => {
     if (!jobId) return;
@@ -102,7 +83,19 @@ export default function JobDetailPage() {
     };
   }, [jobId]);
 
-  // Polling until terminal status - removed 
+  const displayedJob: Job | null = job
+    ? job.status !== "completed" &&
+      job.status !== "failed" &&
+      liveUpdate.status &&
+      liveUpdate.status !== "pending"
+      ? {
+          ...job,
+          status: liveUpdate.status,
+          outputResult: liveUpdate.outputResult ?? job.outputResult,
+          errorMessage: liveUpdate.errorMessage ?? job.errorMessage,
+        }
+      : job
+    : null;
 
   const copyJobId = async () => {
     if (!jobId) return;
@@ -113,126 +106,122 @@ export default function JobDetailPage() {
 
   if (loading) {
     return (
-      <div className="relative min-h-[calc(100vh-4.5rem)] flex items-center justify-center p-8 bg-[#FFFDF9]">
-        <BackgroundBeams />
-        <div className="text-center space-y-3 z-10">
-          <div className="w-10 h-10 border-4 border-[#EAE3D9] border-t-[#FF4F00] rounded-full animate-spin mx-auto" />
-          <p className="text-sm font-semibold text-[#5C524C]">Loading Job Telemetry…</p>
+      <div className="min-h-[calc(100vh-84px)] flex items-center justify-center p-8 bg-[#ffffff]">
+        <div className="text-center space-y-3">
+          <div className="w-8 h-8 border-2 border-[#e7e7e9] border-t-[#ea4c89] rounded-full animate-spin mx-auto" />
+          <p className="text-[13px] text-[#6e6d7a]">Loading run telemetry…</p>
         </div>
       </div>
     );
   }
 
-  if (error || !job) {
+  if (error || !displayedJob) {
     return (
-      <div className="relative min-h-[calc(100vh-4.5rem)] flex items-center justify-center p-8 bg-[#FFFDF9]">
-        <BackgroundBeams />
-        <div className="text-center space-y-4 max-w-md z-10 bg-white border border-[#EAE3D9] p-8 rounded-3xl shadow-sm">
-          <AlertCircle className="w-10 h-10 text-[#E11D48] mx-auto" />
-          <h2 className="font-heading text-xl font-bold text-[#201515]">Job Not Found</h2>
-          <p className="text-xs text-[#5C524C]">{error || "Requested job ID was not found."}</p>
-          <Link
-            href="/jobs"
-            className="btn-zap-secondary inline-flex text-xs px-4 py-2"
-          >
+      <div className="min-h-[calc(100vh-84px)] flex items-center justify-center p-8 bg-[#ffffff]">
+        <div className="text-center space-y-4 max-w-md story-card border border-[#e7e7e9] p-8">
+          <div className="w-12 h-12 rounded-full bg-[#fdedf3] text-[#ea4c89] mx-auto flex items-center justify-center">
+            <AlertCircle className="w-5 h-5" />
+          </div>
+          <h2 className="text-[20px] font-bold text-[#0d0c22]">Job not found</h2>
+          <p className="text-[13px] text-[#6e6d7a]">{error || "Requested job ID was not found."}</p>
+          <Link href="/jobs" className="btn-secondary inline-flex">
             <ArrowLeft className="w-4 h-4" />
-            <span>Return to Job History</span>
+            <span>Return to job history</span>
           </Link>
         </div>
       </div>
     );
   }
 
-  const isTerminal = job.status === "completed" || job.status === "failed";
+  const isTerminal = displayedJob.status === "completed" || displayedJob.status === "failed";
 
   return (
-    <div className="relative min-h-[calc(100vh-4.5rem)] p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full space-y-8 bg-[#FFFDF9]">
-      <BackgroundBeams />
+    <div className="bg-[#ffffff] text-[#0d0c22] flex-1">
+      <div className="max-w-[1380px] mx-auto px-6 sm:px-10 lg:px-[72px] py-10 space-y-8">
+        <div className="flex items-center justify-between gap-4">
+          <Link href="/jobs" className="btn-outline-sm">
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>Back to jobs</span>
+          </Link>
 
-      {/* Back button & Polling Indicator */}
-      <div className="relative z-10 flex items-center justify-between">
-        <Link
-          href="/jobs"
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-[#5C524C] hover:text-[#201515] transition-colors bg-white border border-[#EAE3D9] px-3.5 py-1.5 rounded-full shadow-xs"
-        >
-          <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Back to Jobs</span>
-        </Link>
+          {!isTerminal && (
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#fcf3fb] border border-[#f9ccdd] text-[11px] font-bold uppercase tracking-wider text-[#ea4c89]">
+              <span className="w-2 h-2 rounded-full bg-[#ea4c89] animate-pulse" />
+              Live Stream Active
+            </span>
+          )}
+        </div>
 
-        {!isTerminal && (
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE]">
-            <Zap className="w-3 h-3 text-[#2563EB] animate-pulse" />
-            <span>Live WebSocket connected</span>
-          </div>
-        )}
-      </div>
-
-      {/* Metadata Card */}
-      <div className="relative z-10">
-        <div className="bg-white border border-[#EAE3D9] rounded-3xl p-6 sm:p-8 space-y-6 shadow-sm">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#EAE3D9]">
-            <div className="space-y-1">
-              <div className="flex items-center gap-2 text-xs text-[#887E78]">
-                <span className="font-mono">JOB ID: {job.id}</span>
+        {/* Metadata Story Card */}
+        <div className="story-card border border-[#e7e7e9] p-6 sm:p-8 space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#e7e7e9]">
+            <div className="space-y-2">
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#6e6d7a]">
+                  Run ID
+                </span>
+                <code className="px-2.5 py-0.5 rounded bg-[#f3f3f6] font-mono text-[12px] text-[#3a3546]">
+                  {displayedJob.id}
+                </code>
                 <button
                   type="button"
                   onClick={copyJobId}
-                  className="p-1 hover:text-[#201515] rounded transition-colors cursor-pointer"
+                  className="w-7 h-7 rounded-full border border-[#e7e7e9] inline-flex items-center justify-center text-[#6e6d7a] hover:text-[#0d0c22] cursor-pointer"
                   title="Copy Job ID"
                 >
-                  {copiedId ? <Check className="w-3.5 h-3.5 text-[#059669]" /> : <Copy className="w-3.5 h-3.5" />}
+                  {copiedId ? (
+                    <Check className="w-3.5 h-3.5 text-[#ea4c89]" />
+                  ) : (
+                    <Copy className="w-3.5 h-3.5" />
+                  )}
                 </button>
               </div>
-              <h1 className="font-heading text-2xl font-bold text-[#201515] tracking-tight">
-                {job.agentName || job.agentId}
+              <h1 className="text-[24px] font-bold text-[#0d0c22]">
+                {displayedJob.agentName || displayedJob.agentId}
               </h1>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3">
-              <StatusBadge status={job.status} className="px-3.5 py-1.5 text-sm" />
+            <div className="flex flex-wrap items-center gap-2.5">
+              <StatusBadge status={displayedJob.status} />
 
-              {/* In-Flight Cancel Button */}
               {!isTerminal && (
                 <button
                   type="button"
                   onClick={handleCancel}
                   disabled={cancelling}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-full border border-[#FECDD3] text-[#BE123C] bg-[#FFF1F2] hover:bg-[#FFE4E6] transition-colors cursor-pointer disabled:opacity-50"
+                  className="btn-outline-sm"
                   title="Cancel execution and refund credits"
                 >
                   {cancelling ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
                   ) : (
-                    <XCircle className="w-3.5 h-3.5 text-[#E11D48]" />
+                    <XCircle className="w-3.5 h-3.5 text-[#ea4c89]" />
                   )}
-                  <span>Cancel Execution</span>
+                  <span>Cancel run</span>
                 </button>
               )}
 
-              {/* 1-Click Retry for Failed Jobs */}
-              {job.status === "failed" && (
+              {displayedJob.status === "failed" && (
                 <button
                   type="button"
                   onClick={handleRetry}
                   disabled={retrying}
-                  className="btn-zap-primary text-xs py-2 px-4 cursor-pointer disabled:opacity-50 inline-flex items-center gap-1.5"
+                  className="btn-continue"
                 >
                   {retrying ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
                   ) : (
                     <RotateCcw className="w-3.5 h-3.5" />
                   )}
-                  <span>Retry Job</span>
+                  <span>Retry</span>
                 </button>
               )}
 
-              {/* Re-run with Same Inputs (Prefilled Form) */}
               <Link
-                href={`/agents/${job.agentId}?prefill=${encodeURIComponent(
-                  JSON.stringify(job.inputPayload || {})
-                )}&fromJob=${job.id}`}
-                className="btn-zap-secondary text-xs py-2 px-4 inline-flex items-center gap-1.5"
-                title="Opens agent page with inputs pre-populated"
+                href={`/agents/${displayedJob.agentId}?prefill=${encodeURIComponent(
+                  JSON.stringify(displayedJob.inputPayload || {})
+                )}&fromJob=${displayedJob.id}`}
+                className="btn-secondary"
               >
                 <Bot className="w-3.5 h-3.5" />
                 <span>Re-run with inputs</span>
@@ -240,84 +229,94 @@ export default function JobDetailPage() {
             </div>
           </div>
 
-          {/* Metric telemetry strip */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-[13px]">
             <div className="space-y-1">
-              <span className="text-[#887E78] uppercase tracking-wider text-[11px] font-bold block">Created At</span>
-              <p className="font-medium text-[#201515]">{formatDate(job.createdAt)}</p>
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#98959f] block">
+                Created
+              </span>
+              <p className="font-medium text-[#0d0c22]">{formatDate(displayedJob.createdAt)}</p>
             </div>
             <div className="space-y-1">
-              <span className="text-[#887E78] uppercase tracking-wider text-[11px] font-bold block">Completed At</span>
-              <p className="font-medium text-[#201515]">{formatDate(job.completedAt)}</p>
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#98959f] block">
+                Completed
+              </span>
+              <p className="font-medium text-[#0d0c22]">{formatDate(displayedJob.completedAt)}</p>
             </div>
             <div className="space-y-1">
-              <span className="text-[#887E78] uppercase tracking-wider text-[11px] font-bold block">Duration</span>
-              <p className="font-mono font-bold text-[#FF4F00]">
-                {job.durationMs ? `${job.durationMs}ms` : job.status === "processing" ? "Running…" : "—"}
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#98959f] block">
+                Duration
+              </span>
+              <p className="font-mono text-[#0d0c22]">
+                {displayedJob.durationMs
+                  ? `${displayedJob.durationMs}ms`
+                  : displayedJob.status === "processing"
+                  ? "Running…"
+                  : "—"}
               </p>
             </div>
             <div className="space-y-1">
-              <span className="text-[#887E78] uppercase tracking-wider text-[11px] font-bold block">Engine</span>
-              <p className="font-bold text-[#059669]">BullMQ & Gemini</p>
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#98959f] block">
+                Runtime
+              </span>
+              <p className="font-medium text-[#0d0c22]">BullMQ &amp; Gemini</p>
             </div>
           </div>
         </div>
-      </div>
 
-      {/* Input / Output Panels */}
-      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-8">
-        {/* Input Payload */}
-        <div className="bg-white border border-[#EAE3D9] rounded-3xl p-6 sm:p-8 space-y-4 shadow-sm">
-          <div className="flex items-center justify-between pb-3 border-b border-[#EAE3D9]">
-            <h3 className="font-heading font-bold text-[#201515] text-base">Input Payload</h3>
-            <span className="text-xs font-mono text-[#887E78]">Agent Parameters</span>
-          </div>
-          <FormattedInput inputPayload={job.inputPayload || {}} />
-        </div>
-
-        {/* Output Result */}
-        <div className="bg-white border border-[#EAE3D9] rounded-3xl p-6 sm:p-8 space-y-4 shadow-sm">
-          <div className="flex items-center justify-between pb-3 border-b border-[#EAE3D9]">
-            <h3 className="font-heading font-bold text-[#201515] text-base">Output Result</h3>
-            <span className="text-xs font-mono text-[#887E78]">Agent Output</span>
+        {/* Input / Output Split */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div className="story-card border border-[#e7e7e9] p-6 sm:p-8 space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-[#e7e7e9]">
+              <h2 className="text-[16px] font-bold text-[#0d0c22]">Input payload</h2>
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#98959f]">
+                Parameters
+              </span>
+            </div>
+            <FormattedInput inputPayload={displayedJob.inputPayload || {}} />
           </div>
 
-          {job.status === "failed" ? (
-            <div className="bg-[#FFF1F2] border border-[#FECDD3] rounded-2xl p-5 text-xs text-[#BE123C] space-y-3">
-              <p className="font-bold flex items-center gap-2">
-                <AlertCircle className="w-4 h-4 text-[#E11D48]" />
-                Error reported during execution:
-              </p>
-              <p className="leading-relaxed font-mono bg-white/70 p-3 rounded-xl border border-[#FECDD3]">
-                {job.errorMessage || "Unknown error occurred during agent execution."}
-              </p>
-              <button
-                type="button"
-                onClick={handleRetry}
-                disabled={retrying}
-                className="btn-zap-primary text-xs py-2 px-4 cursor-pointer disabled:opacity-50 inline-flex items-center gap-1.5"
-              >
-                {retrying ? (
-                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                ) : (
-                  <RotateCcw className="w-3.5 h-3.5" />
-                )}
-                <span>Retry Execution Now</span>
-              </button>
+          <div className="story-card border border-[#e7e7e9] p-6 sm:p-8 space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-[#e7e7e9]">
+              <h2 className="text-[16px] font-bold text-[#0d0c22]">Output result</h2>
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#98959f]">
+                Response
+              </span>
             </div>
-          ) : job.status === "completed" ? (
-            <FormattedOutput outputResult={job.outputResult} agentName={job.agentName} />
-          ) : (
-            <div className="flex flex-col items-center justify-center p-12 text-center space-y-3 bg-[#FAF5EE] border border-[#EAE3D9] rounded-2xl">
-              <div className="w-8 h-8 border-3 border-[#EAE3D9] border-t-[#FF4F00] rounded-full animate-spin" />
-              <p className="text-xs font-semibold text-[#5C524C]">
-                Agent is running in the background worker queue…
-              </p>
-              <p className="text-[11px] text-[#887E78]">
-                Real-time updates will stream when the agent completes.
-              </p>
-            </div>
-          )}
+
+            {displayedJob.status === "failed" ? (
+              <div className="bg-[#fdedf3] border border-[#f9ccdd] rounded-[12px] p-5 text-[13px] text-[#0d0c22] space-y-3">
+                <p className="font-bold flex items-center gap-2 text-[#ea4c89]">
+                  <AlertCircle className="w-4 h-4" />
+                  <span>Error reported during execution</span>
+                </p>
+                <p className="font-mono text-[#0d0c22] bg-[#ffffff] p-3 rounded-[8px] border border-[#f9ccdd]">
+                  {displayedJob.errorMessage || "Unknown error occurred during agent execution."}
+                </p>
+                <button
+                  type="button"
+                  onClick={handleRetry}
+                  disabled={retrying}
+                  className="btn-continue"
+                >
+                  {retrying ? (
+                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                  ) : (
+                    <RotateCcw className="w-3.5 h-3.5" />
+                  )}
+                  <span>Retry execution</span>
+                </button>
+              </div>
+            ) : displayedJob.status === "completed" ? (
+              <FormattedOutput outputResult={displayedJob.outputResult} agentName={displayedJob.agentName} />
+            ) : (
+              <div className="flex flex-col items-center justify-center p-12 text-center space-y-3 bg-[#f3f3f6] rounded-[12px]">
+                <div className="w-7 h-7 border-2 border-[#e7e7e9] border-t-[#ea4c89] rounded-full animate-spin" />
+                <p className="text-[13px] font-medium text-[#524b63]">
+                  Agent is running in the worker queue…
+                </p>
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </div>

@@ -7,7 +7,6 @@ import {
   Download,
   Sparkles,
   FileCode,
-  FileText,
   AlignLeft,
 } from "lucide-react";
 import MarkdownRenderer from "./MarkdownRenderer";
@@ -22,14 +21,11 @@ export default function FormattedOutput({ outputResult, agentName }: FormattedOu
   const [viewMode, setViewMode] = useState<"formatted" | "raw">("formatted");
   const [copied, setCopied] = useState(false);
 
-  // Extract raw text or string representation
   let textOutput = "";
-  let isObject = false;
 
   if (typeof outputResult === "string") {
     textOutput = outputResult;
   } else if (outputResult && typeof outputResult === "object") {
-    isObject = true;
     const obj = outputResult as Record<string, unknown>;
     if (typeof obj.text === "string") {
       textOutput = obj.text;
@@ -40,7 +36,6 @@ export default function FormattedOutput({ outputResult, agentName }: FormattedOu
     } else if (typeof obj.output === "string") {
       textOutput = obj.output;
     } else {
-      // Stringify object
       textOutput = JSON.stringify(obj, null, 2);
     }
   }
@@ -78,44 +73,33 @@ export default function FormattedOutput({ outputResult, agentName }: FormattedOu
   };
 
   return (
-    <div className="space-y-3">
-      {/* Action Header & Tabs */}
-      <div className="flex flex-wrap items-center justify-between gap-2 pb-2">
-        {/* Toggle between Formatted and Raw JSON */}
-        <div className="inline-flex p-1 rounded-xl bg-[#FAF5EE] border border-[#EAE3D9]">
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="inline-flex items-center p-[3px] rounded-full bg-[#faf9fb] border border-[#e7e7e9]">
           <button
             type="button"
             onClick={() => setViewMode("formatted")}
-            className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-              viewMode === "formatted"
-                ? "bg-white text-[#201515] shadow-xs"
-                : "text-[#5C524C] hover:text-[#201515]"
-            }`}
+            className={viewMode === "formatted" ? "search-tab-active h-[34px] bg-[#ffffff] border border-[#d8d6d5]" : "search-tab-inactive h-[34px]"}
           >
-            <Sparkles className="w-3.5 h-3.5 text-[#FF4F00]" />
-            <span>Polished Output</span>
+            <Sparkles className="w-3.5 h-3.5 text-[#ea4c89]" />
+            <span>Formatted</span>
           </button>
           <button
             type="button"
             onClick={() => setViewMode("raw")}
-            className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-              viewMode === "raw"
-                ? "bg-white text-[#201515] shadow-xs"
-                : "text-[#5C524C] hover:text-[#201515]"
-            }`}
+            className={viewMode === "raw" ? "search-tab-active h-[34px] bg-[#ffffff] border border-[#d8d6d5]" : "search-tab-inactive h-[34px]"}
           >
-            <FileCode className="w-3.5 h-3.5 text-[#887E78]" />
+            <FileCode className="w-3.5 h-3.5" />
             <span>Raw JSON</span>
           </button>
         </div>
 
-        {/* Stats & Actions */}
         <div className="flex items-center gap-2">
           {viewMode === "formatted" && textOutput && (
-            <div className="hidden sm:flex items-center gap-1 text-[11px] text-[#887E78] px-2 py-1 rounded-md bg-[#FAF5EE]">
+            <div className="hidden sm:flex items-center gap-1.5 text-[12px] text-[#98959f] px-2">
               <AlignLeft className="w-3 h-3" />
               <span>{wordCount} words</span>
-              <span>•</span>
+              <span>·</span>
               <span>{charCount} chars</span>
             </div>
           )}
@@ -123,13 +107,13 @@ export default function FormattedOutput({ outputResult, agentName }: FormattedOu
           <button
             type="button"
             onClick={handleCopy}
-            className="flex items-center gap-1 px-3 py-1.5 rounded-lg border border-[#EAE3D9] bg-white hover:bg-[#FAF5EE] text-[#5C524C] hover:text-[#201515] text-xs font-semibold transition-all cursor-pointer shadow-xs"
+            className="btn-outline-sm"
             title="Copy output"
           >
             {copied ? (
               <>
-                <Check className="w-3.5 h-3.5 text-[#059669]" />
-                <span className="text-[#059669]">Copied</span>
+                <Check className="w-3.5 h-3.5 text-[#ea4c89]" />
+                <span>Copied</span>
               </>
             ) : (
               <>
@@ -142,30 +126,30 @@ export default function FormattedOutput({ outputResult, agentName }: FormattedOu
           <button
             type="button"
             onClick={handleDownload}
-            className="p-1.5 rounded-lg border border-[#EAE3D9] bg-white hover:bg-[#FAF5EE] text-[#5C524C] hover:text-[#201515] transition-all cursor-pointer shadow-xs"
+            className="btn-filter-icon w-[32px] h-[32px]"
             title="Download file"
+            aria-label="Download output"
           >
             <Download className="w-3.5 h-3.5" />
           </button>
         </div>
       </div>
 
-      {/* Content Rendering */}
       {viewMode === "formatted" ? (
         <div
           data-lenis-prevent
-          className="p-5 sm:p-6 rounded-2xl bg-[#FFFDF9] border border-[#EAE3D9] shadow-xs max-h-[460px] sm:max-h-[520px] overflow-y-auto custom-scrollbar overscroll-contain"
+          className="p-6 rounded-[12px] bg-[#faf9fb] border border-[#e7e7e9] max-h-[460px] sm:max-h-[520px] overflow-y-auto custom-scrollbar overscroll-contain"
         >
           {textOutput ? (
             <MarkdownRenderer content={textOutput} />
           ) : (
-            <div className="text-xs text-[#887E78] italic">No output text available.</div>
+            <div className="text-[13px] text-[#98959f] italic">No output text available.</div>
           )}
         </div>
       ) : (
         <div
           data-lenis-prevent
-          className="max-h-[460px] sm:max-h-[520px] overflow-y-auto custom-scrollbar overscroll-contain rounded-2xl"
+          className="max-h-[460px] sm:max-h-[520px] overflow-y-auto custom-scrollbar overscroll-contain rounded-[12px]"
         >
           <JsonViewer data={outputResult || {}} title="Complete Execution Output" />
         </div>

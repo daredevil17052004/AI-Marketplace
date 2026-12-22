@@ -183,10 +183,10 @@ export default function GoogleAuthButton({ mode = "signin", onError }: GoogleAut
           type="button"
           onClick={handleManualClick}
           disabled={loading}
-          className="w-full py-3 px-4 rounded-full bg-white hover:bg-[#FAF5EE] text-[#201515] text-sm font-bold transition-all cursor-pointer border border-[#D5CBC0] flex items-center justify-center gap-3 shadow-xs hover:border-[#BFB3A6] disabled:opacity-60"
+          className="btn-secondary w-full h-[48px] text-[14px]"
         >
           {loading ? (
-            <Loader2 className="w-4 h-4 animate-spin text-[#FF4F00]" />
+            <Loader2 className="w-4 h-4 animate-spin text-[#0d0c22]" />
           ) : (
             <svg className="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true">
               <path
