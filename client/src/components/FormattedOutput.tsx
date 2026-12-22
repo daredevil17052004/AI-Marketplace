@@ -75,19 +75,27 @@ export default function FormattedOutput({ outputResult, agentName }: FormattedOu
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="inline-flex items-center p-[3px] rounded-full bg-[#faf9fb] border border-[#e7e7e9]">
+        <div className="inline-flex items-center p-1 rounded-[12px] bg-[#f8f4f0] border border-[#c5c0b1]">
           <button
             type="button"
             onClick={() => setViewMode("formatted")}
-            className={viewMode === "formatted" ? "search-tab-active h-[34px] bg-[#ffffff] border border-[#d8d6d5]" : "search-tab-inactive h-[34px]"}
+            className={
+              viewMode === "formatted"
+                ? "search-tab-active h-[34px] rounded-[8px] bg-[#201515] text-[#fffefb]"
+                : "search-tab-inactive h-[34px] rounded-[8px]"
+            }
           >
-            <Sparkles className="w-3.5 h-3.5 text-[#ea4c89]" />
+            <Sparkles className="w-3.5 h-3.5 text-[#ff4f00]" />
             <span>Formatted</span>
           </button>
           <button
             type="button"
             onClick={() => setViewMode("raw")}
-            className={viewMode === "raw" ? "search-tab-active h-[34px] bg-[#ffffff] border border-[#d8d6d5]" : "search-tab-inactive h-[34px]"}
+            className={
+              viewMode === "raw"
+                ? "search-tab-active h-[34px] rounded-[8px] bg-[#201515] text-[#fffefb]"
+                : "search-tab-inactive h-[34px] rounded-[8px]"
+            }
           >
             <FileCode className="w-3.5 h-3.5" />
             <span>Raw JSON</span>
@@ -96,7 +104,7 @@ export default function FormattedOutput({ outputResult, agentName }: FormattedOu
 
         <div className="flex items-center gap-2">
           {viewMode === "formatted" && textOutput && (
-            <div className="hidden sm:flex items-center gap-1.5 text-[12px] text-[#98959f] px-2">
+            <div className="hidden sm:flex items-center gap-1.5 text-[12px] text-[#939084] px-2">
               <AlignLeft className="w-3 h-3" />
               <span>{wordCount} words</span>
               <span>·</span>
@@ -112,7 +120,7 @@ export default function FormattedOutput({ outputResult, agentName }: FormattedOu
           >
             {copied ? (
               <>
-                <Check className="w-3.5 h-3.5 text-[#ea4c89]" />
+                <Check className="w-3.5 h-3.5 text-[#ff4f00]" />
                 <span>Copied</span>
               </>
             ) : (
@@ -126,7 +134,7 @@ export default function FormattedOutput({ outputResult, agentName }: FormattedOu
           <button
             type="button"
             onClick={handleDownload}
-            className="btn-filter-icon w-[32px] h-[32px]"
+            className="btn-filter-icon w-[36px] h-[36px]"
             title="Download file"
             aria-label="Download output"
           >
@@ -138,12 +146,12 @@ export default function FormattedOutput({ outputResult, agentName }: FormattedOu
       {viewMode === "formatted" ? (
         <div
           data-lenis-prevent
-          className="p-6 rounded-[12px] bg-[#faf9fb] border border-[#e7e7e9] max-h-[460px] sm:max-h-[520px] overflow-y-auto custom-scrollbar overscroll-contain"
+          className="p-6 rounded-[12px] bg-[#f8f4f0] border border-[#c5c0b1] max-h-[460px] sm:max-h-[520px] overflow-y-auto custom-scrollbar overscroll-contain"
         >
           {textOutput ? (
             <MarkdownRenderer content={textOutput} />
           ) : (
-            <div className="text-[13px] text-[#98959f] italic">No output text available.</div>
+            <div className="text-[14px] text-[#939084] italic">No output text available.</div>
           )}
         </div>
       ) : (

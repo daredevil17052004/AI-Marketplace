@@ -48,23 +48,18 @@ function ToastContainer({ toasts, remove }: { toasts: Toast[]; remove: (id: numb
             animate={{ opacity: 1, x: 0, scale: 1 }}
             exit={{ opacity: 0, x: 40, scale: 0.96 }}
             transition={{ duration: 0.2 }}
-            className={cn(
-              "pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-[14px] shadow-[0px_4px_32px_rgba(0,0,0,0.08)] text-[13px] font-semibold border bg-[#ffffff]",
-              t.type === "success"
-                ? "text-[#0d0c22] border-[#a7f3d0]"
-                : "text-[#0d0c22] border-[#f9ccdd]"
-            )}
+            className="pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-[12px] shadow-lg text-[14px] font-semibold border border-[#201515] bg-[#fffefb] text-[#201515]"
           >
             {t.type === "success" ? (
-              <CheckCircle2 className="w-4 h-4 flex-shrink-0 text-[#059669]" />
+              <CheckCircle2 className="w-4 h-4 flex-shrink-0 text-[#ff4f00]" />
             ) : (
-              <XCircle className="w-4 h-4 flex-shrink-0 text-[#ea4c89]" />
+              <XCircle className="w-4 h-4 flex-shrink-0 text-[#ff4f00]" />
             )}
             <span>{t.message}</span>
             <button
               type="button"
               onClick={() => remove(t.id)}
-              className="ml-1 text-[#6e6d7a] hover:text-[#0d0c22] transition-colors cursor-pointer"
+              className="ml-1 text-[#605d52] hover:text-[#201515] transition-colors cursor-pointer"
             >
               ×
             </button>
@@ -171,7 +166,7 @@ export default function CreditsPage() {
         prefill: {
           email: user?.email ?? "",
         },
-        theme: { color: "#0d0c22" },
+        theme: { color: "#ff4f00" },
         modal: {
           ondismiss: () => {
             setPurchasingTier(null);
@@ -215,42 +210,42 @@ export default function CreditsPage() {
 
       <ToastContainer toasts={toasts} remove={removeToast} />
 
-      <div className="bg-[#ffffff] text-[#0d0c22] flex-1">
+      <div className="bg-[#fffefb] text-[#201515] flex-1">
         <div className="max-w-[1380px] mx-auto px-6 sm:px-10 lg:px-[72px] py-12 space-y-12">
           {/* Header */}
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#e7e7e9]">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#c5c0b1]">
             <div className="space-y-1.5">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#ea4c89]">
+              <span className="eyebrow-uppercase text-[#ff4f00] block">
                 Billing &amp; Token Ledger
               </span>
-              <h1 className="text-[28px] sm:text-[32px] font-bold leading-tight text-[#0d0c22]">
+              <h1 className="font-display text-[32px] sm:text-[40px] font-medium leading-tight text-[#201515]">
                 Credits &amp; Usage
               </h1>
-              <p className="text-[14px] text-[#6e6d7a]">
+              <p className="text-[16px] text-[#605d52]">
                 Every agent run deducts credits upfront. Prices in INR — secured by Razorpay.
               </p>
             </div>
 
-            <div className="inline-flex items-center gap-2 text-[12px] font-semibold text-[#3a3546] bg-[#faf9fb] border border-[#e7e7e9] px-4 py-2 rounded-full self-start sm:self-auto">
-              <ShieldCheck className="w-4 h-4 text-[#ea4c89]" />
+            <div className="inline-flex items-center gap-2 text-[13px] font-semibold text-[#201515] bg-[#f8f4f0] border border-[#c5c0b1] px-4 py-2 rounded-full self-start sm:self-auto">
+              <ShieldCheck className="w-4 h-4 text-[#ff4f00]" />
               <span>Append-Only Ledger Guarantee</span>
             </div>
           </div>
 
-          {/* Balance Hero Story Card */}
-          <div className="story-card border border-[#e7e7e9] p-8 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+          {/* Balance Hero Card */}
+          <div className="bg-[#f8f4f0] border border-[#201515] rounded-[12px] p-8 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
             <div className="space-y-2">
-              <div className="inline-flex items-center gap-1.5 text-[#ea4c89] text-[11px] font-bold uppercase tracking-[1.2px]">
-                <Zap className="w-4 h-4 fill-[#ea4c89]" />
+              <div className="inline-flex items-center gap-1.5 text-[#ff4f00] text-[12px] font-bold uppercase tracking-[1px]">
+                <Zap className="w-4 h-4 fill-[#ff4f00]" />
                 <span>Available Credit Balance</span>
               </div>
-              <div className="font-expanded text-[48px] sm:text-[60px] font-semibold leading-none text-[#0d0c22] flex items-baseline gap-3">
+              <div className="font-display text-[48px] sm:text-[60px] font-medium leading-none text-[#201515] flex items-baseline gap-3">
                 <NumberTicker value={balance} />
-                <span className="text-[18px] sm:text-[22px] font-bold text-[#6e6d7a]">
+                <span className="text-[18px] sm:text-[22px] font-semibold text-[#605d52]">
                   Credits
                 </span>
               </div>
-              <p className="text-[14px] text-[#524b63] max-w-md pt-1">
+              <p className="text-[16px] text-[#605d52] max-w-md pt-1">
                 Credits never expire. Seamlessly run refactoring, summarization, SQL synthesis, and
                 SEO agents anytime.
               </p>
@@ -262,11 +257,11 @@ export default function CreditsPage() {
             </a>
           </div>
 
-          {/* Pricing Tiers */}
+          {/* Pricing Tiers (Zapier Default vs Polarity-Flipped Featured #201515) */}
           <div id="packages" className="space-y-6">
             <div>
-              <h2 className="text-[22px] font-bold text-[#0d0c22]">Top-up Packages</h2>
-              <p className="text-[14px] text-[#6e6d7a]">
+              <h2 className="text-[24px] font-semibold text-[#201515]">Top-up Packages</h2>
+              <p className="text-[15px] text-[#605d52]">
                 Instant replenishment via Razorpay — UPI, cards, net banking &amp; more.
               </p>
             </div>
@@ -280,42 +275,84 @@ export default function CreditsPage() {
                   <div
                     key={tier.credits}
                     className={cn(
-                      "story-card p-7 sm:p-8 flex flex-col justify-between space-y-6 relative transition-all",
+                      "rounded-[12px] p-7 sm:p-8 flex flex-col justify-between space-y-6 relative transition-all",
                       tier.popular
-                        ? "border-2 border-[#0d0c22]"
-                        : "border border-[#e7e7e9] hover:border-[#dbdade]"
+                        ? "bg-[#201515] text-[#fffefb] border border-[#201515]"
+                        : "bg-[#f8f4f0] text-[#201515] border border-[#201515]"
                     )}
                   >
                     {tier.popular && (
-                      <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#ea4c89] text-white text-[10px] font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full">
+                      <div className="absolute -top-3 left-6 bg-[#ff4f00] text-[#fffefb] text-[11px] font-bold uppercase tracking-wider px-3.5 py-1 rounded-full">
                         Most Popular
                       </div>
                     )}
 
                     <div className="space-y-4">
                       <div>
-                        <h3 className="text-[18px] font-bold text-[#0d0c22]">{tier.title}</h3>
-                        <p className="text-[13px] text-[#6e6d7a] mt-1">{tier.description}</p>
+                        <h3
+                          className={cn(
+                            "text-[20px] font-bold",
+                            tier.popular ? "text-[#fffefb]" : "text-[#201515]"
+                          )}
+                        >
+                          {tier.title}
+                        </h3>
+                        <p
+                          className={cn(
+                            "text-[14px] mt-1",
+                            tier.popular ? "text-[#c5c0b1]" : "text-[#605d52]"
+                          )}
+                        >
+                          {tier.description}
+                        </p>
                       </div>
 
                       <div className="flex items-baseline gap-2">
-                        <span className="font-expanded text-[36px] font-semibold text-[#0d0c22]">
+                        <span
+                          className={cn(
+                            "font-display text-[40px] font-medium",
+                            tier.popular ? "text-[#fffefb]" : "text-[#201515]"
+                          )}
+                        >
                           {tier.priceLabel}
                         </span>
-                        <span className="text-[13px] font-semibold text-[#6e6d7a]">
+                        <span
+                          className={cn(
+                            "text-[14px] font-semibold",
+                            tier.popular ? "text-[#c5c0b1]" : "text-[#605d52]"
+                          )}
+                        >
                           / {tier.credits} credits
                         </span>
                       </div>
 
-                      <div className="pt-3 border-t border-[#e7e7e9] text-[12px] font-semibold text-[#ea4c89]">
+                      <div
+                        className={cn(
+                          "pt-3 border-t text-[13px] font-semibold text-[#ff4f00]",
+                          tier.popular ? "border-[#36342e]" : "border-[#c5c0b1]"
+                        )}
+                      >
                         {tier.perCredit} &nbsp;·&nbsp;{" "}
-                        <span className="text-[#6e6d7a] font-normal">{tier.usdLabel}</span>
+                        <span
+                          className={cn(
+                            "font-normal",
+                            tier.popular ? "text-[#c5c0b1]" : "text-[#605d52]"
+                          )}
+                        >
+                          {tier.usdLabel}
+                        </span>
                       </div>
 
-                      <ul className="space-y-2 pt-1">
+                      <ul className="space-y-2.5 pt-1">
                         {tier.features.map((f) => (
-                          <li key={f} className="flex items-center gap-2.5 text-[13px] text-[#524b63]">
-                            <span className="w-5 h-5 rounded-full bg-[#fdedf3] text-[#ea4c89] inline-flex items-center justify-center shrink-0">
+                          <li
+                            key={f}
+                            className={cn(
+                              "flex items-center gap-2.5 text-[14px]",
+                              tier.popular ? "text-[#f8f4f0]" : "text-[#36342e]"
+                            )}
+                          >
+                            <span className="w-5 h-5 rounded-full bg-[#ff4f00]/15 text-[#ff4f00] inline-flex items-center justify-center shrink-0">
                               <CheckCircle2 className="w-3.5 h-3.5" />
                             </span>
                             {f}
@@ -349,7 +386,7 @@ export default function CreditsPage() {
             </div>
 
             <div className="flex flex-wrap items-center gap-2 pt-1">
-              <span className="text-[12px] text-[#6e6d7a] font-medium">Accepted via Razorpay:</span>
+              <span className="text-[13px] text-[#605d52] font-medium">Accepted via Razorpay:</span>
               {["UPI", "Credit Card", "Debit Card", "Net Banking", "Wallets"].map((m) => (
                 <span key={m} className="chip-keyword">
                   {m}
@@ -361,35 +398,35 @@ export default function CreditsPage() {
           {/* Transaction Ledger */}
           <div className="space-y-4">
             <div>
-              <h2 className="text-[20px] font-bold text-[#0d0c22]">Transaction Ledger</h2>
-              <p className="text-[14px] text-[#6e6d7a]">
+              <h2 className="text-[22px] font-bold text-[#201515]">Transaction Ledger</h2>
+              <p className="text-[15px] text-[#605d52]">
                 Verified audit record of all credit grants and deductions.
               </p>
             </div>
 
-            <div className="story-card border border-[#e7e7e9] overflow-hidden">
+            <div className="bg-[#fffefb] border border-[#c5c0b1] rounded-[12px] overflow-hidden">
               {loadingLedger ? (
-                <div className="p-8 text-center text-[13px] text-[#6e6d7a]">Loading ledger…</div>
+                <div className="p-8 text-center text-[14px] text-[#605d52]">Loading ledger…</div>
               ) : ledger.length === 0 ? (
-                <div className="p-12 text-center text-[13px] text-[#6e6d7a]">
+                <div className="p-12 text-center text-[14px] text-[#605d52]">
                   No transaction records yet.
                 </div>
               ) : (
-                <div className="divide-y divide-[#e7e7e9]">
+                <div className="divide-y divide-[#c5c0b1]">
                   {ledger.map((item) => {
                     const isPositive = item.amount > 0;
                     return (
                       <div
                         key={item.id}
-                        className="p-4 sm:p-5 flex items-center justify-between hover:bg-[#faf9fb] transition-colors"
+                        className="p-4 sm:p-5 flex items-center justify-between hover:bg-[#f8f4f0] transition-colors"
                       >
                         <div className="flex items-center gap-3.5">
                           <div
                             className={cn(
                               "w-9 h-9 rounded-full flex items-center justify-center shrink-0",
                               isPositive
-                                ? "bg-[#ecfdf5] text-[#059669]"
-                                : "bg-[#fdedf3] text-[#ea4c89]"
+                                ? "bg-[#201515] text-[#fffefb]"
+                                : "bg-[#f8f4f0] border border-[#c5c0b1] text-[#ff4f00]"
                             )}
                           >
                             {isPositive ? (
@@ -399,18 +436,18 @@ export default function CreditsPage() {
                             )}
                           </div>
                           <div>
-                            <p className="font-semibold text-[13px] text-[#0d0c22] capitalize">
+                            <p className="font-semibold text-[14px] text-[#201515] capitalize">
                               {item.reason?.replace(/_/g, " ") ||
                                 (isPositive ? "Top Up" : "Agent Run")}
                             </p>
-                            <p className="text-[12px] text-[#6e6d7a]">{formatDate(item.createdAt)}</p>
+                            <p className="text-[12px] text-[#605d52]">{formatDate(item.createdAt)}</p>
                           </div>
                         </div>
 
                         <div
                           className={cn(
-                            "font-mono font-bold text-[13px]",
-                            isPositive ? "text-[#059669]" : "text-[#0d0c22]"
+                            "font-mono font-bold text-[14px]",
+                            isPositive ? "text-[#ff4f00]" : "text-[#201515]"
                           )}
                         >
                           {isPositive ? `+${item.amount}` : item.amount} credits

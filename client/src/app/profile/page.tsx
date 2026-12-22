@@ -141,10 +141,10 @@ export default function ProfilePage() {
 
   if (authLoading || (loading && !profile)) {
     return (
-      <div className="min-h-[calc(100vh-84px)] flex items-center justify-center bg-[#ffffff]">
+      <div className="min-h-[calc(100vh-84px)] flex items-center justify-center bg-[#fffefb]">
         <div className="flex flex-col items-center gap-3">
-          <Loader2 className="w-8 h-8 text-[#ea4c89] animate-spin" />
-          <p className="text-[13px] font-medium text-[#6e6d7a]">Loading your profile…</p>
+          <Loader2 className="w-8 h-8 text-[#ff4f00] animate-spin" />
+          <p className="text-[14px] font-medium text-[#605d52]">Loading your profile…</p>
         </div>
       </div>
     );
@@ -160,43 +160,43 @@ export default function ProfilePage() {
   const apiBase = getApiBaseUrl();
 
   return (
-    <div className="bg-[#ffffff] text-[#0d0c22] flex-1">
+    <div className="bg-[#fffefb] text-[#201515] flex-1">
       <div className="max-w-[1380px] mx-auto px-6 sm:px-10 lg:px-[72px] py-10 space-y-8">
         {/* Breadcrumb */}
-        <div className="flex items-center gap-2 text-[12px] text-[#6e6d7a]">
-          <Link href="/dashboard" className="hover:text-[#0d0c22] transition-colors">
+        <div className="flex items-center gap-2 text-[13px] text-[#605d52]">
+          <Link href="/dashboard" className="hover:text-[#ff4f00] transition-colors">
             Workspace
           </Link>
           <span>/</span>
-          <span className="text-[#0d0c22] font-semibold">Profile &amp; Account</span>
+          <span className="text-[#201515] font-semibold">Profile &amp; Account</span>
         </div>
 
         {/* Hero Profile Banner */}
-        <div className="story-card border border-[#e7e7e9] p-6 sm:p-8">
+        <div className="bg-[#f8f4f0] border border-[#c5c0b1] rounded-[12px] p-6 sm:p-8">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="flex items-start sm:items-center gap-5">
               <div className="relative shrink-0">
-                <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-[#0d0c22] text-[#ffffff] flex items-center justify-center font-bold text-[32px]">
+                <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-[#201515] text-[#fffefb] flex items-center justify-center font-display font-medium text-[36px]">
                   {initial}
                 </div>
                 <div
-                  className="absolute bottom-0 right-0 w-7 h-7 rounded-full bg-[#fdedf3] border border-[#f9ccdd] flex items-center justify-center"
+                  className="absolute bottom-0 right-0 w-7 h-7 rounded-full bg-[#fffefb] border border-[#201515] flex items-center justify-center"
                   title={profile?.role === "admin" ? "Administrator" : "Operator"}
                 >
-                  <Shield className="w-3.5 h-3.5 text-[#ea4c89]" />
+                  <Shield className="w-3.5 h-3.5 text-[#ff4f00]" />
                 </div>
               </div>
 
               <div className="space-y-2">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h1 className="text-[22px] sm:text-[26px] font-bold text-[#0d0c22]">
+                  <h1 className="font-display text-[28px] sm:text-[32px] font-medium text-[#201515]">
                     {profile?.email.split("@")[0]}
                   </h1>
                   <span className={profile?.role === "admin" ? "badge-pro-plus" : "badge-pro"}>
                     {profile?.role === "admin" ? "ADMIN" : "PRO"}
                   </span>
                   {profile?.isGoogleUser && (
-                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#faf9fb] text-[#3a3546] border border-[#e7e7e9] inline-flex items-center gap-1.5">
+                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#fffefb] text-[#201515] border border-[#c5c0b1] inline-flex items-center gap-1.5">
                       <svg className="w-3 h-3" viewBox="0 0 24 24">
                         <path
                           d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
@@ -220,12 +220,12 @@ export default function ProfilePage() {
                   )}
                 </div>
 
-                <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-4 text-[13px] text-[#6e6d7a]">
+                <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-4 text-[14px] text-[#605d52]">
                   <span className="flex items-center gap-1.5">
                     <Mail className="w-3.5 h-3.5" />
                     {profile?.email}
                   </span>
-                  <span className="hidden sm:inline text-[#dbdade]">•</span>
+                  <span className="hidden sm:inline text-[#c5c0b1]">•</span>
                   <span className="flex items-center gap-1.5">
                     <Calendar className="w-3.5 h-3.5" />
                     Joined {profile?.createdAt ? formatDate(profile.createdAt) : "Recently"}
@@ -233,18 +233,18 @@ export default function ProfilePage() {
                 </div>
 
                 <div className="pt-1 flex items-center gap-2">
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[8px] bg-[#f3f3f6] text-[11px] font-mono text-[#524b63]">
-                    <span className="text-[#98959f]">UID:</span>
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[6px] bg-[#fffefb] border border-[#c5c0b1] text-[12px] font-mono text-[#201515]">
+                    <span className="text-[#939084]">UID:</span>
                     <span>{profile?.id}</span>
                   </div>
                   <button
                     type="button"
                     onClick={() => copyToClipboard(profile?.id || "", "id")}
-                    className="w-7 h-7 rounded-full border border-[#e7e7e9] inline-flex items-center justify-center text-[#6e6d7a] hover:text-[#0d0c22] cursor-pointer"
+                    className="w-7 h-7 rounded-[6px] border border-[#c5c0b1] bg-[#fffefb] inline-flex items-center justify-center text-[#605d52] hover:text-[#201515] cursor-pointer"
                     title="Copy Account ID"
                   >
                     {copiedId ? (
-                      <Check className="w-3.5 h-3.5 text-[#ea4c89]" />
+                      <Check className="w-3.5 h-3.5 text-[#ff4f00]" />
                     ) : (
                       <Copy className="w-3.5 h-3.5" />
                     )}
@@ -254,14 +254,14 @@ export default function ProfilePage() {
             </div>
 
             <div className="flex items-center gap-3 self-start md:self-center">
-              <Link href="/credits" className="btn-continue">
+              <Link href="/credits" className="btn-primary min-h-[42px] py-2 px-5 text-[14px]">
                 <Zap className="w-3.5 h-3.5" />
                 <span>Top Up Credits</span>
               </Link>
               <button
                 type="button"
                 onClick={() => logout()}
-                className="w-10 h-10 rounded-full border border-[#e7e7e9] text-[#6e6d7a] hover:text-[#ea4c89] hover:border-[#f9ccdd] inline-flex items-center justify-center transition-colors cursor-pointer"
+                className="w-[42px] h-[42px] rounded-[12px] border border-[#201515] bg-[#fffefb] text-[#201515] hover:bg-[#201515] hover:text-[#fffefb] inline-flex items-center justify-center transition-colors cursor-pointer"
                 title="Log out"
               >
                 <LogOut className="w-4 h-4" />
@@ -272,74 +272,66 @@ export default function ProfilePage() {
 
         {/* Metrics Row */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">
-          <div className="story-card border border-[#e7e7e9] p-5 space-y-2">
-            <div className="flex items-center justify-between text-[12px] text-[#6e6d7a]">
+          <div className="bg-[#f8f4f0] border border-[#c5c0b1] rounded-[12px] p-5 space-y-2">
+            <div className="flex items-center justify-between text-[13px] text-[#605d52]">
               <span className="font-semibold">Credit Balance</span>
-              <span className="w-7 h-7 rounded-full bg-[#fdedf3] text-[#ea4c89] flex items-center justify-center">
+              <span className="w-7 h-7 rounded-full bg-[#ff4f00]/12 text-[#ff4f00] flex items-center justify-center">
                 <Zap className="w-3.5 h-3.5" />
               </span>
             </div>
-            <div className="font-expanded text-[28px] sm:text-[32px] font-semibold text-[#0d0c22]">
-              {balance}
-            </div>
+            <div className="font-display text-[32px] font-medium text-[#201515]">{balance}</div>
             <Link
               href="/credits"
-              className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#ea4c89] hover:underline"
+              className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#ff4f00] hover:underline"
             >
               Manage credits <ArrowRight className="w-3 h-3" />
             </Link>
           </div>
 
-          <div className="story-card border border-[#e7e7e9] p-5 space-y-2">
-            <div className="flex items-center justify-between text-[12px] text-[#6e6d7a]">
+          <div className="bg-[#f8f4f0] border border-[#c5c0b1] rounded-[12px] p-5 space-y-2">
+            <div className="flex items-center justify-between text-[13px] text-[#605d52]">
               <span className="font-semibold">Jobs Dispatched</span>
-              <span className="w-7 h-7 rounded-full bg-[#faf9fb] text-[#3a3546] flex items-center justify-center">
+              <span className="w-7 h-7 rounded-full bg-[#fffefb] border border-[#c5c0b1] text-[#201515] flex items-center justify-center">
                 <Layers className="w-3.5 h-3.5" />
               </span>
             </div>
-            <div className="font-expanded text-[28px] sm:text-[32px] font-semibold text-[#0d0c22]">
-              {totalJobs}
-            </div>
+            <div className="font-display text-[32px] font-medium text-[#201515]">{totalJobs}</div>
             <Link
               href="/jobs"
-              className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#524b63] hover:text-[#0d0c22]"
+              className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#201515] hover:text-[#ff4f00]"
             >
               View job logs <ArrowRight className="w-3 h-3" />
             </Link>
           </div>
 
-          <div className="story-card border border-[#e7e7e9] p-5 space-y-2">
-            <div className="flex items-center justify-between text-[12px] text-[#6e6d7a]">
+          <div className="bg-[#f8f4f0] border border-[#c5c0b1] rounded-[12px] p-5 space-y-2">
+            <div className="flex items-center justify-between text-[13px] text-[#605d52]">
               <span className="font-semibold">Success Rate</span>
-              <span className="w-7 h-7 rounded-full bg-[#ecfdf5] text-[#059669] flex items-center justify-center">
+              <span className="w-7 h-7 rounded-full bg-[#fffefb] border border-[#c5c0b1] text-[#ff4f00] flex items-center justify-center">
                 <CheckCircle2 className="w-3.5 h-3.5" />
               </span>
             </div>
-            <div className="font-expanded text-[28px] sm:text-[32px] font-semibold text-[#0d0c22]">
-              {successRate}%
-            </div>
-            <span className="text-[12px] text-[#6e6d7a]">
+            <div className="font-display text-[32px] font-medium text-[#201515]">{successRate}%</div>
+            <span className="text-[12px] text-[#605d52]">
               {completedJobs} completed / {totalJobs} total
             </span>
           </div>
 
-          <div className="story-card border border-[#e7e7e9] p-5 space-y-2">
-            <div className="flex items-center justify-between text-[12px] text-[#6e6d7a]">
+          <div className="bg-[#f8f4f0] border border-[#c5c0b1] rounded-[12px] p-5 space-y-2">
+            <div className="flex items-center justify-between text-[13px] text-[#605d52]">
               <span className="font-semibold">Credits Consumed</span>
-              <span className="w-7 h-7 rounded-full bg-[#faf9fb] text-[#3a3546] flex items-center justify-center">
+              <span className="w-7 h-7 rounded-full bg-[#fffefb] border border-[#c5c0b1] text-[#201515] flex items-center justify-center">
                 <Sparkles className="w-3.5 h-3.5" />
               </span>
             </div>
-            <div className="font-expanded text-[28px] sm:text-[32px] font-semibold text-[#0d0c22]">
-              {totalSpent}
-            </div>
-            <span className="text-[12px] text-[#6e6d7a]">Autonomous execution usage</span>
+            <div className="font-display text-[32px] font-medium text-[#201515]">{totalSpent}</div>
+            <span className="text-[12px] text-[#605d52]">Autonomous execution usage</span>
           </div>
         </div>
 
         {/* Section Tabs */}
         <div className="space-y-6">
-          <div className="flex flex-wrap items-center gap-2 border-b border-[#e7e7e9] pb-3">
+          <div className="flex flex-wrap items-center gap-2 border-b border-[#c5c0b1] pb-3">
             <button
               type="button"
               onClick={() => setActiveTab("overview")}
@@ -365,50 +357,50 @@ export default function ProfilePage() {
 
           {activeTab === "overview" && (
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-              <div className="lg:col-span-2 story-card border border-[#e7e7e9] p-6 sm:p-7 space-y-4">
+              <div className="lg:col-span-2 bg-[#f8f4f0] border border-[#c5c0b1] rounded-[12px] p-6 sm:p-7 space-y-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h2 className="text-[18px] font-bold text-[#0d0c22]">
+                    <h2 className="text-[20px] font-bold text-[#201515]">
                       Recent Autonomous Runs
                     </h2>
-                    <p className="text-[13px] text-[#6e6d7a]">
+                    <p className="text-[14px] text-[#605d52]">
                       Your most recently executed agent jobs
                     </p>
                   </div>
                   <Link
                     href="/jobs"
-                    className="text-[13px] font-semibold text-[#ea4c89] hover:underline flex items-center gap-1"
+                    className="text-[13px] font-semibold text-[#ff4f00] hover:underline flex items-center gap-1"
                   >
                     View all <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
 
                 {jobs.length === 0 ? (
-                  <div className="py-12 text-center space-y-3">
-                    <Bot className="w-10 h-10 text-[#beb9ca] mx-auto" />
-                    <p className="text-[13px] text-[#6e6d7a]">No jobs have been executed yet.</p>
-                    <Link href="/agents" className="btn-continue inline-flex">
+                  <div className="py-12 text-center space-y-3 bg-[#fffefb] rounded-[12px] border border-[#c5c0b1]">
+                    <Bot className="w-10 h-10 text-[#939084] mx-auto" />
+                    <p className="text-[14px] text-[#605d52]">No jobs have been executed yet.</p>
+                    <Link href="/agents" className="btn-primary inline-flex">
                       Browse Agents
                     </Link>
                   </div>
                 ) : (
-                  <div className="divide-y divide-[#e7e7e9]">
+                  <div className="divide-y divide-[#c5c0b1] bg-[#fffefb] rounded-[12px] border border-[#c5c0b1] px-4">
                     {jobs.slice(0, 5).map((job) => (
                       <div key={job.id} className="py-3.5 flex items-center justify-between gap-4">
                         <div className="space-y-1 min-w-0">
                           <div className="flex items-center gap-2">
-                            <span className="font-semibold text-[14px] text-[#0d0c22] truncate">
+                            <span className="font-semibold text-[15px] text-[#201515] truncate">
                               {job.agentName || "AI Agent"}
                             </span>
                             <StatusBadge status={job.status} />
                           </div>
-                          <p className="text-[12px] text-[#6e6d7a]">
+                          <p className="text-[12px] text-[#605d52]">
                             Job ID: {job.id.slice(0, 8)} • {formatDate(job.createdAt)}
                           </p>
                         </div>
                         <Link
                           href={`/jobs/${job.id}`}
-                          className="text-[13px] font-semibold text-[#0d0c22] hover:text-[#ea4c89] shrink-0"
+                          className="text-[13px] font-semibold text-[#201515] hover:text-[#ff4f00] shrink-0"
                         >
                           Details →
                         </Link>
@@ -419,43 +411,44 @@ export default function ProfilePage() {
               </div>
 
               <div className="space-y-6">
-                <div className="bg-[#fdedf3] rounded-[20px] p-6 space-y-3">
-                  <div className="flex items-center gap-2 text-[#ea4c89]">
-                    <Zap className="w-4 h-4 fill-[#ea4c89]" />
+                {/* Polarity-Flipped Featured Card (#201515 bg, #fffefb text, #ff4f00 CTA) */}
+                <div className="bg-[#201515] text-[#fffefb] rounded-[12px] p-6 space-y-3">
+                  <div className="flex items-center gap-2 text-[#ff4f00]">
+                    <Zap className="w-4 h-4 fill-[#ff4f00]" />
                     <span className="text-[11px] font-bold uppercase tracking-wider">
                       Fast Execution
                     </span>
                   </div>
-                  <h3 className="text-[18px] font-bold text-[#000000]">
+                  <h3 className="text-[20px] font-bold text-[#fffefb]">
                     Unlimited Autonomous Runs
                   </h3>
-                  <p className="text-[13px] text-[#524b63] leading-relaxed">
+                  <p className="text-[14px] text-[#c5c0b1] leading-relaxed">
                     Top up credits anytime to scale your background BullMQ workers with instant
                     ledger settlement.
                   </p>
-                  <Link href="/credits" className="btn-continue mt-2">
+                  <Link href="/credits" className="btn-primary min-h-[40px] py-2 px-4 text-[14px] mt-2">
                     Purchase Credits
                   </Link>
                 </div>
 
-                <div className="story-card border border-[#e7e7e9] p-6 space-y-3">
-                  <h3 className="text-[15px] font-bold text-[#0d0c22]">Role Privileges</h3>
-                  <div className="space-y-2.5 text-[13px] text-[#524b63]">
+                <div className="bg-[#f8f4f0] border border-[#c5c0b1] rounded-[12px] p-6 space-y-3">
+                  <h3 className="text-[16px] font-bold text-[#201515]">Role Privileges</h3>
+                  <div className="space-y-2.5 text-[14px] text-[#36342e]">
                     <div className="flex items-center gap-2">
-                      <Check className="w-4 h-4 text-[#ea4c89]" />
+                      <Check className="w-4 h-4 text-[#ff4f00]" />
                       <span>Execute marketplace agents</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <Check className="w-4 h-4 text-[#ea4c89]" />
+                      <Check className="w-4 h-4 text-[#ff4f00]" />
                       <span>Real-time WebSocket event streaming</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <Check className="w-4 h-4 text-[#ea4c89]" />
+                      <Check className="w-4 h-4 text-[#ff4f00]" />
                       <span>Full credit ledger &amp; execution audit</span>
                     </div>
                     {profile?.role === "admin" && (
-                      <div className="flex items-center gap-2 font-semibold text-[#0d0c22]">
-                        <Shield className="w-4 h-4 text-[#ea4c89]" />
+                      <div className="flex items-center gap-2 font-semibold text-[#201515]">
+                        <Shield className="w-4 h-4 text-[#ff4f00]" />
                         <span>Admin Agent Management &amp; Studio</span>
                       </div>
                     )}
@@ -467,24 +460,24 @@ export default function ProfilePage() {
 
           {activeTab === "security" && (
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <div className="story-card border border-[#e7e7e9] p-6 sm:p-8 space-y-5">
+              <div className="bg-[#f8f4f0] border border-[#c5c0b1] rounded-[12px] p-6 sm:p-8 space-y-5">
                 <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-[#0d0c22]">
-                    <Key className="w-4 h-4 text-[#ea4c89]" />
-                    <h2 className="text-[18px] font-bold">Password &amp; Authentication</h2>
+                  <div className="flex items-center gap-2 text-[#201515]">
+                    <Key className="w-4 h-4 text-[#ff4f00]" />
+                    <h2 className="text-[20px] font-bold">Password &amp; Authentication</h2>
                   </div>
-                  <p className="text-[13px] text-[#6e6d7a]">
+                  <p className="text-[14px] text-[#605d52]">
                     Update your login password or verify your OAuth security status.
                   </p>
                 </div>
 
                 {profile?.isGoogleUser ? (
-                  <div className="p-5 rounded-[16px] bg-[#faf9fb] border border-[#e7e7e9] space-y-2.5">
-                    <div className="flex items-center gap-2 text-[#3a3546] font-bold text-[13px]">
-                      <Shield className="w-4 h-4 text-[#ea4c89]" />
+                  <div className="p-5 rounded-[12px] bg-[#fffefb] border border-[#c5c0b1] space-y-2.5">
+                    <div className="flex items-center gap-2 text-[#201515] font-bold text-[14px]">
+                      <Shield className="w-4 h-4 text-[#ff4f00]" />
                       <span>Google OAuth Managed Account</span>
                     </div>
-                    <p className="text-[13px] text-[#524b63] leading-relaxed">
+                    <p className="text-[14px] text-[#605d52] leading-relaxed">
                       This account signs in with Google Identity Services. Password management is
                       handled securely through your Google Account.
                     </p>
@@ -492,21 +485,21 @@ export default function ProfilePage() {
                 ) : (
                   <form onSubmit={handlePasswordChange} className="space-y-4">
                     {passError && (
-                      <div className="flex items-center gap-2 p-3 bg-[#fdedf3] border border-[#f9ccdd] text-[#0d0c22] text-[13px] rounded-[12px]">
-                        <AlertCircle className="w-4 h-4 shrink-0 text-[#ea4c89]" />
+                      <div className="flex items-center gap-2 p-3 bg-[#fffefb] border border-[#ff4f00] text-[#201515] text-[13px] rounded-[12px]">
+                        <AlertCircle className="w-4 h-4 shrink-0 text-[#ff4f00]" />
                         <span>{passError}</span>
                       </div>
                     )}
 
                     {passSuccess && (
-                      <div className="flex items-center gap-2 p-3 bg-[#ecfdf5] border border-[#a7f3d0] text-[#065f46] text-[13px] rounded-[12px]">
-                        <CheckCircle2 className="w-4 h-4 shrink-0 text-[#059669]" />
+                      <div className="flex items-center gap-2 p-3 bg-[#fffefb] border border-[#201515] text-[#201515] text-[13px] rounded-[12px]">
+                        <CheckCircle2 className="w-4 h-4 shrink-0 text-[#ff4f00]" />
                         <span>{passSuccess}</span>
                       </div>
                     )}
 
                     <div className="space-y-1.5">
-                      <label className="text-[13px] font-semibold text-[#0d0c22] block">
+                      <label className="text-[14px] font-semibold text-[#201515] block">
                         Current Password
                       </label>
                       <input
@@ -520,7 +513,7 @@ export default function ProfilePage() {
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="text-[13px] font-semibold text-[#0d0c22] block">
+                      <label className="text-[14px] font-semibold text-[#201515] block">
                         New Password
                       </label>
                       <input
@@ -535,7 +528,7 @@ export default function ProfilePage() {
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="text-[13px] font-semibold text-[#0d0c22] block">
+                      <label className="text-[14px] font-semibold text-[#201515] block">
                         Confirm New Password
                       </label>
                       <input
@@ -549,7 +542,7 @@ export default function ProfilePage() {
                       />
                     </div>
 
-                    <button type="submit" disabled={passLoading} className="btn-continue">
+                    <button type="submit" disabled={passLoading} className="btn-primary">
                       {passLoading && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                       <span>Save Password</span>
                     </button>
@@ -557,37 +550,37 @@ export default function ProfilePage() {
                 )}
               </div>
 
-              <div className="story-card border border-[#e7e7e9] p-6 sm:p-8 space-y-5">
+              <div className="bg-[#f8f4f0] border border-[#c5c0b1] rounded-[12px] p-6 sm:p-8 space-y-5">
                 <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-[#0d0c22]">
-                    <Lock className="w-4 h-4 text-[#ea4c89]" />
-                    <h2 className="text-[18px] font-bold">Session &amp; Active Credentials</h2>
+                  <div className="flex items-center gap-2 text-[#201515]">
+                    <Lock className="w-4 h-4 text-[#ff4f00]" />
+                    <h2 className="text-[20px] font-bold">Session &amp; Active Credentials</h2>
                   </div>
-                  <p className="text-[13px] text-[#6e6d7a]">
+                  <p className="text-[14px] text-[#605d52]">
                     Your current web session state and device security.
                   </p>
                 </div>
 
                 <div className="space-y-3">
-                  <div className="p-4 rounded-[12px] bg-[#faf9fb] border border-[#e7e7e9] space-y-2">
-                    <div className="flex items-center justify-between text-[13px] font-bold text-[#0d0c22]">
+                  <div className="p-4 rounded-[12px] bg-[#fffefb] border border-[#c5c0b1] space-y-2">
+                    <div className="flex items-center justify-between text-[14px] font-bold text-[#201515]">
                       <span>Current Session</span>
-                      <span className="text-[11px] font-semibold text-[#059669] bg-[#ecfdf5] px-2.5 py-0.5 rounded-full">
+                      <span className="text-[11px] font-bold text-[#fffefb] bg-[#201515] px-2.5 py-0.5 rounded-full">
                         Active Now
                       </span>
                     </div>
-                    <p className="text-[13px] text-[#524b63]">
+                    <p className="text-[14px] text-[#605d52]">
                       Authenticated as{" "}
-                      <span className="font-semibold text-[#0d0c22]">{profile?.email}</span> via JWT
+                      <span className="font-semibold text-[#201515]">{profile?.email}</span> via JWT
                       Bearer tokens.
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-[12px] bg-[#ffffff] border border-[#e7e7e9] space-y-2">
-                    <span className="text-[13px] font-bold text-[#0d0c22]">
+                  <div className="p-4 rounded-[12px] bg-[#fffefb] border border-[#c5c0b1] space-y-2">
+                    <span className="text-[14px] font-bold text-[#201515]">
                       Token Invalidation &amp; Refresh
                     </span>
-                    <p className="text-[13px] text-[#524b63] leading-relaxed">
+                    <p className="text-[14px] text-[#605d52] leading-relaxed">
                       Logging out revokes your current refresh token in PostgreSQL and clears stored
                       credentials on this browser.
                     </p>
@@ -598,7 +591,7 @@ export default function ProfilePage() {
                   <button
                     type="button"
                     onClick={() => logout()}
-                    className="w-full h-[42px] rounded-full border border-[#f9ccdd] bg-[#fdedf3] text-[#ea4c89] font-bold text-[13px] hover:opacity-90 transition-opacity flex items-center justify-center gap-2 cursor-pointer"
+                    className="btn-secondary w-full border-[#ff4f00] text-[#ff4f00] hover:bg-[#ff4f00] hover:text-[#fffefb]"
                   >
                     <LogOut className="w-4 h-4" />
                     <span>Log Out From Device</span>
@@ -609,24 +602,24 @@ export default function ProfilePage() {
           )}
 
           {activeTab === "developer" && (
-            <div className="story-card border border-[#e7e7e9] p-6 sm:p-8 space-y-6">
+            <div className="bg-[#f8f4f0] border border-[#c5c0b1] rounded-[12px] p-6 sm:p-8 space-y-6">
               <div className="space-y-1">
-                <div className="flex items-center gap-2 text-[#0d0c22]">
-                  <Code2 className="w-4 h-4 text-[#ea4c89]" />
-                  <h2 className="text-[18px] font-bold">Developer API Access</h2>
+                <div className="flex items-center gap-2 text-[#201515]">
+                  <Code2 className="w-4 h-4 text-[#ff4f00]" />
+                  <h2 className="text-[20px] font-bold">Developer API Access</h2>
                 </div>
-                <p className="text-[13px] text-[#6e6d7a]">
+                <p className="text-[14px] text-[#605d52]">
                   Interact with Novyra programmatically using your authenticated JWT bearer token.
                 </p>
               </div>
 
               <div className="space-y-2">
-                <label className="text-[13px] font-semibold text-[#0d0c22] flex items-center justify-between">
+                <label className="text-[14px] font-semibold text-[#201515] flex items-center justify-between">
                   <span>Current Access Token (JWT Bearer)</span>
                   <button
                     type="button"
                     onClick={() => setShowToken(!showToken)}
-                    className="text-[12px] font-semibold text-[#ea4c89] hover:underline cursor-pointer"
+                    className="text-[13px] font-semibold text-[#ff4f00] hover:underline cursor-pointer"
                   >
                     {showToken ? "Mask Token" : "Reveal Token"}
                   </button>
@@ -636,34 +629,32 @@ export default function ProfilePage() {
                     type={showToken ? "text" : "password"}
                     readOnly
                     value={accessToken || "No active access token"}
-                    className="dribbble-input font-mono text-[12px] pr-12 bg-[#f3f3f6]"
+                    className="dribbble-input font-mono text-[13px] pr-12"
                   />
                   <button
                     type="button"
                     onClick={() => copyToClipboard(accessToken || "", "token")}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full hover:bg-[#ffffff] inline-flex items-center justify-center text-[#6e6d7a] hover:text-[#0d0c22] cursor-pointer"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-[6px] hover:bg-[#f8f4f0] inline-flex items-center justify-center text-[#605d52] hover:text-[#201515] cursor-pointer"
                     title="Copy JWT Token"
                   >
                     {copiedToken ? (
-                      <Check className="w-4 h-4 text-[#ea4c89]" />
+                      <Check className="w-4 h-4 text-[#ff4f00]" />
                     ) : (
                       <Copy className="w-4 h-4" />
                     )}
                   </button>
                 </div>
-                <p className="text-[12px] text-[#6e6d7a]">
+                <p className="text-[13px] text-[#605d52]">
                   Attach in HTTP headers:{" "}
-                  <code className="bg-[#f3f3f6] px-1.5 py-0.5 rounded font-mono text-[#3a3546]">
-                    Authorization: Bearer &lt;token&gt;
-                  </code>
+                  <code className="code-chip">Authorization: Bearer &lt;token&gt;</code>
                 </p>
               </div>
 
               <div className="space-y-2">
-                <label className="text-[13px] font-semibold text-[#0d0c22] block">
+                <label className="text-[14px] font-semibold text-[#201515] block">
                   cURL Example: Fetch Available Agents
                 </label>
-                <div className="p-4 rounded-[12px] bg-[#0d0c22] text-[#ffffff] font-mono text-[12px] overflow-x-auto leading-relaxed">
+                <div className="p-4 rounded-[12px] bg-[#201515] text-[#fffefb] font-mono text-[13px] overflow-x-auto leading-relaxed">
                   <code>
                     curl -X GET {apiBase}/agents \<br />
                     &nbsp;&nbsp;-H &quot;Authorization: Bearer{" "}
@@ -674,10 +665,10 @@ export default function ProfilePage() {
               </div>
 
               <div className="space-y-2">
-                <label className="text-[13px] font-semibold text-[#0d0c22] block">
+                <label className="text-[14px] font-semibold text-[#201515] block">
                   cURL Example: Dispatch Job
                 </label>
-                <div className="p-4 rounded-[12px] bg-[#0d0c22] text-[#ffffff] font-mono text-[12px] overflow-x-auto leading-relaxed">
+                <div className="p-4 rounded-[12px] bg-[#201515] text-[#fffefb] font-mono text-[13px] overflow-x-auto leading-relaxed">
                   <code>
                     curl -X POST {apiBase}/jobs \<br />
                     &nbsp;&nbsp;-H &quot;Authorization: Bearer{" "}

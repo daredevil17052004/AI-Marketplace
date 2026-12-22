@@ -51,12 +51,12 @@ const STATS = [
 const VALUES = [
   {
     icon: ShieldCheck,
-    title: "#Predictable Metering",
+    title: "Predictable Metering",
     body: "Every agent declares its exact credit cost upfront before you submit a job. Cancelled or failed executions never leave phantom charges.",
   },
   {
     icon: Cpu,
-    title: "#Structured Execution",
+    title: "Structured Execution",
     body: "Dynamic schema-validated forms feed directly into BullMQ workers and stream state updates back to your browser in real time.",
   },
 ];
@@ -129,7 +129,6 @@ export default function LandingPage() {
       author: "Novyra Core",
       badge: "PRO+",
       credits: 10,
-      accent: "#ea4c89",
       chip: "TypeScript AST",
       previewLines: [
         "Analyzing 142 lines across auth middleware...",
@@ -142,7 +141,6 @@ export default function LandingPage() {
       author: "Editorial Lab",
       badge: "PRO",
       credits: 5,
-      accent: "#7b7194",
       chip: "Research Brief",
       previewLines: [
         "Distilling 28-page quarterly architecture memo...",
@@ -155,7 +153,6 @@ export default function LandingPage() {
       author: "Data Guild",
       badge: "PRO+",
       credits: 12,
-      accent: "#3a3546",
       chip: "PostgreSQL",
       previewLines: [
         "Generating normalized Drizzle & Postgres tables...",
@@ -168,15 +165,15 @@ export default function LandingPage() {
   const activeSlide = heroPreviewSlides[heroSlide];
 
   return (
-    <div className="bg-[#ffffff] text-[#0d0c22] flex-1">
-      {/* 1. Dismissible Promo Banner */}
+    <div className="bg-[#fffefb] text-[#201515] flex-1">
+      {/* 1. Dismissible Warm Cream Promo Banner */}
       {showBanner && (
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-10 lg:px-[72px] pt-4">
-          <div className="relative bg-[#fcf3fb] border border-[#f9ccdd] rounded-full min-h-[62px] px-4 sm:px-6 py-2.5 flex items-center justify-center gap-3 flex-wrap">
-            <span className="inline-flex items-center px-2 py-0.5 rounded-[4px] bg-[#ea4c89] text-white text-[10px] font-extrabold uppercase tracking-wide">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-10 lg:px-[72px] pt-5">
+          <div className="relative bg-[#f8f4f0] border border-[#c5c0b1] rounded-[12px] min-h-[58px] px-4 sm:px-6 py-2.5 flex items-center justify-center gap-3 flex-wrap">
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#ff4f00] text-[#fffefb] text-[11px] font-bold uppercase tracking-wider">
               NEW
             </span>
-            <p className="text-[13px] sm:text-[14px] font-medium leading-[19.6px] text-[#0d0c22] text-center">
+            <p className="text-[14px] font-medium leading-[21px] text-[#201515] text-center">
               Run production-grade Gemini specialists with live BullMQ WebSocket telemetry.
             </p>
             <Link href="/agents" className="btn-outline-sm shrink-0">
@@ -186,28 +183,28 @@ export default function LandingPage() {
               type="button"
               onClick={() => setShowBanner(false)}
               aria-label="Dismiss announcement"
-              className="sm:absolute sm:right-5 w-7 h-7 rounded-full inline-flex items-center justify-center text-[#6e6d7a] hover:text-[#0d0c22] hover:bg-[#fdedf3] transition-colors cursor-pointer"
+              className="sm:absolute sm:right-4 w-7 h-7 rounded-[6px] inline-flex items-center justify-center text-[#605d52] hover:text-[#201515] hover:bg-[#fffefb] transition-colors cursor-pointer"
             >
-              <X className="w-3.5 h-3.5" />
+              <X className="w-4 h-4" />
             </button>
           </div>
         </div>
       )}
 
-      {/* 2. Dribbble Hero Section */}
-      <section className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-[72px] pt-10 sm:pt-14 pb-12">
+      {/* 2. Zapier Hero Band (Warm Cream #fffefb + Degular Display 56px 500 + Orange CTA) */}
+      <section className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-[72px] pt-12 sm:pt-16 pb-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Hero Column */}
           <div className="lg:col-span-6 space-y-6">
-            {/* Two-way Audience Toggle Tray (44px #faf9fb pill) */}
-            <div className="inline-flex items-center bg-[#faf9fb] p-[3px] rounded-full h-[44px]">
+            {/* Audience Toggle */}
+            <div className="inline-flex items-center bg-[#f8f4f0] border border-[#c5c0b1] p-1 rounded-[12px] gap-1">
               <button
                 type="button"
                 onClick={() => setAudienceMode("hire")}
-                className={`h-[38px] px-3.5 rounded-full text-[11px] font-bold tracking-[0.5px] uppercase transition-all cursor-pointer ${
+                className={`h-[36px] px-4 rounded-[8px] text-[12px] font-semibold tracking-[0.5px] uppercase transition-all cursor-pointer ${
                   audienceMode === "hire"
-                    ? "bg-[#ffffff] text-[#3a3546] border border-[#d8d6d5]"
-                    : "text-[#766d8f] hover:text-[#0d0c22]"
+                    ? "bg-[#201515] text-[#fffefb]"
+                    : "text-[#605d52] hover:text-[#201515]"
                 }`}
               >
                 Hire Agents
@@ -215,34 +212,34 @@ export default function LandingPage() {
               <button
                 type="button"
                 onClick={() => setAudienceMode("build")}
-                className={`h-[38px] px-3.5 rounded-full text-[11px] font-bold tracking-[0.5px] uppercase transition-all cursor-pointer ${
+                className={`h-[36px] px-4 rounded-[8px] text-[12px] font-semibold tracking-[0.5px] uppercase transition-all cursor-pointer ${
                   audienceMode === "build"
-                    ? "bg-[#ffffff] text-[#3a3546] border border-[#d8d6d5]"
-                    : "text-[#766d8f] hover:text-[#0d0c22]"
+                    ? "bg-[#201515] text-[#fffefb]"
+                    : "text-[#605d52] hover:text-[#201515]"
                 }`}
               >
                 Build Workflows
               </button>
             </div>
 
-            {/* Single Display Headline (52px 600) */}
-            <h1 className="text-[36px] sm:text-[52px] font-semibold leading-[1.15] sm:leading-[62.4px] tracking-normal text-[#0d0c22]">
+            {/* Single Display Headline (Degular Display 56px / 500, Sentence Case) */}
+            <h1 className="font-display text-[40px] sm:text-[56px] font-medium leading-[1.06] tracking-normal text-[#201515]">
               {audienceMode === "hire"
                 ? "Work with the world's best in "
                 : "Automate your sharpest tasks in "}
-              <span className="text-[#ea4c89] inline-block">
+              <span className="text-[#ff4f00] inline-block">
                 {ROTATING_DISCIPLINES[disciplineIdx]}
               </span>
             </h1>
 
-            {/* Pink Check-Bullet List */}
+            {/* Bullet List */}
             <ul className="space-y-3">
               {HERO_BULLETS.map((bullet) => (
                 <li
                   key={bullet}
-                  className="flex items-center gap-3 text-[16px] font-normal leading-[21px] text-[#0d0c22]"
+                  className="flex items-center gap-3 text-[18px] font-normal leading-[27px] text-[#36342e]"
                 >
-                  <span className="w-[23px] h-[21px] rounded-full bg-[#fdedf3] text-[#ea4c89] inline-flex items-center justify-center shrink-0">
+                  <span className="w-6 h-6 rounded-full bg-[#ff4f00]/12 text-[#ff4f00] inline-flex items-center justify-center shrink-0">
                     <Check className="w-3.5 h-3.5 stroke-[2.75]" />
                   </span>
                   <span>{bullet}</span>
@@ -250,37 +247,30 @@ export default function LandingPage() {
               ))}
             </ul>
 
-            {/* Primary Near-Black Ink Pill CTA */}
+            {/* Primary Orange CTA (rounded-[12px]) + Secondary Espresso CTA */}
             <div className="pt-2 flex flex-wrap items-center gap-4">
               <Link href={audienceMode === "hire" ? "/agents" : "/credits"} className="btn-primary">
                 {audienceMode === "hire" ? "Start Your Agent Run" : "Get Workspace Credits"}
               </Link>
-              <Link
-                href="/jobs"
-                className="text-[14px] font-semibold text-[#060318] hover:text-[#ea4c89] transition-colors inline-flex items-center gap-1.5"
-              >
+              <Link href="/jobs" className="btn-secondary">
                 View run history <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
           </div>
 
-          {/* Right Hero Media Frame (614 x 430 #f3f3f6 rounded-24px) */}
+          {/* Right Hero Media Frame (Warm Cream-Soft #f8f4f0 rounded-12px) */}
           <div className="lg:col-span-6">
-            <div className="relative bg-[#f3f3f6] rounded-[24px] p-6 sm:p-8 min-h-[340px] sm:min-h-[410px] flex flex-col justify-between overflow-hidden">
-              {/* Top Bar inside frame */}
+            <div className="relative bg-[#f8f4f0] border border-[#c5c0b1] rounded-[12px] p-6 sm:p-8 min-h-[340px] sm:min-h-[410px] flex flex-col justify-between overflow-hidden">
               <div className="flex items-center justify-between gap-3">
-                <div className="inline-flex items-center gap-2 bg-[#ffffff] px-3.5 py-1.5 rounded-full text-[12px] font-semibold text-[#0d0c22]">
-                  <span
-                    className="w-2 h-2 rounded-full"
-                    style={{ backgroundColor: activeSlide.accent }}
-                  />
+                <div className="inline-flex items-center gap-2 bg-[#fffefb] border border-[#c5c0b1] px-3.5 py-1.5 rounded-full text-[13px] font-semibold text-[#201515]">
+                  <span className="w-2 h-2 rounded-full bg-[#ff4f00]" />
                   <span>{activeSlide.chip}</span>
                 </div>
                 <button
                   type="button"
                   onClick={() => setHeroPaused((p) => !p)}
                   aria-label={heroPaused ? "Resume preview" : "Pause preview"}
-                  className="w-9 h-9 rounded-full bg-[#ffffff] text-[#0d0c22] inline-flex items-center justify-center hover:bg-[#faf9fb] transition-colors cursor-pointer"
+                  className="w-9 h-9 rounded-[12px] bg-[#fffefb] border border-[#201515] text-[#201515] inline-flex items-center justify-center hover:bg-[#201515] hover:text-[#fffefb] transition-colors cursor-pointer"
                 >
                   {heroPaused ? (
                     <Play className="w-3.5 h-3.5 fill-current" />
@@ -290,46 +280,45 @@ export default function LandingPage() {
                 </button>
               </div>
 
-              {/* Center Interactive Telemetry Surface */}
-              <div className="my-6 bg-[#ffffff] rounded-[16px] p-5 sm:p-6 space-y-4">
+              <div className="my-6 bg-[#fffefb] border border-[#201515] rounded-[12px] p-5 sm:p-6 space-y-4">
                 <div className="flex items-center justify-between gap-2">
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="text-[16px] font-bold text-[#0d0c22]">
+                      <span className="text-[18px] font-semibold text-[#201515]">
                         {activeSlide.title}
                       </span>
                       <span className={activeSlide.badge === "PRO+" ? "badge-pro-plus" : "badge-pro"}>
                         {activeSlide.badge}
                       </span>
                     </div>
-                    <p className="text-[12px] text-[#6e6d7a] mt-0.5">
+                    <p className="text-[13px] text-[#605d52] mt-0.5">
                       Async BullMQ worker • Live stream connected
                     </p>
                   </div>
-                  <span className="px-3 py-1 rounded-full bg-[#faf9fb] border border-[#e7e7e9] text-[12px] font-semibold text-[#3a3546]">
+                  <span className="px-3 py-1 rounded-full bg-[#f8f4f0] border border-[#c5c0b1] text-[13px] font-semibold text-[#201515]">
                     {activeSlide.credits} cr
                   </span>
                 </div>
 
-                <div className="space-y-2.5 pt-2 border-t border-[#e7e7e9]">
+                <div className="space-y-2.5 pt-3 border-t border-[#c5c0b1]">
                   {activeSlide.previewLines.map((line, idx) => (
-                    <div key={line} className="flex items-center gap-2.5 text-[13px] text-[#524b63]">
+                    <div key={line} className="flex items-center gap-2.5 text-[14px] text-[#36342e]">
                       <span
-                        className="w-5 h-5 rounded-full inline-flex items-center justify-center text-[10px] font-bold shrink-0"
+                        className="w-6 h-6 rounded-full inline-flex items-center justify-center text-[11px] font-bold shrink-0"
                         style={{
-                          backgroundColor: idx === 2 ? "#fdedf3" : "#ecebf0",
-                          color: idx === 2 ? "#ea4c89" : "#3a3546",
+                          backgroundColor: idx === 2 ? "#ff4f00" : "#f8f4f0",
+                          color: idx === 2 ? "#fffefb" : "#201515",
+                          border: idx === 2 ? "none" : "1px solid #c5c0b1",
                         }}
                       >
                         {idx + 1}
                       </span>
-                      <span className={idx === 2 ? "font-semibold text-[#0d0c22]" : ""}>{line}</span>
+                      <span className={idx === 2 ? "font-semibold text-[#201515]" : ""}>{line}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              {/* Bottom Controls + Level-4 Author Capsule */}
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-1.5">
                   {heroPreviewSlides.map((slide, idx) => (
@@ -339,20 +328,17 @@ export default function LandingPage() {
                       onClick={() => setHeroSlide(idx)}
                       aria-label={`View ${slide.title}`}
                       className={`h-2 rounded-full transition-all cursor-pointer ${
-                        idx === heroSlide ? "w-6 bg-[#0d0c22]" : "w-2 bg-[#dbdade]"
+                        idx === heroSlide ? "w-6 bg-[#ff4f00]" : "w-2 bg-[#c5c0b1]"
                       }`}
                     />
                   ))}
                 </div>
 
-                <div className="inline-flex items-center gap-2 bg-[#ffffff] rounded-full px-3.5 py-1.5 shadow-[0px_3px_6px_rgba(0,0,0,0.14)]">
-                  <div
-                    className="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold text-white"
-                    style={{ backgroundColor: activeSlide.accent }}
-                  >
+                <div className="inline-flex items-center gap-2 bg-[#fffefb] border border-[#201515] rounded-full px-3.5 py-1.5">
+                  <div className="w-5 h-5 rounded-full bg-[#ff4f00] flex items-center justify-center text-[10px] font-bold text-[#fffefb]">
                     {activeSlide.author.slice(0, 1)}
                   </div>
-                  <span className="text-[12px] font-semibold text-[#0d0c22]">
+                  <span className="text-[13px] font-semibold text-[#201515]">
                     {activeSlide.author}
                   </span>
                 </div>
@@ -363,9 +349,8 @@ export default function LandingPage() {
       </section>
 
       {/* 3. Full-Width Search Well + Scope Tabs + Keyword Chips */}
-      <section className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-[72px] pb-10">
+      <section className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-[72px] pb-12">
         <div className="max-w-[820px] mx-auto space-y-5">
-          {/* Search Scope Tabs (40px) */}
           <div className="flex items-center justify-center gap-2">
             <button
               type="button"
@@ -395,23 +380,21 @@ export default function LandingPage() {
             </button>
           </div>
 
-          {/* 56px Search Well (#f3f3f6 rounded-full + 40px pink #ea4c89 submit) */}
           <form onSubmit={handleHeroSearch} className="relative">
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={`Search ${searchScope} — e.g. code review, SQL, research brief...`}
-              className="w-full h-[56px] bg-[#f3f3f6] rounded-full pl-6 pr-16 text-[14px] leading-[28px] text-[#060318] placeholder-[#6e6d7a] outline-none focus:bg-[#ffffff] focus:ring-2 focus:ring-[#ea4c89]/20 transition-all"
+              className="w-full h-[56px] bg-[#f8f4f0] border border-[#201515] rounded-[12px] pl-5 pr-16 text-[16px] text-[#201515] placeholder-[#939084] outline-none focus:bg-[#fffefb] focus:border-[#ff4f00] focus:ring-2 focus:ring-[#ff4f00]/15 transition-all"
             />
             <button type="submit" aria-label="Search agents" className="btn-search absolute right-2 top-2">
               <Search className="w-4 h-4" />
             </button>
           </form>
 
-          {/* Popular Keyword Chips */}
           <div className="flex flex-wrap items-center justify-center gap-2">
-            <span className="text-[12px] font-medium text-[#6e6d7a] mr-1">Popular:</span>
+            <span className="text-[13px] font-semibold text-[#605d52] mr-1">Popular:</span>
             {POPULAR_KEYWORDS.map((kw) => (
               <button
                 key={kw}
@@ -426,12 +409,14 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* 4. Dense Four-Column Agent Shot Gallery */}
+      {/* 4. Dense Four-Column Agent Gallery Grid */}
       <section className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-[72px] py-8">
         <div className="flex items-center justify-between gap-4 mb-6">
           <div>
-            <h2 className="text-[20px] font-bold text-[#0d0c22]">Featured Specialists</h2>
-            <p className="text-[14px] text-[#6e6d7a] mt-0.5">
+            <h2 className="text-[24px] font-semibold leading-[30px] tracking-[-0.6px] text-[#201515]">
+              Featured Specialists
+            </h2>
+            <p className="text-[16px] text-[#605d52] mt-1">
               Hover any card to inspect specs or launch directly into the form runner.
             </p>
           </div>
@@ -457,108 +442,117 @@ export default function LandingPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {[1, 2, 3, 4].map((n) => (
               <div key={n} className="space-y-3">
-                <div className="aspect-[4/3] w-full rounded-[12px] bg-[#ecebf0] animate-pulse" />
+                <div className="aspect-[4/3] w-full rounded-[12px] bg-[#f8f4f0] border border-[#c5c0b1] animate-pulse" />
                 <div className="flex items-center justify-between">
-                  <div className="h-4 w-32 rounded bg-[#f3f3f6] animate-pulse" />
-                  <div className="h-4 w-12 rounded bg-[#f3f3f6] animate-pulse" />
+                  <div className="h-4 w-32 rounded bg-[#f8f4f0] animate-pulse" />
+                  <div className="h-4 w-12 rounded bg-[#f8f4f0] animate-pulse" />
                 </div>
               </div>
             ))}
           </div>
         )}
 
-        {/* Continue CTA Pill */}
-        <div className="pt-12 pb-4 flex items-center justify-center gap-4">
+        <div className="pt-12 pb-6 flex flex-wrap items-center justify-center gap-4">
           <Link href="/agents" className="btn-continue">
             Browse all agents
           </Link>
-          <Link href="/register" className="text-[13px] font-semibold text-[#6e6d7a] hover:text-[#0d0c22]">
+          <Link href="/register" className="text-[14px] font-semibold text-[#605d52] hover:text-[#ff4f00]">
             or sign up for free credits
           </Link>
         </div>
       </section>
 
-      {/* 5. Story / Platform Section (Expanded Mona Sans + Soft-Shadow White Cards) */}
-      <section className="max-w-[1380px] mx-auto px-6 sm:px-10 lg:px-[72px] py-20 space-y-16 border-t border-[#e7e7e9] mt-10">
-        <div className="text-center max-w-3xl mx-auto space-y-4">
-          <h2 className="font-expanded text-[34px] sm:text-[48px] font-semibold leading-[1.2] text-[#000000]">
-            Built for teams shipping real AI workflows
-          </h2>
-          <p className="text-[16px] sm:text-[20px] font-normal leading-[1.4] tracking-[0.2px] text-[#524b63]">
-            Transparent ledger accounting, deterministic queuing, and schema-enforced agent inputs
-            in one clean workspace.
-          </p>
-        </div>
-
-        {/* 3-up Soft-Shadow Stat Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {STATS.map((s) => (
-            <div key={s.label} className="story-card px-[26px] py-[42px] text-center space-y-3">
-              <div className="font-expanded text-[48px] sm:text-[64px] font-semibold leading-none text-[#ea4c89]">
-                {s.value}
-              </div>
-              <div className="font-expanded text-[16px] sm:text-[18px] font-bold tracking-[2px] text-[#060318]">
-                {s.label}
-              </div>
-              <p className="text-[14px] text-[#6e6d7a]">{s.note}</p>
-            </div>
-          ))}
-        </div>
-
-        {/* 2-up Soft-Shadow Value Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {VALUES.map((v) => {
-            const Icon = v.icon;
-            return (
-              <div key={v.title} className="story-card p-[26px] space-y-3">
-                <div className="w-10 h-10 rounded-full bg-[#fdedf3] text-[#ea4c89] inline-flex items-center justify-center">
-                  <Icon className="w-5 h-5" />
-                </div>
-                <h3 className="text-[20px] font-semibold leading-[1.2] text-[#060318]">
-                  {v.title}
-                </h3>
-                <p className="text-[16px] leading-[22px] text-[#000000]">{v.body}</p>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* 3-up Soft-Shadow Testimonial Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {TESTIMONIALS.map((t) => (
-            <div key={t.name} className="story-card p-8 flex flex-col justify-between gap-6">
-              <div className="space-y-3">
-                <span className="text-[28px] font-bold leading-none text-[#ea4c89]">&ldquo;</span>
-                <p className="text-[16px] leading-[22px] text-[#000000]">{t.quote}</p>
-              </div>
-              <div className="flex items-center gap-3.5 pt-2">
-                <div className="w-[52px] h-[52px] rounded-full bg-[#fdedf3] text-[#ea4c89] font-bold text-[15px] flex items-center justify-center shrink-0">
-                  {t.initials}
-                </div>
-                <div>
-                  <div className="text-[15px] font-bold text-[#060318]">{t.name}</div>
-                  <div className="text-[13px] text-[#98959f]">{t.role}</div>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Single Pale-Pink CTA Band (rounded-[32px] #fdedf3 + 56px #ea4c89 pill) */}
-        <div className="bg-[#fdedf3] rounded-[32px] px-6 sm:px-12 py-14 sm:py-[72px] text-center space-y-5">
-          <div className="w-16 h-16 rounded-full bg-[#f9ccdd] text-[#ea4c89] mx-auto flex items-center justify-center">
-            <Zap className="w-7 h-7" />
+      {/* 5. Content Band Cream (#f8f4f0) + Polarity-Flipped Dark Coffee CTA Band (#201515) */}
+      <section className="bg-[#f8f4f0] border-t border-[#c5c0b1] py-16 mt-10">
+        <div className="max-w-[1380px] mx-auto px-6 sm:px-10 lg:px-[72px] space-y-14">
+          <div className="text-center max-w-3xl mx-auto space-y-4">
+            <span className="eyebrow-uppercase text-[#ff4f00] block">Platform Architecture</span>
+            <h2 className="font-display text-[36px] sm:text-[48px] font-medium leading-[1.08] text-[#201515]">
+              Built for teams shipping real AI workflows
+            </h2>
+            <p className="text-[18px] sm:text-[20px] font-normal leading-[30px] tracking-[-0.2px] text-[#605d52]">
+              Transparent ledger accounting, deterministic queuing, and schema-enforced agent inputs
+              in one warm, dependable workspace.
+            </p>
           </div>
-          <h2 className="font-expanded text-[32px] sm:text-[48px] font-semibold leading-[1.2] text-[#000000] max-w-2xl mx-auto">
-            Ready to put specialist agents to work?
-          </h2>
-          <p className="text-[16px] text-[#524b63] max-w-xl mx-auto">
-            Create an account, receive starter credits, and run your first structured AI job in under a minute.
-          </p>
-          <div className="pt-2">
-            <Link href="/agents" className="btn-pink">
-              Explore AI Agents
-            </Link>
+
+          {/* 3-up Stat Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {STATS.map((s) => (
+              <div
+                key={s.label}
+                className="bg-[#fffefb] border border-[#201515] rounded-[12px] p-8 text-center space-y-3"
+              >
+                <div className="font-display text-[48px] sm:text-[56px] font-medium leading-none text-[#ff4f00]">
+                  {s.value}
+                </div>
+                <div className="eyebrow-uppercase text-[#201515]">{s.label}</div>
+                <p className="text-[15px] text-[#605d52]">{s.note}</p>
+              </div>
+            ))}
+          </div>
+
+          {/* 2-up Feature Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {VALUES.map((v) => {
+              const Icon = v.icon;
+              return (
+                <div
+                  key={v.title}
+                  className="bg-[#fffefb] border border-[#c5c0b1] rounded-[12px] p-6 space-y-3"
+                >
+                  <div className="w-10 h-10 rounded-[12px] bg-[#ff4f00]/12 text-[#ff4f00] inline-flex items-center justify-center">
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <h3 className="text-[20px] font-bold leading-[25px] text-[#201515]">
+                    {v.title}
+                  </h3>
+                  <p className="text-[16px] leading-[24px] text-[#605d52]">{v.body}</p>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* 3-up Testimonial Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {TESTIMONIALS.map((t) => (
+              <div
+                key={t.name}
+                className="bg-[#fffefb] border border-[#c5c0b1] rounded-[12px] p-6 flex flex-col justify-between gap-6"
+              >
+                <div className="space-y-3">
+                  <span className="text-[28px] font-bold leading-none text-[#ff4f00]">&ldquo;</span>
+                  <p className="text-[16px] leading-[24px] text-[#201515]">{t.quote}</p>
+                </div>
+                <div className="flex items-center gap-3.5 pt-2">
+                  <div className="w-12 h-12 rounded-full bg-[#201515] text-[#fffefb] font-bold text-[14px] flex items-center justify-center shrink-0">
+                    {t.initials}
+                  </div>
+                  <div>
+                    <div className="text-[15px] font-semibold text-[#201515]">{t.name}</div>
+                    <div className="text-[13px] text-[#939084]">{t.role}</div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Polarity-Flipped Dark Coffee Hero CTA Band (#201515 bg, #fffefb text, #ff4f00 orange CTA) */}
+          <div className="bg-[#201515] text-[#fffefb] rounded-[12px] px-6 sm:px-12 py-14 sm:py-16 text-center space-y-5">
+            <div className="w-14 h-14 rounded-full bg-[#ff4f00] text-[#fffefb] mx-auto flex items-center justify-center">
+              <Zap className="w-6 h-6" />
+            </div>
+            <h2 className="font-display text-[34px] sm:text-[48px] font-medium leading-[1.08] text-[#fffefb] max-w-2xl mx-auto">
+              Ready to put specialist agents to work?
+            </h2>
+            <p className="text-[18px] text-[#c5c0b1] max-w-xl mx-auto">
+              Create an account, receive starter credits, and run your first structured AI job in under a minute.
+            </p>
+            <div className="pt-2">
+              <Link href="/agents" className="btn-pink">
+                Explore AI Agents
+              </Link>
+            </div>
           </div>
         </div>
       </section>

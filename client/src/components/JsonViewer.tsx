@@ -42,31 +42,31 @@ export default function JsonViewer({
   };
 
   return (
-    <div className={cn("rounded-[12px] border border-[#e7e7e9] bg-[#f3f3f6] overflow-hidden font-mono text-[12px]", className)}>
-      <div className="flex items-center justify-between px-4 py-2.5 bg-[#ffffff] border-b border-[#e7e7e9]">
+    <div className={cn("rounded-[12px] border border-[#c5c0b1] bg-[#f8f4f0] overflow-hidden font-mono text-[12px]", className)}>
+      <div className="flex items-center justify-between px-4 py-2.5 bg-[#fffefb] border-b border-[#c5c0b1]">
         <button
           type="button"
           onClick={() => setCollapsed(!collapsed)}
-          className="flex items-center gap-2 text-[#0d0c22] font-semibold cursor-pointer"
+          className="flex items-center gap-2 text-[#201515] font-semibold cursor-pointer"
         >
-          {collapsed ? <ChevronRight className="w-3.5 h-3.5 text-[#6e6d7a]" /> : <ChevronDown className="w-3.5 h-3.5 text-[#6e6d7a]" />}
+          {collapsed ? <ChevronRight className="w-3.5 h-3.5 text-[#605d52]" /> : <ChevronDown className="w-3.5 h-3.5 text-[#605d52]" />}
           <span>{title}</span>
         </button>
 
         <button
           type="button"
           onClick={handleCopy}
-          className="btn-outline-sm h-[28px] px-3"
+          className="btn-outline-sm h-[30px] px-3"
           title="Copy JSON"
         >
           {copied ? (
             <>
-              <Check className="w-3 h-3 text-[#ea4c89]" />
+              <Check className="w-3 h-3 text-[#ff4f00]" />
               <span>Copied</span>
             </>
           ) : (
             <>
-              <Copy className="w-3 h-3 text-[#6e6d7a]" />
+              <Copy className="w-3 h-3 text-[#605d52]" />
               <span>Copy</span>
             </>
           )}
@@ -76,7 +76,7 @@ export default function JsonViewer({
       {!collapsed && (
         <pre
           data-lenis-prevent
-          className="p-4 overflow-auto custom-scrollbar overscroll-contain text-[#0d0c22] leading-[20px] max-h-96"
+          className="p-4 overflow-auto custom-scrollbar overscroll-contain text-[#201515] leading-[20px] max-h-96"
         >
           <code>{jsonString}</code>
         </pre>

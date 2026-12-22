@@ -27,14 +27,14 @@ export function HoverBorderGradient({
   const [direction, setDirection] = useState<Direction>("TOP");
 
   const movingMap: Record<Direction, string> = {
-    TOP: "radial-gradient(20.7% 50% at 50% 0%, #ea4c89 0%, rgba(234, 76, 137, 0) 100%)",
-    LEFT: "radial-gradient(16.6% 43.1% at 0% 50%, #ea4c89 0%, rgba(234, 76, 137, 0) 100%)",
-    BOTTOM: "radial-gradient(20.7% 50% at 50% 100%, #ea4c89 0%, rgba(234, 76, 137, 0) 100%)",
-    RIGHT: "radial-gradient(16.2% 41.2% at 100% 50%, #ea4c89 0%, rgba(234, 76, 137, 0) 100%)",
+    TOP: "radial-gradient(20.7% 50% at 50% 0%, #ff4f00 0%, rgba(255, 79, 0, 0) 100%)",
+    LEFT: "radial-gradient(16.6% 43.1% at 0% 50%, #ff4f00 0%, rgba(255, 79, 0, 0) 100%)",
+    BOTTOM: "radial-gradient(20.7% 50% at 50% 100%, #ff4f00 0%, rgba(255, 79, 0, 0) 100%)",
+    RIGHT: "radial-gradient(16.2% 41.2% at 100% 50%, #ff4f00 0%, rgba(255, 79, 0, 0) 100%)",
   };
 
   const highlight =
-    "radial-gradient(75% 181.1% at 50% 50%, #ea4c89 0%, rgba(234, 76, 137, 0) 100%)";
+    "radial-gradient(75% 181.1% at 50% 50%, #ff4f00 0%, rgba(255, 79, 0, 0) 100%)";
 
   useEffect(() => {
     if (!hovered) {

@@ -143,7 +143,7 @@ export default function GoogleAuthButton({ mode = "signin", onError }: GoogleAut
           theme: "outline",
           size: "large",
           text: mode === "signup" ? "signup_with" : "signin_with",
-          shape: "pill",
+          shape: "rectangular",
           width: 380,
         });
       }
@@ -186,7 +186,7 @@ export default function GoogleAuthButton({ mode = "signin", onError }: GoogleAut
           className="btn-secondary w-full h-[48px] text-[14px]"
         >
           {loading ? (
-            <Loader2 className="w-4 h-4 animate-spin text-[#0d0c22]" />
+            <Loader2 className="w-4 h-4 animate-spin text-[#201515]" />
           ) : (
             <svg className="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true">
               <path

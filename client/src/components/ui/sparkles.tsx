@@ -30,7 +30,7 @@ export const SparklesCore = ({
   minSize = 0.6,
   maxSize = 2.4,
   particleDensity = 60,
-  particleColor = "#ea4c89",
+  particleColor = "#ff4f00",
 }: {
   id?: string;
   className?: string;

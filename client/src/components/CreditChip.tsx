@@ -13,14 +13,14 @@ export default function CreditChip({ className }: { className?: string }) {
     <Link
       href="/credits"
       className={cn(
-        "h-[33px] inline-flex items-center gap-1.5 px-3.5 rounded-full text-[12px] font-semibold bg-[#faf9fb] border border-[#e7e7e9] text-[#0d0c22] hover:border-[#d8d6d5] transition-colors",
+        "h-[36px] inline-flex items-center gap-1.5 px-3.5 rounded-full text-[13px] font-semibold bg-[#f8f4f0] border border-[#c5c0b1] text-[#201515] hover:border-[#201515] transition-colors",
         className
       )}
       title="View and manage credits"
     >
-      <Zap className="w-3.5 h-3.5 text-[#ea4c89] fill-[#ea4c89]" />
+      <Zap className="w-3.5 h-3.5 text-[#ff4f00] fill-[#ff4f00]" />
       <span>{balance}</span>
-      <span className="text-[#6e6d7a] font-normal">credits</span>
+      <span className="text-[#605d52] font-normal">credits</span>
     </Link>
   );
 }

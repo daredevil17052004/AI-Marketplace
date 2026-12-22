@@ -53,11 +53,11 @@ function ResetPasswordForm() {
   if (!token) {
     return (
       <div className="space-y-4">
-        <div className="flex items-center gap-2 text-[#ea4c89]">
+        <div className="flex items-center gap-2 text-[#ff4f00]">
           <AlertCircle className="w-5 h-5" />
-          <h2 className="text-[18px] font-bold text-[#0d0c22]">Invalid reset link</h2>
+          <h2 className="text-[18px] font-bold text-[#201515]">Invalid reset link</h2>
         </div>
-        <p className="text-[14px] text-[#524b63]">
+        <p className="text-[15px] text-[#605d52]">
           No reset token was found in this URL. Request a fresh link to continue.
         </p>
         <Link href="/forgot-password" className="btn-primary w-full">
@@ -71,13 +71,13 @@ function ResetPasswordForm() {
   if (success) {
     return (
       <div className="space-y-4">
-        <div className="flex items-center gap-2 text-[#0d0c22]">
-          <div className="w-8 h-8 rounded-full bg-[#fdedf3] text-[#ea4c89] flex items-center justify-center">
+        <div className="flex items-center gap-2 text-[#201515]">
+          <div className="w-8 h-8 rounded-full bg-[#ff4f00]/12 text-[#ff4f00] flex items-center justify-center">
             <CheckCircle2 className="w-4 h-4" />
           </div>
           <h2 className="text-[18px] font-bold">Password updated</h2>
         </div>
-        <p className="text-[14px] text-[#524b63]">
+        <p className="text-[15px] text-[#605d52]">
           Your password has been reset and existing sessions were revoked. Redirecting to sign in…
         </p>
         <Link href="/login" className="btn-primary w-full">
@@ -91,14 +91,14 @@ function ResetPasswordForm() {
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
       {error && (
-        <div className="flex items-start gap-2.5 bg-[#fdedf3] border border-[#f9ccdd] rounded-[12px] px-4 py-3 text-[13px] text-[#0d0c22]">
-          <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#ea4c89]" />
+        <div className="flex items-start gap-2.5 bg-[#fffefb] border border-[#ff4f00] rounded-[12px] px-4 py-3 text-[13px] text-[#201515]">
+          <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#ff4f00]" />
           <span>{error}</span>
         </div>
       )}
 
       <div>
-        <label htmlFor="new-password" className="block text-[13px] font-semibold text-[#0d0c22] mb-1.5">
+        <label htmlFor="new-password" className="block text-[14px] font-semibold text-[#201515] mb-1.5">
           New password
         </label>
         <input
@@ -115,7 +115,7 @@ function ResetPasswordForm() {
       </div>
 
       <div>
-        <label htmlFor="confirm-password" className="block text-[13px] font-semibold text-[#0d0c22] mb-1.5">
+        <label htmlFor="confirm-password" className="block text-[14px] font-semibold text-[#201515] mb-1.5">
           Confirm new password
         </label>
         <input
@@ -150,22 +150,23 @@ function ResetPasswordForm() {
 
 export default function ResetPasswordPage() {
   return (
-    <div className="min-h-[calc(100vh-84px)] flex items-center justify-center px-6 py-14 bg-[#ffffff]">
+    <div className="min-h-[calc(100vh-84px)] flex items-center justify-center px-6 py-14 bg-[#fffefb]">
       <div className="w-full max-w-[440px] space-y-8">
         <div className="space-y-2 text-center">
-          <h1 className="text-[28px] sm:text-[32px] font-bold leading-tight text-[#0d0c22]">
+          <span className="eyebrow-uppercase text-[#ff4f00] block">Account Security</span>
+          <h1 className="font-display text-[32px] font-medium leading-[36px] text-[#201515]">
             Set new password
           </h1>
-          <p className="text-[14px] text-[#6e6d7a]">
+          <p className="text-[15px] text-[#605d52]">
             Choose a strong password for your Novyra workspace account.
           </p>
         </div>
 
-        <div className="story-card border border-[#e7e7e9] p-7 sm:p-8">
+        <div className="bg-[#f8f4f0] border border-[#c5c0b1] rounded-[12px] p-6 sm:p-8">
           <Suspense
             fallback={
-              <div className="flex items-center justify-center py-8 text-[#6e6d7a]">
-                <Loader2 className="w-5 h-5 animate-spin mr-2 text-[#ea4c89]" />
+              <div className="flex items-center justify-center py-8 text-[#605d52]">
+                <Loader2 className="w-5 h-5 animate-spin mr-2 text-[#ff4f00]" />
                 <span className="text-[14px]">Loading…</span>
               </div>
             }

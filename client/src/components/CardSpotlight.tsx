@@ -17,7 +17,7 @@ export default function CardSpotlight({
   return (
     <div
       className={cn(
-        "story-card border border-[#e7e7e9] bg-[#ffffff]",
+        "rounded-[12px] border border-[#c5c0b1] bg-[#f8f4f0]",
         className
       )}
       {...props}

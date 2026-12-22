@@ -12,30 +12,32 @@ interface StatusBadgeProps {
 export default function StatusBadge({ status, className, showIcon = true }: StatusBadgeProps) {
   const norm = (status || "pending").toLowerCase();
 
-  const configs: Record<string, { label: string; bg: string; text: string; dot: string }> = {
+  const configs: Record<string, { label: string; bg: string; text: string; dot: string; border?: string }> = {
     pending: {
       label: "PENDING",
-      bg: "bg-[#ecebf0]",
-      text: "text-[#524b63]",
-      dot: "bg-[#9e9ea7]",
+      bg: "bg-[#f8f4f0]",
+      text: "text-[#605d52]",
+      dot: "bg-[#939084]",
+      border: "border border-[#c5c0b1]",
     },
     processing: {
       label: "RUNNING",
-      bg: "bg-[#fdedf3]",
-      text: "text-[#ea4c89]",
-      dot: "bg-[#ea4c89] animate-pulse",
+      bg: "bg-[#ff4f00]/10",
+      text: "text-[#ff4f00]",
+      dot: "bg-[#ff4f00] animate-pulse",
+      border: "border border-[#ff4f00]/40",
     },
     completed: {
       label: "DONE",
-      bg: "bg-[#3a3546]",
-      text: "text-[#ffffff]",
-      dot: "bg-[#ffffff]",
+      bg: "bg-[#201515]",
+      text: "text-[#fffefb]",
+      dot: "bg-[#fffefb]",
     },
     failed: {
       label: "FAILED",
-      bg: "bg-[#fdedf3]",
-      text: "text-[#0d0c22]",
-      dot: "bg-[#ea4c89]",
+      bg: "bg-[#ff4f00]",
+      text: "text-[#fffefb]",
+      dot: "bg-[#fffefb]",
     },
   };
 
@@ -44,9 +46,10 @@ export default function StatusBadge({ status, className, showIcon = true }: Stat
   return (
     <span
       className={cn(
-        "h-[22px] inline-flex items-center gap-1.5 px-2 rounded-[4px] text-[10px] font-extrabold uppercase tracking-[0.04em]",
+        "h-[24px] inline-flex items-center gap-1.5 px-2.5 rounded-full text-[11px] font-bold uppercase tracking-[0.04em]",
         current.bg,
         current.text,
+        current.border,
         className
       )}
     >

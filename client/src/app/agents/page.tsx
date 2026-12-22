@@ -64,46 +64,46 @@ function AgentsDirectoryContent() {
   }, [agents, search, selectedCategory, sortBy, quickRunOnly]);
 
   return (
-    <div className="bg-[#ffffff] text-[#0d0c22] flex-1">
+    <div className="bg-[#fffefb] text-[#201515] flex-1">
       <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-[40px] py-10 space-y-7">
-        {/* Page Heading (24px 700 Dribbble Services heading) */}
+        {/* Page Heading */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-1.5">
-            <h1 className="text-[24px] font-bold leading-[29px] text-[#0d0c22]">
+            <span className="eyebrow-uppercase text-[#ff4f00] block">Agent Catalog</span>
+            <h1 className="font-display text-[32px] font-medium leading-[36px] text-[#201515]">
               Explore AI Agents
             </h1>
-            <p className="text-[14px] text-[#6e6d7a]">
+            <p className="text-[16px] text-[#605d52]">
               Browse production-ready agents with dynamic input schemas and deterministic credit pricing.
             </p>
           </div>
 
-          {/* Inline Search Well */}
           <div className="relative w-full md:w-[340px]">
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search agents, capabilities, tags..."
-              className="w-full h-[44px] bg-[#f3f3f6] rounded-full pl-5 pr-12 text-[14px] text-[#060318] placeholder-[#6e6d7a] outline-none focus:bg-[#ffffff] focus:ring-2 focus:ring-[#ea4c89]/20 transition-all"
+              className="w-full h-[46px] bg-[#f8f4f0] border border-[#201515] rounded-[6px] pl-4 pr-12 text-[15px] text-[#201515] placeholder-[#939084] outline-none focus:bg-[#fffefb] focus:border-[#ff4f00] transition-all"
             />
             {search ? (
               <button
                 type="button"
                 onClick={() => setSearch("")}
                 aria-label="Clear search"
-                className="absolute right-2.5 top-2 w-7 h-7 rounded-full bg-[#ffffff] text-[#6e6d7a] hover:text-[#0d0c22] inline-flex items-center justify-center cursor-pointer"
+                className="absolute right-2.5 top-2 w-7 h-7 rounded-[6px] bg-[#fffefb] border border-[#c5c0b1] text-[#605d52] hover:text-[#201515] inline-flex items-center justify-center cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
             ) : (
-              <span className="w-7 h-7 rounded-full bg-[#ea4c89] text-white inline-flex items-center justify-center absolute right-2 top-2">
-                <Search className="w-3.5 h-3.5" />
+              <span className="w-8 h-8 rounded-[6px] bg-[#ff4f00] text-[#fffefb] inline-flex items-center justify-center absolute right-2 top-1.5">
+                <Search className="w-4 h-4" />
               </span>
             )}
           </div>
         </div>
 
-        {/* Dribbble Services Filter Bar */}
+        {/* Filter Bar */}
         <div className="flex flex-wrap items-center justify-between gap-4 pb-2">
           <div className="flex flex-wrap items-center gap-3">
             <button
@@ -145,9 +145,8 @@ function AgentsDirectoryContent() {
             )}
           </div>
 
-          {/* Dribbble Quick Hire / Quick Run Toggle Switch (32x18px) */}
           <div className="flex items-center gap-3">
-            <span className="text-[12px] text-[#6e6d7a]">
+            <span className="text-[13px] text-[#605d52]">
               {filteredAgents.length} {filteredAgents.length === 1 ? "agent" : "agents"}
             </span>
             <button
@@ -155,38 +154,38 @@ function AgentsDirectoryContent() {
               role="switch"
               aria-checked={quickRunOnly}
               onClick={() => setQuickRunOnly((v) => !v)}
-              className="inline-flex items-center gap-2 text-[12px] font-medium text-[#060318] cursor-pointer"
+              className="inline-flex items-center gap-2 text-[13px] font-semibold text-[#201515] cursor-pointer"
             >
               <span
-                className={`w-[32px] h-[18px] rounded-full p-[2px] transition-colors inline-flex items-center ${
-                  quickRunOnly ? "bg-[#ea4c89] justify-end" : "bg-[#9e9ea7] justify-start"
+                className={`w-[34px] h-[20px] rounded-full p-[2px] transition-colors inline-flex items-center ${
+                  quickRunOnly ? "bg-[#ff4f00] justify-end" : "bg-[#c5c0b1] justify-start"
                 }`}
               >
-                <span className="w-[14px] h-[14px] rounded-full bg-[#ffffff] block" />
+                <span className="w-[16px] h-[16px] rounded-full bg-[#fffefb] block" />
               </span>
-              <Zap className={`w-3.5 h-3.5 ${quickRunOnly ? "text-[#ea4c89]" : "text-[#6e6d7a]"}`} />
+              <Zap className={`w-3.5 h-3.5 ${quickRunOnly ? "text-[#ff4f00]" : "text-[#605d52]"}`} />
               <span>Quick Run (≤ 5 cr)</span>
             </button>
           </div>
         </div>
 
-        {/* Dense 4-Across Gallery Shot Grid */}
+        {/* Dense 4-Across Gallery Grid */}
         {loading ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
             {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
               <div key={n} className="space-y-3">
-                <div className="aspect-[4/3] w-full rounded-[12px] bg-[#ecebf0] animate-pulse" />
+                <div className="aspect-[4/3] w-full rounded-[12px] bg-[#f8f4f0] border border-[#c5c0b1] animate-pulse" />
                 <div className="flex items-center justify-between">
-                  <div className="h-4 w-36 rounded bg-[#f3f3f6] animate-pulse" />
-                  <div className="h-4 w-12 rounded bg-[#f3f3f6] animate-pulse" />
+                  <div className="h-4 w-36 rounded bg-[#f8f4f0] animate-pulse" />
+                  <div className="h-4 w-12 rounded bg-[#f8f4f0] animate-pulse" />
                 </div>
               </div>
             ))}
           </div>
         ) : filteredAgents.length === 0 ? (
-          <div className="story-card border border-[#e7e7e9] p-12 text-center space-y-4 max-w-lg mx-auto my-8">
-            <h3 className="text-[20px] font-bold text-[#0d0c22]">No matching agents found</h3>
-            <p className="text-[14px] text-[#6e6d7a]">
+          <div className="bg-[#f8f4f0] border border-[#c5c0b1] rounded-[12px] p-12 text-center space-y-4 max-w-lg mx-auto my-8">
+            <h3 className="text-[20px] font-bold text-[#201515]">No matching agents found</h3>
+            <p className="text-[15px] text-[#605d52]">
               No agents matched your current search or category filters.
             </p>
             <button
@@ -196,7 +195,7 @@ function AgentsDirectoryContent() {
                 setSelectedCategory("All");
                 setQuickRunOnly(false);
               }}
-              className="btn-continue"
+              className="btn-primary"
             >
               Reset filters
             </button>
@@ -224,11 +223,11 @@ export default function AgentsPage() {
   return (
     <Suspense
       fallback={
-        <div className="bg-[#ffffff] flex-1 max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-[40px] py-10">
-          <div className="h-7 w-48 rounded bg-[#f3f3f6] animate-pulse mb-8" />
+        <div className="bg-[#fffefb] flex-1 max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-[40px] py-10">
+          <div className="h-7 w-48 rounded bg-[#f8f4f0] animate-pulse mb-8" />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {[1, 2, 3, 4].map((n) => (
-              <div key={n} className="aspect-[4/3] rounded-[12px] bg-[#ecebf0] animate-pulse" />
+              <div key={n} className="aspect-[4/3] rounded-[12px] bg-[#f8f4f0] animate-pulse" />
             ))}
           </div>
         </div>

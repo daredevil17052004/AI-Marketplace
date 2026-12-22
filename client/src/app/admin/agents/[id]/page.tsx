@@ -117,10 +117,10 @@ export default function EditAgentPage() {
 
   if (loading) {
     return (
-      <div className="min-h-[calc(100vh-84px)] flex items-center justify-center p-8 bg-[#ffffff]">
+      <div className="min-h-[calc(100vh-84px)] flex items-center justify-center p-8 bg-[#fffefb]">
         <div className="text-center space-y-3">
-          <div className="w-8 h-8 border-2 border-[#e7e7e9] border-t-[#ea4c89] rounded-full animate-spin mx-auto" />
-          <p className="text-[13px] font-medium text-[#6e6d7a]">Loading Agent Data…</p>
+          <div className="w-8 h-8 border-2 border-[#c5c0b1] border-t-[#ff4f00] rounded-full animate-spin mx-auto" />
+          <p className="text-[14px] font-medium text-[#605d52]">Loading Agent Data…</p>
         </div>
       </div>
     );
@@ -128,13 +128,13 @@ export default function EditAgentPage() {
 
   if (error) {
     return (
-      <div className="min-h-[calc(100vh-84px)] flex items-center justify-center p-8 bg-[#ffffff]">
-        <div className="text-center space-y-4 max-w-md story-card border border-[#e7e7e9] p-8">
-          <div className="w-12 h-12 rounded-full bg-[#fdedf3] text-[#ea4c89] mx-auto flex items-center justify-center">
+      <div className="min-h-[calc(100vh-84px)] flex items-center justify-center p-8 bg-[#fffefb]">
+        <div className="text-center space-y-4 max-w-md bg-[#f8f4f0] border border-[#c5c0b1] rounded-[12px] p-8">
+          <div className="w-12 h-12 rounded-full bg-[#ff4f00]/12 text-[#ff4f00] mx-auto flex items-center justify-center">
             <AlertTriangle className="w-5 h-5" />
           </div>
-          <h2 className="text-[20px] font-bold text-[#0d0c22]">Agent Not Found</h2>
-          <p className="text-[13px] text-[#6e6d7a]">{error}</p>
+          <h2 className="text-[20px] font-bold text-[#201515]">Agent Not Found</h2>
+          <p className="text-[14px] text-[#605d52]">{error}</p>
           <Link href="/admin" className="btn-secondary inline-flex">
             <ArrowLeft className="w-4 h-4" />
             <span>Return to Admin Console</span>
@@ -145,7 +145,7 @@ export default function EditAgentPage() {
   }
 
   return (
-    <div className="bg-[#ffffff] text-[#0d0c22] flex-1">
+    <div className="bg-[#fffefb] text-[#201515] flex-1">
       <div className="max-w-5xl mx-auto px-6 sm:px-10 py-10 space-y-8">
         <div>
           <Link href="/admin" className="btn-outline-sm">
@@ -155,27 +155,25 @@ export default function EditAgentPage() {
         </div>
 
         <div className="space-y-1.5">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-[#ea4c89]">
-            Agent Publishing Studio
-          </span>
-          <h1 className="text-[28px] sm:text-[32px] font-bold leading-tight text-[#0d0c22]">
+          <span className="eyebrow-uppercase text-[#ff4f00] block">Agent Publishing Studio</span>
+          <h1 className="font-display text-[32px] sm:text-[40px] font-medium leading-tight text-[#201515]">
             Edit Agent: {name}
           </h1>
-          <p className="text-[14px] text-[#6e6d7a]">
+          <p className="text-[16px] text-[#605d52]">
             Update parameters, system prompt, or schema fields.
           </p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-8">
-          <div className="story-card border border-[#e7e7e9] p-6 sm:p-8 space-y-6">
-            <h2 className="text-[16px] font-bold text-[#0d0c22] flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-[#ea4c89]" />
+          <div className="bg-[#f8f4f0] border border-[#c5c0b1] rounded-[12px] p-6 sm:p-8 space-y-6">
+            <h2 className="text-[18px] font-bold text-[#201515] flex items-center gap-2">
+              <Sparkles className="w-4 h-4 text-[#ff4f00]" />
               <span>Agent Specification</span>
             </h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div className="space-y-1.5">
-                <label className="text-[13px] font-semibold text-[#0d0c22] block">
+                <label className="text-[14px] font-semibold text-[#201515] block">
                   Agent Name *
                 </label>
                 <input
@@ -188,7 +186,7 @@ export default function EditAgentPage() {
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-[13px] font-semibold text-[#0d0c22] block">Category</label>
+                <label className="text-[14px] font-semibold text-[#201515] block">Category</label>
                 <select
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
@@ -204,7 +202,7 @@ export default function EditAgentPage() {
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-[13px] font-semibold text-[#0d0c22] block">
+              <label className="text-[14px] font-semibold text-[#201515] block">
                 Description *
               </label>
               <input
@@ -217,7 +215,7 @@ export default function EditAgentPage() {
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-[13px] font-semibold text-[#0d0c22] block">
+              <label className="text-[14px] font-semibold text-[#201515] block">
                 System Instruction Prompt
               </label>
               <textarea
@@ -230,8 +228,8 @@ export default function EditAgentPage() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-2">
               <div className="space-y-1.5">
-                <label className="text-[13px] font-semibold text-[#0d0c22] flex items-center gap-1.5">
-                  <Zap className="w-3.5 h-3.5 text-[#ea4c89]" />
+                <label className="text-[14px] font-semibold text-[#201515] flex items-center gap-1.5">
+                  <Zap className="w-3.5 h-3.5 text-[#ff4f00] fill-[#ff4f00]" />
                   <span>Credit Cost Per Execution</span>
                 </label>
                 <input
@@ -245,14 +243,14 @@ export default function EditAgentPage() {
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-[13px] font-semibold text-[#0d0c22] block">Visibility</label>
+                <label className="text-[14px] font-semibold text-[#201515] block">Visibility</label>
                 <div className="flex items-center gap-3 pt-3">
-                  <label className="flex items-center gap-2 cursor-pointer text-[13px] font-medium text-[#0d0c22]">
+                  <label className="flex items-center gap-2 cursor-pointer text-[14px] font-medium text-[#201515]">
                     <input
                       type="checkbox"
                       checked={isActive}
                       onChange={(e) => setIsActive(e.target.checked)}
-                      className="w-4 h-4 accent-[#0d0c22] rounded"
+                      className="w-4 h-4 accent-[#ff4f00] rounded"
                     />
                     <span>Active in Public Catalog</span>
                   </label>
@@ -261,14 +259,14 @@ export default function EditAgentPage() {
             </div>
           </div>
 
-          <div className="story-card border border-[#e7e7e9] p-6 sm:p-8 space-y-6">
-            <div className="flex items-center justify-between pb-4 border-b border-[#e7e7e9]">
+          <div className="bg-[#f8f4f0] border border-[#c5c0b1] rounded-[12px] p-6 sm:p-8 space-y-6">
+            <div className="flex items-center justify-between pb-4 border-b border-[#c5c0b1]">
               <div>
-                <h2 className="text-[16px] font-bold text-[#0d0c22] flex items-center gap-2">
-                  <Sliders className="w-4 h-4 text-[#ea4c89]" />
+                <h2 className="text-[18px] font-bold text-[#201515] flex items-center gap-2">
+                  <Sliders className="w-4 h-4 text-[#ff4f00]" />
                   <span>Input Schema Fields ({fields.length})</span>
                 </h2>
-                <p className="text-[13px] text-[#6e6d7a] mt-0.5">
+                <p className="text-[14px] text-[#605d52] mt-0.5">
                   Defines the inputs the user supplies before executing this agent.
                 </p>
               </div>
@@ -287,23 +285,23 @@ export default function EditAgentPage() {
               {fields.map((field, idx) => (
                 <div
                   key={idx}
-                  className="flex items-center justify-between p-4 bg-[#faf9fb] border border-[#e7e7e9] rounded-[12px] text-[13px]"
+                  className="flex items-center justify-between p-4 bg-[#fffefb] border border-[#c5c0b1] rounded-[12px] text-[14px]"
                 >
                   <div className="space-y-1">
-                    <div className="flex items-center gap-2 font-bold text-[#0d0c22]">
+                    <div className="flex items-center gap-2 font-bold text-[#201515]">
                       <span>{field.label}</span>
-                      <span className="font-mono text-[11px] font-normal text-[#6e6d7a]">
+                      <span className="font-mono text-[12px] font-normal text-[#605d52]">
                         ({field.name})
                       </span>
                       {field.required && <span className="badge-pro-plus">Required</span>}
                     </div>
-                    <p className="text-[12px] text-[#6e6d7a]">Type: {field.type}</p>
+                    <p className="text-[12px] text-[#605d52]">Type: {field.type}</p>
                   </div>
 
                   <button
                     type="button"
                     onClick={() => handleRemoveField(idx)}
-                    className="w-8 h-8 rounded-full border border-[#f9ccdd] bg-[#fdedf3] text-[#ea4c89] inline-flex items-center justify-center hover:opacity-85 cursor-pointer"
+                    className="w-8 h-8 rounded-[6px] border border-[#ff4f00] bg-[#fffefb] text-[#ff4f00] inline-flex items-center justify-center hover:bg-[#ff4f00] hover:text-[#fffefb] transition-colors cursor-pointer"
                     title="Remove field"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
@@ -313,14 +311,12 @@ export default function EditAgentPage() {
             </div>
 
             {showAddField && (
-              <div className="p-5 border border-[#f9ccdd] bg-[#fcf3fb] rounded-[16px] space-y-4">
-                <h3 className="text-[12px] font-bold text-[#0d0c22] uppercase tracking-wider">
-                  Configure New Schema Field
-                </h3>
+              <div className="p-5 border border-[#ff4f00] bg-[#fffefb] rounded-[12px] space-y-4">
+                <h3 className="eyebrow-uppercase text-[#201515]">Configure New Schema Field</h3>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[13px]">
                   <div>
-                    <label className="block font-semibold text-[#0d0c22] mb-1">
+                    <label className="block font-semibold text-[#201515] mb-1">
                       Variable Name *
                     </label>
                     <input
@@ -328,25 +324,25 @@ export default function EditAgentPage() {
                       value={newFieldName}
                       onChange={(e) => setNewFieldName(e.target.value)}
                       placeholder="e.g. source_code"
-                      className="dribbble-input h-[40px]"
+                      className="dribbble-input h-[42px]"
                     />
                   </div>
                   <div>
-                    <label className="block font-semibold text-[#0d0c22] mb-1">Display Label</label>
+                    <label className="block font-semibold text-[#201515] mb-1">Display Label</label>
                     <input
                       type="text"
                       value={newFieldLabel}
                       onChange={(e) => setNewFieldLabel(e.target.value)}
                       placeholder="e.g. Source Code"
-                      className="dribbble-input h-[40px]"
+                      className="dribbble-input h-[42px]"
                     />
                   </div>
                   <div>
-                    <label className="block font-semibold text-[#0d0c22] mb-1">Type</label>
+                    <label className="block font-semibold text-[#201515] mb-1">Type</label>
                     <select
                       value={newFieldType}
                       onChange={(e) => setNewFieldType(e.target.value as SchemaField["type"])}
-                      className="dribbble-input h-[40px] cursor-pointer"
+                      className="dribbble-input h-[42px] cursor-pointer"
                     >
                       <option value="text">Text (Short input)</option>
                       <option value="textarea">Textarea (Long multiline)</option>
@@ -356,20 +352,20 @@ export default function EditAgentPage() {
                     </select>
                   </div>
                   <div>
-                    <label className="block font-semibold text-[#0d0c22] mb-1">Placeholder</label>
+                    <label className="block font-semibold text-[#201515] mb-1">Placeholder</label>
                     <input
                       type="text"
                       value={newFieldPlaceholder}
                       onChange={(e) => setNewFieldPlaceholder(e.target.value)}
                       placeholder="e.g. Paste here..."
-                      className="dribbble-input h-[40px]"
+                      className="dribbble-input h-[42px]"
                     />
                   </div>
                 </div>
 
                 {newFieldType === "select" && (
                   <div>
-                    <label className="block text-[13px] font-semibold text-[#0d0c22] mb-1">
+                    <label className="block text-[13px] font-semibold text-[#201515] mb-1">
                       Select Options (comma-separated)
                     </label>
                     <input
@@ -377,18 +373,18 @@ export default function EditAgentPage() {
                       value={newFieldOptions}
                       onChange={(e) => setNewFieldOptions(e.target.value)}
                       placeholder="Option 1, Option 2, Option 3"
-                      className="dribbble-input h-[40px]"
+                      className="dribbble-input h-[42px]"
                     />
                   </div>
                 )}
 
                 <div className="flex items-center justify-between pt-2">
-                  <label className="flex items-center gap-2 cursor-pointer text-[13px] font-semibold text-[#0d0c22]">
+                  <label className="flex items-center gap-2 cursor-pointer text-[13px] font-semibold text-[#201515]">
                     <input
                       type="checkbox"
                       checked={newFieldRequired}
                       onChange={(e) => setNewFieldRequired(e.target.checked)}
-                      className="w-4 h-4 accent-[#0d0c22] rounded"
+                      className="w-4 h-4 accent-[#ff4f00] rounded"
                     />
                     <span>Mark as Required</span>
                   </label>
@@ -417,7 +413,7 @@ export default function EditAgentPage() {
             <button type="submit" disabled={saving} className="btn-primary">
               {saving ? (
                 <>
-                  <Loader2 className="w-4 h-4 animate-spin text-white" />
+                  <Loader2 className="w-4 h-4 animate-spin" />
                   <span>Saving Changes…</span>
                 </>
               ) : (

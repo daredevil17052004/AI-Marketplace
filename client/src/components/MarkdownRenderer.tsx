@@ -30,18 +30,24 @@ export default function MarkdownRenderer({ content, className = "" }: MarkdownRe
       const numbered = isNumberedList;
       blocks.push(
         numbered ? (
-          <ol key={`list-${blocks.length}`} className="my-3 space-y-2 list-decimal list-inside pl-1 text-[#0d0c22] text-[15px] leading-[22px]">
+          <ol
+            key={`list-${blocks.length}`}
+            className="my-3 space-y-2 list-decimal list-inside pl-1 text-[#201515] text-[15px] leading-[24px]"
+          >
             {items.map((item, idx) => (
-              <li key={idx} className="marker:font-bold marker:text-[#ea4c89]">
+              <li key={idx} className="marker:font-bold marker:text-[#ff4f00]">
                 {parseInline(item)}
               </li>
             ))}
           </ol>
         ) : (
-          <ul key={`list-${blocks.length}`} className="my-3 space-y-2 text-[#0d0c22] text-[15px] leading-[22px]">
+          <ul
+            key={`list-${blocks.length}`}
+            className="my-3 space-y-2 text-[#201515] text-[15px] leading-[24px]"
+          >
             {items.map((item, idx) => (
               <li key={idx} className="flex items-start gap-2.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#ea4c89] mt-2 shrink-0" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#ff4f00] mt-2.5 shrink-0" />
                 <span className="flex-1">{parseInline(item)}</span>
               </li>
             ))}
@@ -59,10 +65,13 @@ export default function MarkdownRenderer({ content, className = "" }: MarkdownRe
       const body = rows.slice(1).filter((r) => !r.every((c) => c.match(/^:?-+:?$/)));
 
       blocks.push(
-        <div key={`table-${blocks.length}`} className="my-4 overflow-x-auto rounded-[12px] border border-[#e7e7e9]">
-          <table className="w-full text-left text-[13px] border-collapse">
+        <div
+          key={`table-${blocks.length}`}
+          className="my-4 overflow-x-auto rounded-[12px] border border-[#c5c0b1]"
+        >
+          <table className="w-full text-left text-[14px] border-collapse">
             {header && (
-              <thead className="bg-[#faf9fb] border-b border-[#e7e7e9] text-[#0d0c22] font-bold">
+              <thead className="bg-[#f8f4f0] border-b border-[#c5c0b1] text-[#201515] font-semibold">
                 <tr>
                   {header.map((col, i) => (
                     <th key={i} className="p-3">
@@ -72,11 +81,11 @@ export default function MarkdownRenderer({ content, className = "" }: MarkdownRe
                 </tr>
               </thead>
             )}
-            <tbody className="divide-y divide-[#e7e7e9] bg-[#ffffff]">
+            <tbody className="divide-y divide-[#c5c0b1] bg-[#fffefb]">
               {body.map((row, rIdx) => (
-                <tr key={rIdx} className="hover:bg-[#faf9fb]">
+                <tr key={rIdx} className="hover:bg-[#f8f4f0]">
                   {row.map((cell, cIdx) => (
-                    <td key={cIdx} className="p-3 text-[#524b63]">
+                    <td key={cIdx} className="p-3 text-[#605d52]">
                       {parseInline(cell.trim())}
                     </td>
                   ))}
@@ -106,11 +115,7 @@ export default function MarkdownRenderer({ content, className = "" }: MarkdownRe
         inCodeBlock = false;
         const code = codeBlockLines.join("\n");
         blocks.push(
-          <CodeBlockItem
-            key={`code-${blocks.length}`}
-            code={code}
-            lang={codeBlockLang}
-          />
+          <CodeBlockItem key={`code-${blocks.length}`} code={code} lang={codeBlockLang} />
         );
       }
       continue;
@@ -144,7 +149,7 @@ export default function MarkdownRenderer({ content, className = "" }: MarkdownRe
       blocks.push(
         <h1
           key={`h1-${blocks.length}`}
-          className="font-bold text-[#0d0c22] text-[22px] mt-5 mb-2.5 pb-1.5 border-b border-[#e7e7e9]"
+          className="font-display font-medium text-[#201515] text-[24px] mt-5 mb-2.5 pb-1.5 border-b border-[#c5c0b1]"
         >
           {parseInline(trimmed.replace(/^#\s+/, ""))}
         </h1>
@@ -156,7 +161,7 @@ export default function MarkdownRenderer({ content, className = "" }: MarkdownRe
       blocks.push(
         <h2
           key={`h2-${blocks.length}`}
-          className="font-bold text-[#0d0c22] text-[18px] mt-4 mb-2"
+          className="font-semibold text-[#201515] text-[19px] mt-4 mb-2"
         >
           {parseInline(trimmed.replace(/^##\s+/, ""))}
         </h2>
@@ -168,7 +173,7 @@ export default function MarkdownRenderer({ content, className = "" }: MarkdownRe
       blocks.push(
         <h3
           key={`h3-${blocks.length}`}
-          className="font-bold text-[#0d0c22] text-[16px] mt-3 mb-1.5"
+          className="font-semibold text-[#201515] text-[16px] mt-3 mb-1.5"
         >
           {parseInline(trimmed.replace(/^###\s+/, ""))}
         </h3>
@@ -180,7 +185,7 @@ export default function MarkdownRenderer({ content, className = "" }: MarkdownRe
       blocks.push(
         <h4
           key={`h4-${blocks.length}`}
-          className="font-bold text-[#0d0c22] text-[14px] mt-3 mb-1"
+          className="font-semibold text-[#201515] text-[14px] mt-3 mb-1"
         >
           {parseInline(trimmed.replace(/^####\s+/, ""))}
         </h4>
@@ -193,7 +198,7 @@ export default function MarkdownRenderer({ content, className = "" }: MarkdownRe
       blocks.push(
         <blockquote
           key={`quote-${blocks.length}`}
-          className="my-3 pl-4 py-2 border-l-4 border-[#ea4c89] bg-[#fdedf3]/60 rounded-r-[12px] text-[14px] text-[#524b63] italic"
+          className="my-3 pl-4 py-2 border-l-4 border-[#ff4f00] bg-[#fffefb] rounded-r-[12px] text-[14px] text-[#605d52] italic"
         >
           {parseInline(trimmed.replace(/^>\s+/, ""))}
         </blockquote>
@@ -217,13 +222,13 @@ export default function MarkdownRenderer({ content, className = "" }: MarkdownRe
 
     if (trimmed === "---" || trimmed === "***" || trimmed === "___") {
       flushList();
-      blocks.push(<hr key={`hr-${blocks.length}`} className="my-5 border-[#e7e7e9]" />);
+      blocks.push(<hr key={`hr-${blocks.length}`} className="my-5 border-[#c5c0b1]" />);
       continue;
     }
 
     flushList();
     blocks.push(
-      <p key={`p-${blocks.length}`} className="text-[15px] text-[#0d0c22] leading-[22px] my-2">
+      <p key={`p-${blocks.length}`} className="text-[15px] text-[#201515] leading-[24px] my-2">
         {parseInline(line)}
       </p>
     );
@@ -270,7 +275,7 @@ function parseInline(text: string): React.ReactNode[] {
       parts.push(
         <code
           key={`code-${keyIdx++}`}
-          className="px-1.5 py-0.5 rounded-[4px] bg-[#ecebf0] text-[#3a3546] font-mono text-[12px]"
+          className="px-1.5 py-0.5 rounded-[6px] bg-[#fffefb] border border-[#c5c0b1] text-[#201515] font-mono text-[12px]"
         >
           {earliest.match[2]}
         </code>
@@ -278,14 +283,14 @@ function parseInline(text: string): React.ReactNode[] {
       remaining = earliest.match[3];
     } else if (earliest.type === "bold") {
       parts.push(
-        <strong key={`bold-${keyIdx++}`} className="font-bold text-[#0d0c22]">
+        <strong key={`bold-${keyIdx++}`} className="font-semibold text-[#201515]">
           {earliest.match[2]}
         </strong>
       );
       remaining = earliest.match[3];
     } else if (earliest.type === "italic") {
       parts.push(
-        <em key={`italic-${keyIdx++}`} className="italic text-[#0d0c22]">
+        <em key={`italic-${keyIdx++}`} className="italic text-[#201515]">
           {earliest.match[2]}
         </em>
       );
@@ -297,7 +302,7 @@ function parseInline(text: string): React.ReactNode[] {
           href={earliest.match[3]}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-[#ea4c89] hover:underline font-medium"
+          className="text-[#ff4f00] hover:underline font-medium"
         >
           {earliest.match[2]}
         </a>
@@ -319,19 +324,28 @@ function CodeBlockItem({ code, lang }: { code: string; lang: string }) {
   };
 
   return (
-    <div className="my-3 rounded-[12px] bg-[#0d0c22] overflow-hidden text-[12px] font-mono">
-      <div className="flex items-center justify-between px-4 py-2 bg-[#060318] text-[#beb9ca]">
-        <span className="uppercase text-[10px] tracking-[0.5px] font-bold text-[#ea4c89]">{lang}</span>
+    <div className="my-3 rounded-[12px] bg-[#201515] overflow-hidden text-[12px] font-mono">
+      <div className="flex items-center justify-between px-4 py-2 bg-[#2f2a26] text-[#c5c0b1]">
+        <span className="uppercase text-[11px] tracking-[0.5px] font-semibold text-[#ff4f00]">
+          {lang}
+        </span>
         <button
           type="button"
           onClick={handleCopy}
-          className="flex items-center gap-1.5 text-[11px] hover:text-[#ffffff] transition-colors cursor-pointer"
+          className="flex items-center gap-1.5 text-[11px] hover:text-[#fffefb] transition-colors cursor-pointer"
         >
-          {copied ? <Check className="w-3.5 h-3.5 text-[#ea4c89]" /> : <Copy className="w-3.5 h-3.5" />}
+          {copied ? (
+            <Check className="w-3.5 h-3.5 text-[#ff4f00]" />
+          ) : (
+            <Copy className="w-3.5 h-3.5" />
+          )}
           <span>{copied ? "Copied" : "Copy"}</span>
         </button>
       </div>
-      <pre data-lenis-prevent className="p-4 overflow-auto custom-scrollbar overscroll-contain text-[#ffffff] leading-[20px] max-h-72">
+      <pre
+        data-lenis-prevent
+        className="p-4 overflow-auto custom-scrollbar overscroll-contain text-[#fffefb] leading-[20px] max-h-72"
+      >
         <code>{code}</code>
       </pre>
     </div>

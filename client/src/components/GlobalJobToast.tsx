@@ -70,20 +70,20 @@ export default function GlobalJobToast() {
   const isSuccess = activeToast.status === "completed";
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 max-w-sm w-full bg-[#ffffff] text-[#0d0c22] border border-[#e7e7e9] rounded-[16px] shadow-[0px_4px_32px_rgba(0,0,0,0.08)] p-4 flex items-start gap-3">
-      <div className="w-8 h-8 rounded-full bg-[#fdedf3] flex items-center justify-center shrink-0">
+    <div className="fixed bottom-6 right-6 z-50 max-w-sm w-full bg-[#fffefb] text-[#201515] border border-[#201515] rounded-[12px] shadow-lg p-4 flex items-start gap-3">
+      <div className="w-8 h-8 rounded-full bg-[#f8f4f0] border border-[#c5c0b1] flex items-center justify-center shrink-0">
         {isSuccess ? (
-          <CheckCircle2 className="w-4 h-4 text-[#ea4c89]" />
+          <CheckCircle2 className="w-4 h-4 text-[#ff4f00]" />
         ) : (
-          <AlertCircle className="w-4 h-4 text-[#ea4c89]" />
+          <AlertCircle className="w-4 h-4 text-[#ff4f00]" />
         )}
       </div>
 
       <div className="flex-1 min-w-0">
-        <h4 className="text-[14px] font-bold text-[#0d0c22]">
+        <h4 className="text-[14px] font-bold text-[#201515]">
           {isSuccess ? "Agent run completed" : "Agent run failed"}
         </h4>
-        <p className="text-[13px] text-[#6e6d7a] truncate mt-0.5">
+        <p className="text-[13px] text-[#605d52] truncate mt-0.5">
           {isSuccess ? "Output is ready for review." : activeToast.errorMessage || "An error occurred."}
         </p>
 
@@ -93,7 +93,7 @@ export default function GlobalJobToast() {
             router.push(`/jobs/${activeToast.jobId}`);
             setActiveToast(null);
           }}
-          className="btn-continue h-[32px] px-4 text-[12px] mt-3"
+          className="btn-primary min-h-[36px] py-1.5 px-4 text-[13px] mt-3"
         >
           <span>View output</span>
           <ArrowRight className="w-3.5 h-3.5" />
@@ -103,8 +103,8 @@ export default function GlobalJobToast() {
       <button
         type="button"
         onClick={() => setActiveToast(null)}
-        className="text-[#9e9ea7] hover:text-[#0d0c22] p-1 cursor-pointer"
-        aria-label="Dismiss notification"
+        className="text-[#939084] hover:text-[#201515] transition-colors cursor-pointer"
+        aria-label="Close notification"
       >
         <X className="w-4 h-4" />
       </button>

@@ -35,108 +35,112 @@ function XIcon(props: React.SVGProps<SVGSVGElement>) {
 
 export default function Footer() {
   return (
-    <footer className="bg-[#ffffff] text-[#0d0c22] mt-auto border-t border-[#e7e7e9]">
-      {/* Category Marquee Strip */}
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-10 pt-14 pb-8 overflow-x-auto">
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6 min-w-[640px] lg:min-w-0">
-          {MARQUEE_CATEGORIES.map((cat) => (
-            <Link
-              key={cat.label}
-              href={`/agents?q=${encodeURIComponent(cat.label.split(" ")[0])}`}
-              className="group space-y-2.5"
-            >
-              <div className="p-0.5 rounded-[10px] bg-[#ffffff] border-2 border-[#ffffff] ring-1 ring-[#e7e7e9] group-hover:ring-[#ea4c89]/40 transition-all">
-                <CollageArt seed={cat.seed} variant="marquee" />
-              </div>
-              <p className="text-[14px] font-medium leading-[17px] text-[#0d0c22] group-hover:text-[#ea4c89] transition-colors">
-                {cat.label}
-              </p>
+    <footer className="mt-auto">
+      {/* Category Marquee Strip on Warm Cream Band */}
+      <div className="bg-[#f8f4f0] border-t border-[#c5c0b1]">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-10 py-12 overflow-x-auto">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6 min-w-[640px] lg:min-w-0">
+            {MARQUEE_CATEGORIES.map((cat) => (
+              <Link
+                key={cat.label}
+                href={`/agents?q=${encodeURIComponent(cat.label.split(" ")[0])}`}
+                className="group space-y-2.5"
+              >
+                <div className="p-0.5 rounded-[12px] bg-[#fffefb] border border-[#c5c0b1] group-hover:border-[#ff4f00] transition-all">
+                  <CollageArt seed={cat.seed} variant="marquee" />
+                </div>
+                <p className="text-[14px] font-semibold leading-[20px] text-[#201515] group-hover:text-[#ff4f00] transition-colors">
+                  {cat.label}
+                </p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Zapier Dark Coffee Footer Band (#201515 bg, #f8f4f0 text) */}
+      <div className="bg-[#201515] text-[#f8f4f0]">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-10 py-12 flex flex-col md:flex-row items-center justify-between gap-6">
+          <Link
+            href="/"
+            className="font-display text-[24px] font-medium tracking-[-0.02em] text-[#fffefb]"
+          >
+            Novyra<span className="text-[#ff4f00]">.</span>
+          </Link>
+
+          <nav className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-[16px] font-medium leading-[24px] text-[#f8f4f0]">
+            <Link href="/agents" className="hover:text-[#ff4f00] transition-colors">
+              For builders
             </Link>
-          ))}
+            <Link href="/dashboard" className="hover:text-[#ff4f00] transition-colors">
+              Workspace
+            </Link>
+            <Link href="/jobs" className="hover:text-[#ff4f00] transition-colors">
+              Run feed
+            </Link>
+            <Link href="/credits" className="hover:text-[#ff4f00] transition-colors">
+              Credits
+            </Link>
+            <Link href="/admin" className="hover:text-[#ff4f00] transition-colors">
+              Admin
+            </Link>
+            <a
+              href="/api/health"
+              target="_blank"
+              rel="noreferrer"
+              className="hover:text-[#ff4f00] transition-colors"
+            >
+              API status
+            </a>
+          </nav>
+
+          <div className="flex items-center gap-3">
+            <a
+              href="https://github.com"
+              target="_blank"
+              rel="noreferrer"
+              className="w-9 h-9 rounded-full bg-[#2f2a26] flex items-center justify-center text-[#f8f4f0] hover:bg-[#ff4f00] hover:text-[#fffefb] transition-colors"
+              aria-label="GitHub"
+            >
+              <GithubIcon className="w-4 h-4" />
+            </a>
+            <a
+              href="https://twitter.com"
+              target="_blank"
+              rel="noreferrer"
+              className="w-9 h-9 rounded-full bg-[#2f2a26] flex items-center justify-center text-[#f8f4f0] hover:bg-[#ff4f00] hover:text-[#fffefb] transition-colors"
+              aria-label="X"
+            >
+              <XIcon className="w-4 h-4" />
+            </a>
+          </div>
         </div>
-      </div>
 
-      {/* Main Link Row */}
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-10 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
-        <Link
-          href="/"
-          className="text-[22px] font-extrabold tracking-[-0.03em] text-[#0d0c22]"
-        >
-          Novyra<span className="text-[#ea4c89]">.</span>
-        </Link>
-
-        <nav className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-[14px] font-semibold leading-[20px] text-[#0d0c22]">
-          <Link href="/agents" className="hover:text-[#ea4c89] transition-colors">
-            For builders
-          </Link>
-          <Link href="/dashboard" className="hover:text-[#ea4c89] transition-colors">
-            Workspace
-          </Link>
-          <Link href="/jobs" className="hover:text-[#ea4c89] transition-colors">
-            Run feed
-          </Link>
-          <Link href="/credits" className="hover:text-[#ea4c89] transition-colors">
-            Credits
-          </Link>
-          <Link href="/admin" className="hover:text-[#ea4c89] transition-colors">
-            Admin
-          </Link>
-          <a
-            href="/api/health"
-            target="_blank"
-            rel="noreferrer"
-            className="hover:text-[#ea4c89] transition-colors"
-          >
-            API status
-          </a>
-        </nav>
-
-        <div className="flex items-center gap-3">
-          <a
-            href="https://github.com"
-            target="_blank"
-            rel="noreferrer"
-            className="w-8 h-8 rounded-full flex items-center justify-center text-[#0d0c22] hover:text-[#ea4c89] transition-colors"
-            aria-label="GitHub"
-          >
-            <GithubIcon className="w-4 h-4" />
-          </a>
-          <a
-            href="https://twitter.com"
-            target="_blank"
-            rel="noreferrer"
-            className="w-8 h-8 rounded-full flex items-center justify-center text-[#0d0c22] hover:text-[#ea4c89] transition-colors"
-            aria-label="X"
-          >
-            <XIcon className="w-4 h-4" />
-          </a>
-        </div>
-      </div>
-
-      {/* Legal Bottom Row */}
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-10 pb-10 pt-2 flex flex-col sm:flex-row items-center justify-between gap-4 text-[14px] leading-[20px] text-[#6e6d7a]">
-        <div className="flex flex-wrap items-center gap-5">
-          <span>© {new Date().getFullYear()} Novyra</span>
-          <Link href="/agents" className="hover:text-[#0d0c22]">
-            Terms
-          </Link>
-          <Link href="/profile" className="hover:text-[#0d0c22]">
-            Privacy
-          </Link>
-          <Link href="/credits" className="hover:text-[#0d0c22]">
-            Billing
-          </Link>
-        </div>
-        <div className="flex flex-wrap items-center gap-5">
-          <Link href="/agents" className="hover:text-[#0d0c22]">
-            Agents
-          </Link>
-          <Link href="/jobs" className="hover:text-[#0d0c22]">
-            Runs
-          </Link>
-          <Link href="/credits" className="hover:text-[#0d0c22]">
-            Packages
-          </Link>
+        {/* Legal Bottom Row */}
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-10 pb-10 pt-6 border-t border-[#36342e] flex flex-col sm:flex-row items-center justify-between gap-4 text-[14px] leading-[21px] text-[#939084]">
+          <div className="flex flex-wrap items-center gap-5">
+            <span>© {new Date().getFullYear()} Novyra</span>
+            <Link href="/agents" className="hover:text-[#fffefb]">
+              Terms
+            </Link>
+            <Link href="/profile" className="hover:text-[#fffefb]">
+              Privacy
+            </Link>
+            <Link href="/credits" className="hover:text-[#fffefb]">
+              Billing
+            </Link>
+          </div>
+          <div className="flex flex-wrap items-center gap-5">
+            <Link href="/agents" className="hover:text-[#fffefb]">
+              Agents
+            </Link>
+            <Link href="/jobs" className="hover:text-[#fffefb]">
+              Runs
+            </Link>
+            <Link href="/credits" className="hover:text-[#fffefb]">
+              Packages
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

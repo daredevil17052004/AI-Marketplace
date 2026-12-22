@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Mona_Sans, JetBrains_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Providers from "@/components/Providers";
 import Navbar from "@/components/Navbar";
@@ -7,11 +7,11 @@ import Footer from "@/components/Footer";
 
 export const dynamic = "force-dynamic";
 
-const monaSans = Mona_Sans({
+const inter = Inter({
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-sans",
   display: "swap",
-  axes: ["wdth"],
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -22,7 +22,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Novyra — AI Agent Marketplace & Workflow Gallery",
+  title: "Novyra — AI Agent Marketplace & Workflow Automation",
   description:
     "Discover and run specialized autonomous AI agents. Built for builders, teams, and automated pipelines.",
 };
@@ -49,10 +49,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`h-full antialiased ${monaSans.variable} ${jetbrainsMono.variable}`}
+      className={`h-full antialiased ${inter.variable} ${jetbrainsMono.variable}`}
       data-backend-url={runtimeConfig.backendUrl}
     >
-      <body className="min-h-full flex flex-col bg-[#ffffff] text-[#0d0c22] font-sans selection:bg-[#fdedf3] selection:text-[#0d0c22]">
+      <body className="min-h-full flex flex-col bg-[#fffefb] text-[#201515] font-sans selection:bg-[#ff4f00]/15 selection:text-[#201515]">
         <Providers runtimeConfig={runtimeConfig}>
           <Navbar />
           <div className="flex-1 flex flex-col">{children}</div>

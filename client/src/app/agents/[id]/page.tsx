@@ -61,16 +61,16 @@ function NamePresetModal({
   const [name, setName] = useState("");
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0d0c22]/40 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#201515]/50"
       onClick={onCancel}
     >
       <div
-        className="story-card border border-[#e7e7e9] p-7 w-full max-w-sm space-y-5"
+        className="bg-[#fffefb] border border-[#201515] rounded-[12px] shadow-xl p-6 w-full max-w-sm space-y-5"
         onClick={(e) => e.stopPropagation()}
       >
         <div>
-          <h3 className="text-[20px] font-bold text-[#0d0c22]">Save as preset</h3>
-          <p className="text-[13px] text-[#6e6d7a] mt-1">
+          <h3 className="text-[20px] font-bold text-[#201515]">Save as preset</h3>
+          <p className="text-[14px] text-[#605d52] mt-1">
             Name this parameter set so you can reload it later.
           </p>
         </div>
@@ -91,7 +91,7 @@ function NamePresetModal({
             type="button"
             disabled={!name.trim()}
             onClick={() => name.trim() && onConfirm(name.trim())}
-            className="btn-continue flex-1"
+            className="btn-primary flex-1 min-h-[44px] py-2"
           >
             Save preset
           </button>
@@ -202,10 +202,10 @@ function AgentDetailContent() {
 
   if (loading) {
     return (
-      <div className="min-h-[calc(100vh-84px)] flex items-center justify-center p-8 bg-[#ffffff]">
+      <div className="min-h-[calc(100vh-84px)] flex items-center justify-center p-8 bg-[#fffefb]">
         <div className="text-center space-y-3">
-          <div className="w-8 h-8 border-2 border-[#e7e7e9] border-t-[#ea4c89] rounded-full animate-spin mx-auto" />
-          <p className="text-[13px] text-[#6e6d7a]">Loading agent configuration…</p>
+          <div className="w-8 h-8 border-2 border-[#c5c0b1] border-t-[#ff4f00] rounded-full animate-spin mx-auto" />
+          <p className="text-[14px] text-[#605d52]">Loading agent configuration…</p>
         </div>
       </div>
     );
@@ -213,13 +213,13 @@ function AgentDetailContent() {
 
   if (error || !agent) {
     return (
-      <div className="min-h-[calc(100vh-84px)] flex items-center justify-center p-8 bg-[#ffffff]">
-        <div className="text-center space-y-4 max-w-md story-card border border-[#e7e7e9] p-8">
-          <div className="w-12 h-12 rounded-full bg-[#fdedf3] text-[#ea4c89] mx-auto flex items-center justify-center">
+      <div className="min-h-[calc(100vh-84px)] flex items-center justify-center p-8 bg-[#fffefb]">
+        <div className="text-center space-y-4 max-w-md bg-[#f8f4f0] border border-[#c5c0b1] rounded-[12px] p-8">
+          <div className="w-12 h-12 rounded-full bg-[#ff4f00]/12 text-[#ff4f00] mx-auto flex items-center justify-center">
             <AlertTriangle className="w-5 h-5" />
           </div>
-          <h2 className="text-[20px] font-bold text-[#0d0c22]">Agent not found</h2>
-          <p className="text-[13px] text-[#6e6d7a]">{error || "Requested agent does not exist."}</p>
+          <h2 className="text-[20px] font-bold text-[#201515]">Agent not found</h2>
+          <p className="text-[14px] text-[#605d52]">{error || "Requested agent does not exist."}</p>
           <Link href="/agents" className="btn-secondary inline-flex">
             <ArrowLeft className="w-4 h-4" />
             <span>Return to directory</span>
@@ -234,29 +234,29 @@ function AgentDetailContent() {
     : null;
 
   const prefillBanner = prefillValues ? (
-    <div className="flex items-start gap-3 bg-[#fcf3fb] border border-[#f9ccdd] rounded-[12px] p-4">
-      <RotateCcw className="w-4 h-4 text-[#ea4c89] shrink-0 mt-0.5" />
+    <div className="flex items-start gap-3 bg-[#fffefb] border border-[#ff4f00] rounded-[12px] p-4">
+      <RotateCcw className="w-4 h-4 text-[#ff4f00] shrink-0 mt-0.5" />
       <div className="text-[13px] flex-1 min-w-0">
         {presetName ? (
           <>
-            <p className="font-semibold text-[#0d0c22]">Preset loaded: {presetName}</p>
-            <p className="text-[#524b63] mt-0.5">
+            <p className="font-semibold text-[#201515]">Preset loaded: {presetName}</p>
+            <p className="text-[#605d52] mt-0.5">
               Input fields are pre-filled from your saved preset.
             </p>
           </>
         ) : (
           <>
-            <p className="font-semibold text-[#0d0c22]">
+            <p className="font-semibold text-[#201515]">
               Re-running from{" "}
               {fromJobId ? (
-                <Link href={`/jobs/${fromJobId}`} className="text-[#ea4c89] underline underline-offset-4">
+                <Link href={`/jobs/${fromJobId}`} className="text-[#ff4f00] underline underline-offset-4">
                   previous run
                 </Link>
               ) : (
                 "a previous run"
               )}
             </p>
-            <p className="text-[#524b63] mt-0.5">
+            <p className="text-[#605d52] mt-0.5">
               Input fields are pre-filled with the same values. Edit and submit to queue a new run.
             </p>
           </>
@@ -265,7 +265,7 @@ function AgentDetailContent() {
       <button
         type="button"
         onClick={() => router.replace(`/agents/${agentId}`)}
-        className="text-[#6e6d7a] hover:text-[#0d0c22] shrink-0 cursor-pointer"
+        className="text-[#605d52] hover:text-[#201515] shrink-0 cursor-pointer"
         title="Clear prefill"
       >
         <X className="w-4 h-4" />
@@ -287,7 +287,7 @@ function AgentDetailContent() {
         />
       )}
 
-      <div className="bg-[#ffffff] text-[#0d0c22] flex-1">
+      <div className="bg-[#fffefb] text-[#201515] flex-1">
         <div className="max-w-[1380px] mx-auto px-6 sm:px-10 lg:px-[72px] py-10 space-y-8">
           <div>
             <Link href="/agents" className="btn-outline-sm">
@@ -299,17 +299,17 @@ function AgentDetailContent() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Left Column: Specification & Presets */}
             <div className="lg:col-span-5 space-y-6">
-              <div className="story-card border border-[#e7e7e9] p-6 sm:p-7 space-y-6">
+              <div className="bg-[#f8f4f0] border border-[#c5c0b1] rounded-[12px] p-6 space-y-6">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <span className={isProPlus ? "badge-pro-plus" : "badge-pro"}>
                       {isProPlus ? "PRO+" : "PRO"}
                     </span>
-                    <span className="text-[12px] font-medium text-[#6e6d7a]">
+                    <span className="text-[13px] font-medium text-[#605d52]">
                       {agent.category || "Autonomous Agent"}
                     </span>
                   </div>
-                  <span className="px-3 py-1 rounded-full bg-[#faf9fb] border border-[#e7e7e9] text-[12px] font-bold text-[#0d0c22]">
+                  <span className="px-3 py-1 rounded-full bg-[#fffefb] border border-[#201515] text-[12px] font-bold text-[#201515]">
                     {agent.creditCost} credits
                   </span>
                 </div>
@@ -317,92 +317,90 @@ function AgentDetailContent() {
                 <CollageArt seed={`${agent.id}-${agent.name}`} variant="service" />
 
                 <div className="space-y-2.5">
-                  <h1 className="text-[24px] font-bold leading-[29px] text-[#0d0c22]">
+                  <h1 className="font-display text-[30px] font-medium leading-[34px] text-[#201515]">
                     {agent.name}
                   </h1>
-                  <p className="text-[15px] leading-[22px] text-[#524b63]">
+                  <p className="text-[16px] leading-[24px] text-[#605d52]">
                     {agent.description}
                   </p>
                 </div>
 
                 {agent.tags && agent.tags.length > 0 && (
-                  <div className="pt-3 flex flex-wrap gap-2">
+                  <div className="pt-2 flex flex-wrap gap-2">
                     {agent.tags.map((t) => (
-                      <span key={t} className="chip-keyword">
+                      <span key={t} className="chip-keyword bg-[#fffefb]">
                         #{t}
                       </span>
                     ))}
                   </div>
                 )}
 
-                <div className="border-t border-[#e7e7e9] divide-y divide-[#e7e7e9] text-[13px]">
+                <div className="border-t border-[#c5c0b1] divide-y divide-[#c5c0b1] text-[14px]">
                   <div className="py-3 flex items-center justify-between">
-                    <span className="text-[#6e6d7a]">Execution runtime</span>
-                    <span className="font-mono text-[#0d0c22]">BullMQ · Gemini</span>
+                    <span className="text-[#605d52]">Execution runtime</span>
+                    <span className="font-mono text-[#201515]">BullMQ · Gemini</span>
                   </div>
                   <div className="py-3 flex items-center justify-between">
-                    <span className="text-[#6e6d7a]">Isolation</span>
-                    <span className="font-medium text-[#0d0c22]">Stateless job worker</span>
+                    <span className="text-[#605d52]">Isolation</span>
+                    <span className="font-semibold text-[#201515]">Stateless job worker</span>
                   </div>
                   <div className="py-3 flex items-center justify-between">
-                    <span className="text-[#6e6d7a]">Agent ID</span>
-                    <code className="px-2 py-0.5 rounded bg-[#f3f3f6] font-mono text-[11px] text-[#3a3546]">
-                      {agent.id.slice(0, 12)}
-                    </code>
+                    <span className="text-[#605d52]">Agent ID</span>
+                    <code className="code-chip">{agent.id.slice(0, 12)}</code>
                   </div>
                 </div>
               </div>
 
               {/* Saved Presets */}
-              <div className="story-card border border-[#e7e7e9] overflow-hidden">
+              <div className="bg-[#f8f4f0] border border-[#c5c0b1] rounded-[12px] overflow-hidden">
                 <button
                   type="button"
                   onClick={() => setPresetsOpen((v) => !v)}
-                  className="w-full flex items-center justify-between p-5 text-left hover:bg-[#faf9fb] transition-colors cursor-pointer"
+                  className="w-full flex items-center justify-between p-5 text-left hover:bg-[#fffefb]/60 transition-colors cursor-pointer"
                 >
                   <div className="flex items-center gap-2.5">
-                    <BookmarkCheck className="w-4 h-4 text-[#ea4c89]" />
-                    <span className="text-[14px] font-bold text-[#0d0c22]">Saved presets</span>
+                    <BookmarkCheck className="w-4 h-4 text-[#ff4f00]" />
+                    <span className="text-[15px] font-bold text-[#201515]">Saved presets</span>
                     {presets.length > 0 && (
-                      <span className="px-2 py-0.5 rounded-full bg-[#ecebf0] text-[11px] font-bold text-[#524b63]">
+                      <span className="px-2 py-0.5 rounded-full bg-[#201515] text-[11px] font-bold text-[#fffefb]">
                         {presets.length}
                       </span>
                     )}
                   </div>
                   <ChevronDown
                     className={cn(
-                      "w-4 h-4 text-[#6e6d7a] transition-transform duration-200",
+                      "w-4 h-4 text-[#605d52] transition-transform duration-200",
                       presetsOpen && "rotate-180"
                     )}
                   />
                 </button>
 
                 {presetsOpen && (
-                  <div className="border-t border-[#e7e7e9]">
+                  <div className="border-t border-[#c5c0b1] bg-[#fffefb]">
                     {presets.length === 0 ? (
-                      <div className="p-5 text-[13px] text-[#6e6d7a]">
+                      <div className="p-5 text-[14px] text-[#605d52]">
                         No presets saved yet. Fill in parameters and click &ldquo;Save preset&rdquo;.
                       </div>
                     ) : (
-                      <div className="divide-y divide-[#e7e7e9]">
+                      <div className="divide-y divide-[#c5c0b1]">
                         {presets.map((preset) => (
                           <div
                             key={preset.id}
                             onClick={() => handleLoadPreset(preset)}
-                            className="flex items-center justify-between gap-3 px-5 py-3 hover:bg-[#faf9fb] transition-colors group cursor-pointer"
+                            className="flex items-center justify-between gap-3 px-5 py-3 hover:bg-[#f8f4f0] transition-colors group cursor-pointer"
                           >
                             <div className="min-w-0">
-                              <p className="text-[13px] font-semibold text-[#0d0c22] truncate">
+                              <p className="text-[14px] font-semibold text-[#201515] truncate">
                                 {preset.name}
                               </p>
-                              <p className="text-[11px] text-[#98959f]">
+                              <p className="text-[12px] text-[#939084]">
                                 {Object.keys(preset.values).length} fields
                               </p>
                             </div>
                             <button
                               type="button"
                               onClick={(e) => handleDeletePreset(preset.id, e)}
-                              className="w-7 h-7 rounded-full border border-[#e7e7e9] inline-flex items-center justify-center text-[#6e6d7a] hover:text-[#ea4c89] hover:border-[#f9ccdd] opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
+                              className="w-7 h-7 rounded-[6px] border border-[#c5c0b1] inline-flex items-center justify-center text-[#605d52] hover:text-[#ff4f00] hover:border-[#ff4f00] opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
                               title="Delete preset"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
@@ -417,15 +415,13 @@ function AgentDetailContent() {
             </div>
 
             {/* Right Column: Dynamic Form */}
-            <div className="lg:col-span-7 story-card border border-[#e7e7e9] p-6 sm:p-8 space-y-6">
-              <div className="border-b border-[#e7e7e9] pb-4 space-y-1">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#ea4c89]">
-                  Runtime Parameters
-                </span>
-                <h2 className="text-[20px] font-bold text-[#0d0c22]">
+            <div className="lg:col-span-7 bg-[#f8f4f0] border border-[#c5c0b1] rounded-[12px] p-6 sm:p-8 space-y-6">
+              <div className="border-b border-[#c5c0b1] pb-4 space-y-1">
+                <span className="eyebrow-uppercase text-[#ff4f00] block">Runtime Parameters</span>
+                <h2 className="text-[22px] font-semibold text-[#201515]">
                   Configure &amp; Run Agent
                 </h2>
-                <p className="text-[13px] text-[#6e6d7a]">
+                <p className="text-[14px] text-[#605d52]">
                   Provide the structured fields required by {agent.name}.
                 </p>
               </div>
@@ -453,8 +449,8 @@ export default function AgentDetailPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-[calc(100vh-84px)] flex items-center justify-center p-8 bg-[#ffffff]">
-          <div className="w-8 h-8 border-2 border-[#e7e7e9] border-t-[#ea4c89] rounded-full animate-spin" />
+        <div className="min-h-[calc(100vh-84px)] flex items-center justify-center p-8 bg-[#fffefb]">
+          <div className="w-8 h-8 border-2 border-[#c5c0b1] border-t-[#ff4f00] rounded-full animate-spin" />
         </div>
       }
     >
