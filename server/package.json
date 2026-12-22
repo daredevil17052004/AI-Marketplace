@@ -6,8 +6,8 @@
   "scripts": {
     "start": "node dist/src/index.js",
     "start:worker": "node dist/src/workers/agentWorker.js",
-    "dev": "tsx watch src/index.ts",
-    "worker": "tsx watch src/workers/agentWorker.ts",
+    "dev": "node --watch --import tsx src/index.ts",
+    "worker": "node --watch --import tsx src/workers/agentWorker.ts",
     "build": "tsc",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx src/db/migrate.ts",

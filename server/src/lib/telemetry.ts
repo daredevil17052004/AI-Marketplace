@@ -19,11 +19,15 @@ let activeServiceName = "ai-marketplace-api";
 export function initTelemetry(serviceName = process.env.OTEL_SERVICE_NAME || "ai-marketplace-api"): void {
   activeServiceName = serviceName;
 
-  if (sdk || process.env.NODE_ENV === "test" || process.env.OTEL_ENABLED === "false") {
+  const otlpEndpoint = process.env.OTEL_EXPORTER_OTLP_ENDPOINT?.trim();
+  const shouldEnable =
+    process.env.OTEL_ENABLED === "true" ||
+    (Boolean(otlpEndpoint) && process.env.OTEL_ENABLED !== "false");
+
+  if (sdk || process.env.NODE_ENV === "test" || !shouldEnable) {
     return;
   }
 
-  const otlpEndpoint = process.env.OTEL_EXPORTER_OTLP_ENDPOINT;
   const traceExporter = otlpEndpoint
     ? new OTLPTraceExporter({
         url: otlpEndpoint.endsWith("/v1/traces")
