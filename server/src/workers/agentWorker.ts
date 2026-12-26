@@ -1,9 +1,6 @@
 import "dotenv/config";
-import { initTelemetry, getActiveTraceContext, withSpan, shutdownTelemetry } from "../lib/telemetry.js";
-import { initSentry, captureException, flushSentry } from "../lib/sentry.js";
-
-initTelemetry("ai-marketplace-worker");
-initSentry("ai-marketplace-worker");
+import { getActiveTraceContext, withSpan } from "../lib/telemetry.js";
+import { captureException } from "../lib/sentry.js";
 
 import { Worker, Job } from "bullmq";
 import { GoogleGenerativeAI } from "@google/generative-ai";
@@ -124,27 +121,15 @@ async function processJob(job: Job<AgentJobPayload>) {
   );
 }
 
-const worker = new Worker<AgentJobPayload>(
-  "agent-queue",
-  processJob,
-  { connection: redisConnection }
-);
+export function startAgentWorker() {
+  const worker = new Worker<AgentJobPayload>("agent-queue", processJob, {
+    connection: redisConnection,
+  });
 
-worker.on("completed", (job) => {
-  logger.info({ jobId: job.id }, 'Job completed');
-});
+  worker.on("ready", () => logger.info("Agent worker ready to process jobs"));
+  worker.on("completed", (job) => logger.info({ jobId: job.id }, "Job completed"));
+  worker.on("failed", (job, err) => logger.error({ err, jobId: job?.id }, "Job failed"));
+  worker.on("error", (err) => logger.error({ err }, "Agent worker error"));
 
-worker.on("failed", (job, err) => {
-  logger.error({ err, jobId: job?.id }, 'Job failed');
-});
-
-logger.info("Worker started, waiting for jobs...");
-
-const shutdownWorker = async () => {
-  await worker.close();
-  await Promise.allSettled([shutdownTelemetry(), flushSentry()]);
-  process.exit(0);
-};
-
-process.on("SIGINT", shutdownWorker);
-process.on("SIGTERM", shutdownWorker);
+  return worker;
+}

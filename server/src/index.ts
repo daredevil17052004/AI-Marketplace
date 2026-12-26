@@ -17,6 +17,7 @@ import { createServer } from "http";
 import { initWebSocketServer } from "./lib/websocket.js";
 import logger from "./lib/logger.js";
 import { rateLimiter } from "./middleware/rateLimiter.js";
+import { startAgentWorker } from "./workers/agentWorker.js";
 
 function isAllowedOrigin(origin?: string): boolean {
   if (!origin) return false;
@@ -126,6 +127,7 @@ if (process.env.NODE_ENV !== "test") {
   const port = Number(process.env.PORT ?? 4000);
   const server = createServer(app);
   initWebSocketServer(server);
+  const worker = process.argv.includes("--with-worker") ? startAgentWorker() : undefined;
 
   server.listen(port, () => {
     logger.info(`server running on http://localhost:${port}`);
@@ -134,10 +136,11 @@ if (process.env.NODE_ENV !== "test") {
 
   const gracefulShutdown = async () => {
     server.close();
+    await Promise.allSettled(worker ? [worker.close()] : []);
     await Promise.allSettled([shutdownTelemetry(), flushSentry()]);
     process.exit(0);
   };
 
-  process.on("SIGINT", gracefulShutdown);
-  process.on("SIGTERM", gracefulShutdown);
+  process.once("SIGINT", gracefulShutdown);
+  process.once("SIGTERM", gracefulShutdown);
 }

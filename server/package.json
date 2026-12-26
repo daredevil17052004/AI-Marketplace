@@ -5,9 +5,10 @@
   "main": "index.js",
   "scripts": {
     "start": "node dist/src/index.js",
-    "start:worker": "node dist/src/workers/agentWorker.js",
+    "start:render": "node dist/src/index.js --with-worker",
+    "start:worker": "node dist/src/workers/index.js",
     "dev": "node --watch --import tsx src/index.ts",
-    "worker": "node --watch --import tsx src/workers/agentWorker.ts",
+    "worker": "node --watch --import tsx src/workers/index.ts",
     "build": "tsc",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx src/db/migrate.ts",
